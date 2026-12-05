@@ -80,11 +80,11 @@ We can begin by listing the following assumptions:
 \begin{enumerate}
     \item Steady flow.
     \item Two-dimensional flow.
-    \item The working fluid has constant properties and is newtonian.
+    \item The working fluid has constant properties and is Newtonian.
     \item Laminar flow.
-    \item Uniform free stream velocity
-    \item The plate is flat with is no pressure gradient.
-    \item The plate is impermiable and the no slip condition applies at its surface.
+    \item Uniform free-stream velocity
+    \item The plate is flat with no pressure gradient.
+    \item The plate is impermeable and the no-slip condition applies at its surface.
     \item The top face $B$--$C$ lies outside the boundary layer.
     \item Viscous normal stresses on $A$--$B$ and $C$--$D$ are negligible.
     \item Gravity has no $x$-component.
@@ -96,13 +96,13 @@ Now, for a fixed box, we can write the mass balance as:
     \frac{\partial}{\partial t}\int_{CV}\rho\,dV=-\oint_{CS}\rho\,(\mathbf V\cdot\mathbf n)\,dS
 \end{equation}
 
-Since the probem is steady state, we can write:
+Since the problem is steady-state, we can write:
 
 \begin{equation}
     0=\oint_{CS}\rho\,(\mathbf V\cdot\mathbf n)\,dS
 \end{equation}
 
-We should note that on verticle faces, $dA = dy$ and on horizontal faces, $dA = dx$. For face $A-B$, $u = U$ and $\mathbf{n} = -i$. Therefore:
+We should note that on vertical faces, $dA = dy$ and on horizontal faces, $dA = dx$. For face $A-B$, $u = U$ and $\mathbf{n} = -i$. Therefore:
 
 \begin{equation}
 \begin{aligned}
@@ -127,7 +127,7 @@ For face $C-D$, $u = u(y)$ and $\mathbf{n} = i$. Therefore:
 \end{aligned}
 \end{equation}
 
-and for face $D-A$, the plate is impermeable, so fluid cannot pass through it and thus $v = 0$. Nevertheless, we can now write our mass balance as:
+and for face $D-A$, the plate is impermeable, so fluid cannot pass through it. Thus $v = 0$. Nevertheless, we can now write our mass balance as:
 
 \begin{equation}
 \begin{aligned}
@@ -189,7 +189,7 @@ and the pressure forces acting on faces $B-C$ and $A-D$ as:
     F_{BC, \, AD} = 0
 \end{equation}
 
-Because there is no component along the $x$-direcetion. Next, the shear stress on face $B-C$ can be written as:
+Because there is no component along the $x$-direction. Next, the shear stress on face $B-C$ can be written as:
 
 \begin{equation}
     \tau_{yx}=\mu\frac{\partial u}{\partial y}
@@ -267,7 +267,7 @@ Now, from part a we have:
 \end{aligned}
 \end{equation}
 
-Therefore we can write:
+Therefore, we can write:
 
 \begin{equation}
 \begin{aligned}
@@ -414,7 +414,7 @@ Consider steady parallel flow of a constant-property fluid over a flat plate. Wh
 
 \textbf{5--13, Solution:}
 
-We can begin with the thermal boundary layer energy equation for steady, two-dimensional, laminar flow over a flat plate with constant fluid properties and negigible viscous dissipation:
+We can begin with the thermal boundary layer energy equation for steady, two-dimensional, laminar flow over a flat plate with constant fluid properties and negligible viscous dissipation:
 
 \begin{equation}
     \frac{d^2\theta}{d\eta^2}+\frac{\text{Pr}}{2}\,F\,\frac{d\theta}{d\eta}=0
@@ -647,7 +647,7 @@ Now, we also know that at the wall:
     q_w=h\,(T_w-T_\infty)
 \end{equation}
 
-Therefore we have:
+Therefore, we have:
 
 \begin{equation}
 \begin{aligned}
