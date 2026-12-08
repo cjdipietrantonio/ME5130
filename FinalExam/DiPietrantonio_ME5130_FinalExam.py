@@ -64,6 +64,7 @@ ETA_INF_FS = 15.0        # numerical infinity for 2d (eta = y sqrt(U/(nu x)))
 ETA_INF_BSL = 10.0       # numerical infinity for 2e (BSL eta = half of the 2d eta, so this is 20 in 2d's eta)
 TOL = 1e-12              # bisection stops when the bracket width < TOL * (upper end)
 EDGE_TOL = 1e-6          # a converged profile must be flat at eta_inf: |slope| < EDGE_TOL
+CONV_TOL = 1e-6          # 2d convergence checks 2-5 must each be below this (results are reported to 6 decimals)
 RUN_STUDIES = True       # False skips the step / domain / bracket studies (faster run)
 BSL_OVERLAY = "both"     # BSL's Lambda = 0.72, K = 0 curve on the 2e plot:
                          #   "equation"  = computed from BSL Eq. 19.3-32
@@ -154,6 +155,16 @@ def find_upper_bracket(trial, s_start):
     while trial(s_hi) != +1:                                # not too big yet
         s_hi = 2.0 * s_hi                                   # so double it
     return s_hi
+
+
+def pass_fail(value, tol=CONV_TOL):
+    """Convergence check: 'PASS' if |value| < tol, otherwise 'FAIL'."""
+    return "PASS" if abs(value) < tol else "FAIL"
+
+
+def table_row(cells, widths):
+    """One printed table line: each cell is centered in its column width, so values line up under their headers."""
+    return "".join(str(c).center(w) for c, w in zip(cells, widths))
 
 
 def simpson(g, x):
@@ -279,13 +290,14 @@ def separation_study(m_near=(-0.09040, -0.09041, -0.09042, -0.090428, -0.090429)
     print("   check, h = 0.005:      m_sep = %.7f" % find_separation(h=0.005)[0])        # half the step size
     print("   check, eta_inf = 20:   m_sep = %.7f" % find_separation(eta_inf=20.0)[0])   # longer domain
 
-    print(" m           F''(0)")
+    w = [12, 40]                                                # column widths
+    print(table_row(["m", "F''(0)"], w))
     for m in m_near:
         try:
             s = solve_falkner_skan(m, 0.0)["fpp0"]               # approximate value near separation is 0
-            print(" %-10.6f  %.5f" % (m, s))
+            print(table_row(["%.6f" % m, "%.5f" % s], w))
         except ValueError:                                      # no bracket: even F''(0) = 0 overshoots U
-            print(" %-10.6f  no attached solution (past separation)" % m)
+            print(table_row(["%.6f" % m, "no attached solution (past separation)"], w))
 
 
 # =============================================================================
@@ -370,7 +382,8 @@ def bsl_equation_19_3_32(vel, Lam):
 def fs_step_study(steps=(0.04, 0.02, 0.01, 0.005, 0.0025)):
     """Grid (step-size) independence of F''(0) for every m."""
     print("\n2d STEP-SIZE STUDY: F''(0) for each RK4 step size h (eta_inf = %.0f)" % ETA_INF_FS)
-    print(" m          " + "".join("   h = %-8g" % h for h in steps) + "  observed order")
+    w = [10] + [15] * len(steps) + [16]                           # column widths
+    print(table_row(["m"] + ["h = %g" % h for h in steps] + ["observed order"], w))
     table = np.zeros((len(M_VALUES), len(steps)))                 # rows: m values, columns: step sizes
     for i, (m, guess) in enumerate(zip(M_VALUES, FPP0_APPROX)):
         for j, h in enumerate(steps):
@@ -378,27 +391,44 @@ def fs_step_study(steps=(0.04, 0.02, 0.01, 0.005, 0.0025)):
         e1 = abs(table[i, 0] - table[i, 1])                        # change from h = 0.04 to 0.02
         e2 = abs(table[i, 1] - table[i, 2])                        # change from h = 0.02 to 0.01
         order = np.log2(e1 / e2) if e2 > 0 else np.nan             # halving h cuts the change by 2^order (RK4: 4)
-        print(" %-9s" % M_LABELS[i] + "".join("  %.10f" % v for v in table[i]) + "   %.2f" % order)
+        print(table_row([M_LABELS[i]] + ["%.10f" % v for v in table[i]] + ["%.2f" % order], w))
+
+    # Check 4: halving the step size must change F''(0) by less than CONV_TOL
+    print("\n2d CHECK 4: change in F''(0) when the step size is halved (must be < %g; the chosen step is h = %g)" % (CONV_TOL, H))
+    w = [10] + [22] * (len(steps) - 1)                            # column widths
+    print(table_row(["m"] + ["h = %g -> %g" % (steps[j], steps[j + 1]) for j in range(len(steps) - 1)], w))
+    for i in range(len(M_VALUES)):
+        changes = [abs(table[i, j + 1] - table[i, j]) for j in range(len(steps) - 1)]   # each pair is a halving
+        print(table_row([M_LABELS[i]] + ["%.1e %s" % (c, pass_fail(c)) for c in changes], w))
     return np.array(steps), table
 
 
 def fs_domain_study(eta_infs=(10.0, 15.0, 20.0)):
-    """Domain (numerical infinity) independence of F''(0), delta1 and delta2."""
-    print("\n2d DOMAIN STUDY: results for each numerical infinity eta_inf (h = %g)" % H)
-    print(" m          eta_inf   F''(0)          delta1*sqrt(U/nu x)  delta2*sqrt(U/nu x)  F''(eta_inf)")
+    """Domain (numerical infinity) independence of F''(0), delta1 and delta2, with convergence checks 3 and 5."""
+    print("\n2d DOMAIN STUDY: results for each numerical infinity eta_inf (h = %g); checks 3 and 5 must be < %g" % (H, CONV_TOL))
+    w = [10, 9, 15, 21, 21, 23, 33]                                         # column widths
+    print(table_row(["m", "eta_inf", "F''(0)", "delta1*sqrt(U/nu x)", "delta2*sqrt(U/nu x)",
+                     "check 3: F''(eta_inf)", "check 5: change at next eta_inf"], w))
     for m, guess, label in zip(M_VALUES, FPP0_APPROX, M_LABELS):
-        for e in eta_infs:
-            sol = solve_falkner_skan(m, guess, eta_inf=e)           # same problem, longer or shorter domain
+        sols = [solve_falkner_skan(m, guess, eta_inf=e) for e in eta_infs]    # same problem, shorter or longer domain
+        for k, (e, sol) in enumerate(zip(eta_infs, sols)):
             d1, d2, _ = thicknesses(sol)
-            print(" %-9s  %5.1f    %.10f   %.8f           %.8f           %+.1e" % (label, e, sol["fpp0"], d1, d2, sol["edge"]))
+            check5 = ""                                                      # the largest eta_inf has nothing to compare with
+            if k + 1 < len(sols):                                            # there is a larger eta_inf to compare with
+                change = abs(sols[k + 1]["fpp0"] - sol["fpp0"])              # check 5 for this eta_inf
+                check5 = "%.1e %s" % (change, pass_fail(change))
+            print(table_row([label, "%.1f" % e, "%.10f" % sol["fpp0"], "%.8f" % d1, "%.8f" % d2,
+                             "%+.1e %s" % (sol["edge"], pass_fail(sol["edge"])), check5], w))
 
 
 def fs_bracket_study(m=-0.09041, guess=0.0, starts=(0.01, 0.1, 1.0, 5.0)):
     """Independence of the starting guess (upper end of the first bracket)."""
     print("\n2d STARTING-GUESS STUDY for m = %g: F''(0) for different starting brackets [0, s_hi]" % m)
+    w = [14, 18, 24]                                                # column widths
+    print(table_row(["first s_hi", "F''(0)", "bisection iterations"], w))
     for s0 in starts:
         sol = solve_falkner_skan(m, guess, s_hi_start=s0)           # only the starting bracket changes
-        print("   first s_hi = %-5g ->  F''(0) = %.12f   (%d bisection iterations)" % (s0, sol["fpp0"], len(sol["history"])))
+        print(table_row(["%g" % s0, "%.12f" % sol["fpp0"], "%d" % len(sol["history"])], w))
 
 
 def bsl_table_check():
@@ -407,11 +437,12 @@ def bsl_table_check():
     bsl_table = {1.0: (0.2067, 0.1419, 0.03423), 0.5: (0.6644, 0.6580, 0.5587), 0.0: (1.170, 1.328, 1.689),
                  -1.0: (2.288, 2.916, 4.892), -3.0: (4.765, 6.529, 12.41), -5.0: (7.402, 10.36, 20.26)}
     print("\n2e/2f CHECK AGAINST BSL (1960) TABLE 19.3-1: 2 dPi/deta(0), this code / BSL")
-    print("    K      Lambda = 0.7          Lambda = 1.0          Lambda = 2.0")
+    w = [8, 22, 22, 22]                                             # column widths
+    print(table_row(["K", "Lambda = 0.7", "Lambda = 1.0", "Lambda = 2.0"], w))
     for K, row in bsl_table.items():
         vel = solve_bsl_velocity(K)                                 # step 1 for this K
         mine = [2.0 * solve_bsl_scalar(vel, Lam)["dPi0"] for Lam in (0.7, 1.0, 2.0)]   # step 2 for each Lambda
-        print("  %5.1f   " % K + "   ".join("%8.4f / %-8.4g" % (a, b) for a, b in zip(mine, row)))
+        print(table_row(["%.1f" % K] + ["%.4f / %.4g" % (a, b) for a, b in zip(mine, row)], w))
 
 
 # =============================================================================
@@ -522,14 +553,18 @@ def main():
     # Solve the Falkner-Skan equation for every m (shooting on F''(0))
     sols = [solve_falkner_skan(m, g) for m, g in zip(M_VALUES, FPP0_APPROX)]
 
-    # Table for 2d: refined F''(0), delta1 and delta2, plus the convergence checks
+    # Table for 2d: refined F''(0), delta1 and delta2, plus convergence checks 1-3
     print("2d RESULTS (h = %g, eta_inf = %g)" % (H, ETA_INF_FS))
-    print(" m          F''(0) approx   F''(0) refined   delta1*sqrt(U/nu x)   delta2*sqrt(U/nu x)"
-          "   delta2 (direct integral)   |F'(inf)-1|   |F''(inf)|")
+    print("   check 1 (bisection bracket < %g x s_hi) is built into bisection(): it only returns once it holds" % TOL)
+    print("   checks 2 and 3 must be < %g" % CONV_TOL)
+    w = [10, 16, 17, 22, 22, 27, 23, 22]                                  # column widths
+    print(table_row(["m", "F''(0) approx", "F''(0) refined", "delta1*sqrt(U/nu x)", "delta2*sqrt(U/nu x)",
+                     "delta2 (direct integral)", "check 2: |F'(inf)-1|", "check 3: |F''(inf)|"], w))
     for sol, g, label in zip(sols, FPP0_APPROX, M_LABELS):
         d1, d2, d2_direct = thicknesses(sol)
-        print(" %-9s  %-13g   %.6f         %.5f               %.5f               %.5f                    %.1e       %.1e"
-              % (label, g, sol["fpp0"], d1, d2, d2_direct, abs(sol["residual"]), abs(sol["edge"])))
+        print(table_row([label, "%g" % g, "%.6f" % sol["fpp0"], "%.5f" % d1, "%.5f" % d2, "%.5f" % d2_direct,
+                         "%.1e %s" % (abs(sol["residual"]), pass_fail(sol["residual"])),
+                         "%.1e %s" % (abs(sol["edge"]), pass_fail(sol["edge"]))], w))
 
     # Plots for 2d
     plot_fs_profiles(sols, "eta_minus_F", 10.0, r"$\eta - F$", "DiPietrantonio_ME5130_Final_P2d_eta_minus_F.png")
@@ -539,7 +574,7 @@ def main():
     # Separation point (zero wall shear) and F''(0) just before it
     separation_study()
 
-    # Step-size, domain and starting-guess independence for 2d
+    # Step-size, domain and starting-guess independence for 2d (convergence checks 4 and 5)
     if RUN_STUDIES:
         steps, table = fs_step_study()
         plot_step_study(steps, table, "DiPietrantonio_ME5130_Final_P2d_step_study.png")
@@ -551,22 +586,31 @@ def main():
     vel0 = solve_bsl_velocity(K_2E)
     temps = [solve_bsl_scalar(vel0, Lam) for Lam in LAMBDAS_2E]
     eta99_v = np.interp(0.99, vel0["Pv"], vel0["eta"])                    # where the velocity profile reaches 0.99
-    print("\n2e RESULTS (K = 0, h = %g, eta_inf = %g)" % (H, ETA_INF_BSL))
-    print("   velocity: 2 dPi_v/deta(0) = %.5f  (= 4 F''(0) of the m = 0 case in 2d),  Pi_v = 0.99 at eta = %.2f,  |dPi_v/deta(inf)| = %.1e"
-          % (2.0 * vel0["dPv0"], eta99_v, abs(vel0["edge"])))
-    print(" Lambda   2 dPi_T/deta(0)   Pohlhausen   difference   Pi_T = 0.99 at eta   delta_T/delta   Lambda^(-1/3)   |dPi_T/deta(inf)|")
+    fpp0_flat = sols[M_VALUES.index(0.0)]["fpp0"]                         # F''(0) of the 2d flat plate (m = 0)
+    print("\n2e RESULTS (K = 0, h = %g, eta_inf = %g; every eta here is BSL's eta)" % (H, ETA_INF_BSL))
+    print("   Step 1, velocity (Lambda = 1):")
+    print("      2 dPi_v/deta(0) = %.5f   (check: 4 x F''(0) of the 2d flat plate = 4 x %.6f = %.5f)"
+          % (2.0 * vel0["dPv0"], fpp0_flat, 4.0 * fpp0_flat))
+    print("      Pi_v = 0.99 at eta = %.2f   (velocity boundary-layer thickness delta, used for delta_T/delta below)" % eta99_v)
+    print("      |dPi_v/deta(inf)| = %.1e   (the velocity profile is flat at the edge)" % abs(vel0["edge"]))
+    print("   Step 2, temperature (one row per Lambda = Pr):")
+    w = [8, 18, 13, 13, 21, 16, 16, 20]                                   # column widths
+    print(table_row(["Lambda", "2 dPi_T/deta(0)", "Pohlhausen", "difference", "Pi_T = 0.99 at eta",
+                     "delta_T/delta", "Lambda^(-1/3)", "|dPi_T/deta(inf)|"], w))
     for p in temps:
         eta99 = np.interp(0.99, p["Pi"], p["eta"])                        # where the temperature profile reaches 0.99
         pohl = 1.328 * p["Lam"]**(1.0 / 3.0)                              # 2 x BSL Eq. 19.3-44 (= 4 x 0.332 Pr^(1/3) in Set 4)
-        print(" %-6g   %.5f           %.5f      %+5.1f %%      %.2f                 %.2f            %.2f            %.1e"
-              % (p["Lam"], 2.0 * p["dPi0"], pohl, 100.0 * (2.0 * p["dPi0"] / pohl - 1.0),
-                 eta99, eta99 / eta99_v, p["Lam"]**(-1.0 / 3.0), abs(p["edge"])))
+        print(table_row(["%g" % p["Lam"], "%.5f" % (2.0 * p["dPi0"]), "%.5f" % pohl,
+                         "%+.1f %%" % (100.0 * (2.0 * p["dPi0"] / pohl - 1.0)), "%.2f" % eta99,
+                         "%.2f" % (eta99 / eta99_v), "%.2f" % p["Lam"]**(-1.0 / 3.0), "%.1e" % abs(p["edge"])], w))
     p072 = temps[LAMBDAS_2E.index(0.72)]                                  # the Lambda = 0.72 profile
     bsl072 = bsl_equation_19_3_32(vel0, 0.72)                             # BSL's formula, Eq. 19.3-32, same f
-    print("   Lambda = 0.72 from BSL Eq. 19.3-32/33: 2 dPi/deta(0) = %.5f; largest difference from the shooting profile = %.1e"
-          % (2.0 * bsl072["dPi0"], np.abs(bsl072["Pi"] - p072["Pi"]).max()))
+    print("   Check of the Lambda = 0.72 row, computed again with BSL's formula (Eq. 19.3-32/33, same f):")
+    print("      2 dPi_T/deta(0) = %.5f   (shooting: %.5f)" % (2.0 * bsl072["dPi0"], 2.0 * p072["dPi0"]))
+    print("      largest difference between the two Pi_T curves = %.1e" % np.abs(bsl072["Pi"] - p072["Pi"]).max())
     dev = np.interp(BSL_ETA, p072["eta"], p072["Pi"]) - BSL_PI            # this code minus BSL at the digitized points
-    print("   Lambda = 0.72 vs digitized BSL Fig. 19.3-2: largest difference in Pi = %.4f" % np.abs(dev).max())
+    print("   Check of the Lambda = 0.72 row against BSL's printed curve (%d points read off Fig. 19.3-2, including the origin):" % len(BSL_ETA))
+    print("      largest difference in Pi_T = %.4f" % np.abs(dev).max())
     plot_bsl(temps, [r"$\Lambda$ = Pr = %g" % L for L in LAMBDAS_2E], r"$\Pi_T = (T - T_0)/(T_\infty - T_0)$",
              "DiPietrantonio_ME5130_Final_P2e_temperature.png", bsl072)
 
@@ -575,6 +619,6 @@ def main():
         bsl_table_check()
 
     #plt.show()
-    
+
 if __name__ == "__main__":
     main()
