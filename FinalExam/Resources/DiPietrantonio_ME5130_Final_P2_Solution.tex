@@ -1,0 +1,512 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[font=small, labelfont=bf]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\linespread{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\jot}{8pt}
+\setlength{\emergencystretch}{3em}
+\numberwithin{equation}{section}
+\renewcommand{\thesection}{2\alph{section}}   % sections are numbered 2a, 2b, ...
+
+% A numbered step: bold label, then the text on the same line
+\newcommand{\stp}[1]{\par\vspace{6pt}\noindent\textbf{#1}\quad}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries ME 5130 Advanced Heat and Mass Transfer: Final Assessment}\\[6pt]
+{\large Problem 2: Wedge-Flow Boundary Layers (Falkner--Skan) and the Flat Plate\\ with Mass Transfer (BSL 1960, \S19.3)}\\[6pt]
+{\normalsize DiPietrantonio \quad$\cdot$\quad Fall 2026}
+\end{center}
+
+\textbf{Notation.} Derivatives with respect to $\eta$ are written $dF/d\eta$, $d^2F/d\eta^2$ and $d^3F/d\eta^3$ (the problem statement writes $F'$, $F''$ and $F'''$). In 2e and 2f, BSL's similarity variable is written $\eta_B$; it equals $\eta/2$. Bracketed numbers are the references at the end, with page numbers.
+
+%==========================================================================
+\section{Wedge-flow boundary-layer equations}
+%==========================================================================
+
+\textbf{Given.} The free-stream speed along the wedge surface is $U = Cx^m$, with $m = \beta/(2-\beta)$ for a wedge of angle $\beta\pi$ [1, p.~3].
+
+\textbf{Find.} Show that the continuity and $x$-motion equations of Problems 1a and 1b reduce to
+\begin{equation}
+\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0, \qquad
+u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} = \frac{m}{x}\,U^2 + \nu\frac{\partial^2 u}{\partial y^2}
+\label{eq:2a}
+\end{equation}
+with $u = v = 0$ at $y = 0$, and $u \to U$, $v \to 0$ as $y \to \infty$.
+
+\textbf{Assumptions.} Steady, two-dimensional, laminar flow; constant $\rho$ and $\mu$, so $\nu = \mu/\rho$ is constant; no body force; a thin boundary layer, $\delta \ll x$ (large $\mathrm{Re}_x$).
+
+\stp{Step 1. Governing equations.} From Problems 1a and 1b [1, p.~1; 2, p.~4]:
+\begin{align}
+&\frac{\partial u}{\partial x} + \frac{\partial v}{\partial y} = 0 \\
+&\rho\left(u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}\right) = -\frac{\partial p}{\partial x} + \mu\left(\frac{\partial^2 u}{\partial x^2} + \frac{\partial^2 u}{\partial y^2}\right) + B_x \label{eq:xmom}\\
+&\rho\left(u\frac{\partial v}{\partial x} + v\frac{\partial v}{\partial y}\right) = -\frac{\partial p}{\partial y} + \mu\left(\frac{\partial^2 v}{\partial x^2} + \frac{\partial^2 v}{\partial y^2}\right) + B_y \label{eq:ymom}
+\end{align}
+
+\stp{Step 2. No body force.} $B_x$ and $B_y$ are body forces per unit volume, such as gravity, $\rho\vec{g}$. The flow is driven by the free stream, and for a constant-density fluid gravity only adds a hydrostatic pressure without changing $u$ or $v$. So
+\[
+B_x = B_y = 0,
+\]
+as in the wedge-flow and boundary-layer equations of [2, pp.~9 and 11].
+
+\stp{Step 3. Thin layer: $x$-motion.} Across the layer $u$ changes by $U$ over $\delta$; along it, by $U$ over $x$:
+\[
+\frac{\partial^2 u}{\partial y^2} \sim \frac{U}{\delta^2}, \qquad \frac{\partial^2 u}{\partial x^2} \sim \frac{U}{x^2}, \qquad \frac{\partial^2 u/\partial x^2}{\partial^2 u/\partial y^2} \sim \left(\frac{\delta}{x}\right)^2 \ll 1
+\]
+so $\mu\,\partial^2 u/\partial x^2$ is dropped (Problem 1f [1, p.~2]; [2, pp.~5--6]):
+\begin{equation}
+\rho\left(u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y}\right) = -\frac{\partial p}{\partial x} + \mu\frac{\partial^2 u}{\partial y^2} \label{eq:step3}
+\end{equation}
+
+\stp{Step 4. Thin layer: $y$-motion.} Continuity gives $v \sim (\delta/x)\,U$ [2, p.~5], so every term of Eq.~\eqref{eq:ymom} except the pressure (and body-force) term is small. What remains is the Problem 1f result $B_y' - \partial p'/\partial y' = 0$ [1, p.~2; 2, p.~6], which in dimensional form is $0 = B_y - \partial p/\partial y$ [2, p.~8]. With $B_y = 0$:
+\[
+\frac{\partial p}{\partial y} = 0 \quad\Longrightarrow\quad p = p(x), \qquad \frac{\partial p}{\partial x} = \frac{dp}{dx}
+\]
+The pressure across the layer equals the outer-flow pressure at the same $x$ [2, p.~7].
+
+\stp{Step 5. Pressure gradient from the outer flow.} Just outside the layer the flow is inviscid, so Bernoulli's equation holds [2, p.~9]:
+\[
+\frac{p}{\rho} + \frac{U^2}{2} = \text{const} \quad\Longrightarrow\quad \frac{1}{\rho}\frac{dp}{dx} + U\frac{dU}{dx} = 0 \quad\Longrightarrow\quad -\frac{1}{\rho}\frac{dp}{dx} = U\frac{dU}{dx}
+\]
+
+\stp{Step 6. Wedge free stream.} With $U = Cx^m$ [2, p.~11]:
+\[
+\frac{dU}{dx} = Cm\,x^{m-1} = \frac{m}{x}\,U \quad\Longrightarrow\quad -\frac{1}{\rho}\frac{dp}{dx} = \frac{m}{x}\,U^2
+\]
+So $m > 0$ gives a favorable gradient ($dp/dx < 0$) and $m < 0$ an adverse one ($dp/dx > 0$) [2, p.~34].
+
+\stp{Step 7. Result.} Divide Eq.~\eqref{eq:step3} by $\rho$, use $\nu = \mu/\rho$, and substitute Step 6:
+\[
+\boxed{\;u\frac{\partial u}{\partial x} + v\frac{\partial u}{\partial y} = \frac{m}{x}\,U^2 + \nu\frac{\partial^2 u}{\partial y^2}\;}
+\]
+Continuity is unchanged. This is Eq.~\eqref{eq:2a}.
+
+\stp{Step 8. Boundary conditions.} At $y = 0$: $u = 0$ (no slip) and $v = 0$ (no flow through the wall). As $y \to \infty$ (outside the layer): $u \to U$, and $v \to 0$ to within $O(\delta/x)$ [2, p.~4]. The condition on $v$ far away is not needed in 2b.
+
+\textbf{Wedge angle.} Solving $m = \beta/(2-\beta)$ for $\beta$: $m(2-\beta) = \beta$, so $2m = \beta(1+m)$ and $\beta = 2m/(1+m)$ [2, p.~9]. The eight cases of 2d:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l cccccccc}
+\toprule
+$m$ & 5 & 1 & 1/3 & 1/9 & 0 & $-0.06542$ & $-0.08257$ & $-0.09041$ \\
+$\beta$ & 1.667 & 1 & 0.5 & 0.2 & 0 & $-0.140$ & $-0.180$ & $-0.1988$ \\
+$\beta\pi$ (deg) & 300 & 180 & 90 & 36 & 0 & $-25$ & $-32$ & $-36$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==========================================================================
+\section{Similarity transformation}
+%==========================================================================
+
+\textbf{Given.} $\eta = y\sqrt{U/(\nu x)}$, $\psi = (\nu U x)^{1/2}F(\eta)$, $u = \partial\psi/\partial y$, $v = -\partial\psi/\partial x$, $U = Cx^m$ [1, p.~3].
+
+\textbf{Find.} Show that Eq.~\eqref{eq:2a} becomes the Falkner--Skan equation.
+
+\stp{Step 1. Continuity.} $\partial u/\partial x + \partial v/\partial y = \partial^2\psi/\partial x\partial y - \partial^2\psi/\partial y\partial x = 0$ for any smooth $\psi$, so only the $x$-motion equation must be transformed [2, p.~13].
+
+\stp{Step 2. $\eta$, $\psi$ and the derivatives of $\eta$.} With $U = Cx^m$ [2, pp.~30--31]:
+\[
+\eta = y\sqrt{\frac{C}{\nu}}\;x^{(m-1)/2}, \qquad \psi = \sqrt{\nu C}\;x^{(m+1)/2}F(\eta)
+\]
+\[
+\frac{\partial\eta}{\partial y} = \sqrt{\frac{U}{\nu x}}, \qquad \frac{\partial\eta}{\partial x} = y\sqrt{\frac{C}{\nu}}\;\frac{m-1}{2}\,x^{(m-3)/2} = \frac{m-1}{2}\,\frac{\eta}{x}
+\]
+
+\stp{Step 3. Velocity $u$.} At fixed $x$, by the chain rule [2, p.~29]:
+\[
+u = \frac{\partial\psi}{\partial y} = \sqrt{\nu U x}\;\frac{dF}{d\eta}\,\sqrt{\frac{U}{\nu x}} = U\,\frac{dF}{d\eta}
+\]
+so $dF/d\eta = u/U$ is the velocity profile.
+
+\stp{Step 4. $\partial u/\partial x$.} Product rule on $U(x)\,dF/d\eta$, with $dU/dx = (m/x)U$ [2, pp.~29--30]:
+\[
+\frac{\partial u}{\partial x} = \frac{dU}{dx}\frac{dF}{d\eta} + U\frac{d^2F}{d\eta^2}\frac{\partial\eta}{\partial x} = \frac{m}{x}\,U\frac{dF}{d\eta} + \frac{m-1}{2}\,\frac{\eta}{x}\,U\frac{d^2F}{d\eta^2}
+\]
+
+\stp{Step 5. Velocity $v$.} Product rule on $\psi = \sqrt{\nu C}\,x^{(m+1)/2}F$, with $\sqrt{\nu C}\,x^{(m-1)/2} = \sqrt{\nu U/x}$ [2, pp.~31--32]:
+\[
+\frac{\partial\psi}{\partial x} = \sqrt{\frac{\nu U}{x}}\left[\frac{m+1}{2}\,F + \frac{m-1}{2}\,\eta\frac{dF}{d\eta}\right]
+\quad\Longrightarrow\quad
+v = \sqrt{\frac{\nu U}{x}}\;\frac{m+1}{2}\left[-F + \frac{1-m}{1+m}\,\eta\frac{dF}{d\eta}\right]
+\]
+
+\stp{Step 6. $\partial u/\partial y$ and $\partial^2 u/\partial y^2$.} $U$ is constant at fixed $x$ [2, p.~32]:
+\[
+\frac{\partial u}{\partial y} = U\sqrt{\frac{U}{\nu x}}\;\frac{d^2F}{d\eta^2}, \qquad \frac{\partial^2 u}{\partial y^2} = \frac{U^2}{\nu x}\;\frac{d^3F}{d\eta^3}
+\]
+
+\stp{Step 7. Substitute into Eq.~\eqref{eq:2a}.} Every term carries the factor $U^2/x$ [2, p.~33]:
+\begin{align*}
+u\frac{\partial u}{\partial x} &= \frac{U^2}{x}\left[m\left(\frac{dF}{d\eta}\right)^2 + \frac{m-1}{2}\,\eta\frac{dF}{d\eta}\frac{d^2F}{d\eta^2}\right]\\
+v\frac{\partial u}{\partial y} &= \frac{U^2}{x}\left[-\frac{m+1}{2}\,F\frac{d^2F}{d\eta^2} + \frac{1-m}{2}\,\eta\frac{dF}{d\eta}\frac{d^2F}{d\eta^2}\right]\\
+\frac{m}{x}\,U^2 + \nu\frac{\partial^2 u}{\partial y^2} &= \frac{U^2}{x}\left[m + \frac{d^3F}{d\eta^3}\right]
+\end{align*}
+Divide by $U^2/x$. The $\eta\,(dF/d\eta)(d^2F/d\eta^2)$ terms cancel because $\frac{m-1}{2} + \frac{1-m}{2} = 0$, and $x$ disappears because $U$ is a power of $x$. Rearranging:
+\begin{equation}
+\boxed{\;\frac{d^3F}{d\eta^3} + \frac{m+1}{2}\,F\,\frac{d^2F}{d\eta^2} + m\left[1 - \left(\frac{dF}{d\eta}\right)^2\right] = 0\;}
+\label{eq:FS}
+\end{equation}
+
+\stp{Step 8. Boundary conditions.} $u = 0$ at $y = 0$ gives $dF/d\eta(0) = 0$; $v = 0$ at $y = 0$ (where the $\eta$ term vanishes) gives $F(0) = 0$; $u \to U$ gives $dF/d\eta(\infty) = 1$ [2, p.~33]. For $m = 0$, Eq.~\eqref{eq:FS} is the Blasius equation [2, p.~16].
+
+%==========================================================================
+\section{Displacement and momentum thickness}
+%==========================================================================
+
+\textbf{Displacement thickness.} By definition [2, p.~19], and with $dy = \sqrt{\nu x/U}\,d\eta$ at fixed $x$ and $u/U = dF/d\eta$:
+\[
+\delta_1 = \int_0^\infty\left(1 - \frac{u}{U}\right)dy = \sqrt{\frac{\nu x}{U}}\int_0^\infty\left(1 - \frac{dF}{d\eta}\right)d\eta = \sqrt{\frac{\nu x}{U}}\,\Bigl[\eta - F\Bigr]_0^\infty
+\]
+and since $F(0) = 0$,
+\begin{equation}
+\boxed{\;\delta_1\sqrt{\frac{U}{\nu x}} = (\eta - F)\Big|_\infty \equiv I_1\;}
+\label{eq:d1}
+\end{equation}
+
+\textbf{Momentum thickness.} By definition [2, p.~19], with the same change of variable:
+\[
+\delta_2\sqrt{\frac{U}{\nu x}} = \int_0^\infty \frac{dF}{d\eta}\left(1 - \frac{dF}{d\eta}\right)d\eta \equiv I_2
+\]
+Integrate by parts with $a = 1 - dF/d\eta$ and $db = (dF/d\eta)\,d\eta$, so $b = F$ [2, p.~20]:
+\[
+I_2 = \Bigl[F\left(1 - \frac{dF}{d\eta}\right)\Bigr]_0^\infty + \int_0^\infty F\,\frac{d^2F}{d\eta^2}\,d\eta = \int_0^\infty F\,\frac{d^2F}{d\eta^2}\,d\eta
+\]
+The bracket vanishes at both ends: $F(0) = 0$, and $1 - dF/d\eta$ decays much faster than $F$ grows [2, p.~17]. Replace $F\,d^2F/d\eta^2$ using Eq.~\eqref{eq:FS}:
+\[
+I_2 = -\frac{2}{m+1}\left\{\int_0^\infty \frac{d^3F}{d\eta^3}\,d\eta + m\int_0^\infty\left[1 - \left(\frac{dF}{d\eta}\right)^2\right]d\eta\right\}
+\]
+The first integral is $\frac{d^2F}{d\eta^2}(\infty) - \frac{d^2F}{d\eta^2}(0) = -\frac{d^2F}{d\eta^2}(0)$. For the second, $1 - (dF/d\eta)^2 = (1 - dF/d\eta) + (dF/d\eta)(1 - dF/d\eta)$, so it equals $I_1 + I_2$. Hence
+\[
+I_2 = \frac{2}{m+1}\left[\frac{d^2F}{d\eta^2}(0) - mI_1 - mI_2\right]
+\quad\Longrightarrow\quad
+\frac{3m+1}{2}\,I_2 = \frac{d^2F}{d\eta^2}(0) - mI_1
+\]
+\begin{equation}
+\boxed{\;\delta_2\sqrt{\frac{U}{\nu x}} = \frac{2\left[\dfrac{d^2F}{d\eta^2}(0) - m\,(\eta - F)\big|_\infty\right]}{3m+1}\;}
+\label{eq:d2}
+\end{equation}
+For $m = 0$ this gives $2\,d^2F/d\eta^2(0) = 0.664$, the flat-plate result [2, p.~20].
+
+%==========================================================================
+\section{Numerical solution of the Falkner--Skan equation}
+%==========================================================================
+
+\subsection*{Method}
+
+\stp{First-order system.} With $Y_1 = F$, $Y_2 = dF/d\eta$, $Y_3 = d^2F/d\eta^2$, Eq.~\eqref{eq:FS} becomes
+\[
+\frac{dY_1}{d\eta} = Y_2, \qquad \frac{dY_2}{d\eta} = Y_3, \qquad \frac{dY_3}{d\eta} = -\frac{m+1}{2}\,Y_1Y_3 - m\left(1 - Y_2^2\right),
+\]
+with $Y_1(0) = 0$, $Y_2(0) = 0$ and the unknown $Y_3(0) = s = d^2F/d\eta^2(0)$.
+
+\stp{Shooting.} For a trial $s$ the system is marched from the wall with fixed-step 4th-order Runge--Kutta ($h = 0.01$) to a numerical infinity $\eta_\infty = 15$, and $s$ is adjusted until $dF/d\eta(\eta_\infty) = 1$ [2, pp.~16, 28, 34]. The flat-plate layer reaches $u/U = 0.99$ at $\eta \approx 5$ [2, p.~18] and the thickest case ($m = -0.09041$) at $\eta \approx 7.1$, so $\eta_\infty = 15$ lies well outside every layer.
+
+\stp{Correcting the guess (bisection).} Each trial is labeled \emph{too big} if $dF/d\eta$ exceeds 1, \emph{too small} if $d^2F/d\eta^2$ turns negative while $dF/d\eta < 1$, and otherwise by comparing $dF/d\eta(\eta_\infty)$ with 1. The march stops as soon as the label is known, which prevents overflow for $m = 5$ and 1. Starting from $s_{lo} = 0$ and $s_{hi} = 1.5\times(\text{given approximate value}) + 0.1$ (doubled until too big), the bracket is halved until it is narrower than $10^{-12}s_{hi}$ (41--45 iterations). Bisection was chosen because it cannot diverge, because starting at $s = 0$ keeps it on the attached branch for $m < 0$ (a second, reverse-flow branch exists [2, pp.~34--35]), and because near separation $dF/d\eta(\eta_\infty)$ is nearly insensitive to $s$, which makes Newton or secant iteration unreliable.
+
+\stp{Convergence criteria.} A case is accepted when (1) the bisection bracket is below $10^{-12}s_{hi}$; (2) $|dF/d\eta(\eta_\infty) - 1| \le 2.2\times10^{-10}$; (3) the profile is flat at the edge, $|d^2F/d\eta^2(\eta_\infty)| \le 4.9\times10^{-11}$ (required $< 10^{-6}$); (4) the answer is step-size independent; and (5) it is domain independent.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\linewidth]{DiPietrantonio_ME5130_Final_P2d_shooting_convergence.png}
+\caption{Bisection convergence: error in $d^2F/d\eta^2(0)$ at each iteration (dashed: $m < 0$).}
+\end{figure}
+
+\subsection*{Step-size and input independence}
+
+\begin{table}[H]
+\centering
+\small
+\caption{$d^2F/d\eta^2(0)$ for five RK4 step sizes ($\eta_\infty = 15$). $p$ is the observed order, $\log_2$ of the ratio of successive changes; RK4 should give 4.}
+\begin{tabular}{l ccccc c}
+\toprule
+$m$ & $h = 0.04$ & $h = 0.02$ & $h = 0.01$ & $h = 0.005$ & $h = 0.0025$ & $p$ \\
+\midrule
+5          & 2.6852782640 & 2.6852798634 & 2.6852799616 & 2.6852799677 & 2.6852799681 & 4.03 \\
+1          & 1.2325876326 & 1.2325876553 & 1.2325876567 & 1.2325876568 & 1.2325876568 & 4.03 \\
+1/3        & 0.7574475804 & 0.7574475807 & 0.7574475807 & 0.7574475807 & 0.7574475807 & 4.23 \\
+1/9        & 0.5118420583 & 0.5118420579 & 0.5118420578 & 0.5118420578 & 0.5118420578 & 3.95 \\
+0          & 0.3320573364 & 0.3320573362 & 0.3320573362 & 0.3320573362 & 0.3320573362 & 3.98 \\
+$-0.06542$ & 0.1638821462 & 0.1638821460 & 0.1638821460 & 0.1638821460 & 0.1638821460 & 3.99 \\
+$-0.08257$ & 0.0871162958 & 0.0871162955 & 0.0871162955 & 0.0871162955 & 0.0871162955 & 4.00 \\
+$-0.09041$ & 0.0038394589 & 0.0038394531 & 0.0038394528 & 0.0038394528 & 0.0038394528 & 4.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Domain study ($h = 0.01$): selected cases. $\eta_\infty = 15$ and 20 agree to 10 digits for all eight $m$.}
+\begin{tabular}{l c c c c c}
+\toprule
+$m$ & $\eta_\infty$ & $d^2F/d\eta^2(0)$ & $\delta_1\sqrt{U/\nu x}$ & $\delta_2\sqrt{U/\nu x}$ & $d^2F/d\eta^2(\eta_\infty)$ \\
+\midrule
+5          & 10, 15, 20 & 2.6852799616 & 0.3090781 & 0.1424862 & $\le 10^{-10}$ \\
+0          & 10         & 0.3320573372 & 1.7207876 & 0.6641147 & $8.4\times10^{-9}$ \\
+0          & 15, 20     & 0.3320573362 & 1.7207877 & 0.6641147 & $\le 2\times10^{-20}$ \\
+$-0.09041$ & 10         & 0.0041002514 & 3.4530863 & 0.8680209 & $2.4\times10^{-5}$ \\
+$-0.09041$ & 15, 20     & 0.0038394528 & 3.4559818 & 0.8680236 & $\le 4\times10^{-14}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With $h = 0.01$ the wall slope is converged to about 9 digits, and the observed order is 4, as expected for RK4. $\eta_\infty = 10$ is too short for the thick $m < 0$ layers (7\% error for $m = -0.09041$), which is why $\eta_\infty = 15$ is used. The starting bracket does not matter: for $m = -0.09041$, $s_{hi} = 0.01$, 0.1, 1 and 5 all give $d^2F/d\eta^2(0) = 0.003839452789$ (42 to 51 iterations).
+
+\subsection*{Results}
+
+\begin{table}[H]
+\centering
+\caption{Completed 2d table ($h = 0.01$, $\eta_\infty = 15$). The given values are the starting guesses from [1] (``approximate -- must refine''). The last column is $\delta_2$ by direct Simpson integration, a check of Eq.~\eqref{eq:d2}.}
+\label{tab:2d}
+\begin{tabular}{l c c c c c}
+\toprule
+$m$ & $d^2F/d\eta^2(0)$ given & $d^2F/d\eta^2(0)$ refined & $\delta_1\sqrt{U/\nu x}$ & $\delta_2\sqrt{U/\nu x}$ & check \\
+\midrule
+5          & 2.6844  & 2.685280 & 0.30908 & 0.14249 & 0.14249 \\
+1          & 1.2326  & 1.232588 & 0.64790 & 0.29234 & 0.29234 \\
+1/3        & 0.75746 & 0.757448 & 0.98537 & 0.42899 & 0.42899 \\
+1/9        & 0.51199 & 0.511842 & 1.32039 & 0.54770 & 0.54770 \\
+0          & 0.33206 & 0.332057 & 1.72079 & 0.66411 & 0.66411 \\
+$-0.06542$ & 0.16372 & 0.163882 & 2.33459 & 0.78784 & 0.78784 \\
+$-0.08257$ & 0.08228 & 0.087116 & 2.76339 & 0.83821 & 0.83821 \\
+$-0.09041$ & 0       & 0.003839 & 3.45598 & 0.86802 & 0.86802 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\linewidth]{DiPietrantonio_ME5130_Final_P2d_eta_minus_F.png}
+\caption{$\eta - F$ against $\eta$. Each curve levels off at $\delta_1\sqrt{U/(\nu x)}$, Eq.~\eqref{eq:d1}.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.76\linewidth]{DiPietrantonio_ME5130_Final_P2d_Fprime.png}
+\caption{Velocity profiles $dF/d\eta = u/U$ against $\eta$.}
+\label{fig:Fp}
+\end{figure}
+
+\subsection*{Trends}
+
+\begin{itemize}[leftmargin=16pt, itemsep=3pt]
+\item \textbf{Wall friction.} $d^2F/d\eta^2(0)$, and with it $C_f/2 = (d^2F/d\eta^2)(0)\,\mathrm{Re}_x^{-1/2}$ [2, pp.~18, 34], increases steadily with $m$: accelerating flows (favorable gradient) have higher wall shear. It falls to nearly zero at $m = -0.09041$, matching the sketch of $F''(0)$ versus $m$ in [2, p.~34].
+\item \textbf{Thickness.} $\delta_1$ and $\delta_2$ grow as $m$ decreases (thinner layers for $m > 0$ [2, p.~34]). The profiles reach $u/U = 0.99$ at $\eta = 1.2$ for $m = 5$, 4.9 for $m = 0$, and 7.1 for $m = -0.09041$.
+\item \textbf{Flat plate.} $m = 0$ gives 0.33206, 1.72079 and 0.66411, matching [2, pp.~16, 19, 20].
+\item \textbf{Inflection for $m < 0$.} At the wall Eq.~\eqref{eq:FS} gives $d^3F/d\eta^3(0) = -m > 0$, so adverse-gradient profiles start curving upward and are S-shaped (Figure~\ref{fig:Fp}).
+\end{itemize}
+
+\subsection*{The case near separation}
+
+[2, p.~34] marks separation at $\beta = -0.1988$, which is $m = -0.1988/2.1988 = -0.09041$. Because $\beta$ is rounded, the script places separation at $m_{\text{sep}} = -0.090429$ ($\beta = -0.19884$), so $m = -0.09041$ sits just before it, with a small positive wall shear, $d^2F/d\eta^2(0) = 0.00384$ (the given 0 is the separation value). Near separation the result is very sensitive to $m$:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+$m$ & $-0.09040$ & $-0.09041$ & $-0.09042$ & $-0.090428$ & $-0.090429$ \\
+\midrule
+$d^2F/d\eta^2(0)$ & 0.00477 & 0.00384 & 0.00260 & 0.00066 & no attached solution \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This case is where a Newton-type shooting method tends to diverge, because the far-field velocity barely responds to $s$. Bisection with the early-stop test converged without difficulty. The case also has the thickest layer, which is what required $\eta_\infty = 15$. Its result does not change for any step from $h = 0.04$ to 0.0025.
+
+%==========================================================================
+\section{Temperature profiles, $K = 0$}
+%==========================================================================
+
+\textbf{Equations.} BSL (1960) writes the velocity, temperature and concentration profiles as $\Pi_v = v_x/v_\infty$, $\Pi_T = (T - T_0)/(T_\infty - T_0)$ and $\Pi_{AB} = (x_A - x_{A0})/(x_{A\infty} - x_{A0})$, with $\Lambda = 1$, Pr or Sc respectively, and $\eta_B = \frac{y}{2}\sqrt{v_\infty/(\nu x)}$ [3, pp.~610--611]. Eqs.~19.3-27 to 31 [3, pp.~611--612] are
+\[
+f = -K + \int_0^{\eta_B} 2\,\Pi_v\,d\bar{\eta}, \qquad -\Lambda f\,\frac{d\Pi}{d\eta_B} = \frac{d^2\Pi}{d\eta_B^2}, \qquad \Pi(0) = 0, \qquad \Pi(\infty) = 1
+\]
+where $K = (2v_{y0}/v_\infty)\sqrt{v_\infty x/\nu}$ is the dimensionless mass flux through the wall [3, p.~612]. Differentiating the first equation gives $df/d\eta_B = 2\Pi_v$ with $f(0) = -K$. For $K = 0$, $f(\eta_B) = F(2\eta_B)$, and the $\Pi$ equation in the variable $\eta = 2\eta_B$ is the energy equation $\theta'' + \frac{\mathrm{Pr}}{2}F\theta' = 0$ of [2, p.~21].
+
+\textbf{Method} (BSL's two steps [3, p.~612]). \emph{Step 1:} solve the velocity problem ($\Lambda = 1$) for $f$ and $\Pi_v$ by shooting on $d\Pi_v/d\eta_B(0)$ (RK4, $h = 0.01$, $\eta_{B\infty} = 10$, bisection). \emph{Step 2:} with $f$ known, the $\Pi$ equation is linear and homogeneous, so one trial with $d\Pi/d\eta_B(0) = 1$ is marched and divided by its value at $\eta_{B\infty}$. This is the numerical form of BSL's integrating-factor solution, Eqs.~19.3-32 and 33 [3, p.~612; 4, pp.~5--6]. For $K = 0$, Step 1 gives $2\,d\Pi_v/d\eta_B(0) = 1.32823 = 4\times0.332057$, consistent with 2d and with BSL's Table~19.3-1 value of 1.328 [3, p.~614].
+
+\begin{table}[H]
+\centering
+\caption{Temperature wall gradients for $K = 0$. Pohlhausen's formula is BSL Eq.~19.3-44, $d\Pi/d\eta_B(0) \approx 0.664\Lambda^{1/3}$, quoted as good to about $\pm2\%$ for $\Lambda \ge 0.6$ [3, p.~617].}
+\begin{tabular}{c c c c c}
+\toprule
+$\Lambda = \mathrm{Pr}$ & $2\,d\Pi_T/d\eta_B(0)$ & $1.328\,\Lambda^{1/3}$ & difference & $\Pi_T = 0.99$ at $\eta_B =$ \\
+\midrule
+0.5  & 1.03717 & 1.05403 & $-1.6\%$ & 3.22 \\
+0.72 & 1.18254 & 1.19026 & $-0.6\%$ & 2.79 \\
+3    & 1.94019 & 1.91531 & $+1.3\%$ & 1.65 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{DiPietrantonio_ME5130_Final_P2e_temperature.png}
+\caption{Temperature profiles for $K = 0$ in the format of BSL Fig.~19.3-2. BSL's $\Lambda = 0.72$, $K = 0$ solution is overlaid two ways: from BSL Eq.~19.3-32 (dotted) and read off BSL Fig.~19.3-2 (circles).}
+\end{figure}
+
+\textbf{Overlay.} BSL gives the $\Lambda = 0.72$ solution only as a curve in Fig.~19.3-2 [3, p.~613]. It is overlaid two ways. The circles are 23 points measured from a 300-dpi scan of the figure, calibrated on its grid lines (accuracy about $\pm0.002$); the computed profile is within 0.0024 of every point. The dotted line is BSL's Eq.~19.3-32 evaluated by trapezoidal quadrature with the computed $f$; it gives $2\,d\Pi/d\eta_B(0) = 1.18255$ and differs from the shooting profile by at most $2.2\times10^{-6}$. The digitized points are the independent check; the quadrature checks Step 2 only, because it uses the same $f$.
+
+\textbf{Trends.} Larger Pr gives a thinner thermal layer and a steeper wall gradient. The thickness ratio follows $\delta_T/\delta \approx \mathrm{Pr}^{-1/3}$ [2, p.~22]: with the velocity layer at $\eta_B = 2.46$, $2.79/2.46 = 1.13$ against $0.72^{-1/3} = 1.12$, and $1.65/2.46 = 0.67$ against $3^{-1/3} = 0.69$. The wall gradient grows like $\Lambda^{1/3}$, within Pohlhausen's $\pm2\%$.
+
+%==========================================================================
+\section{Concentration profiles with mass transfer}
+%==========================================================================
+
+\textbf{Method.} The same two steps as 2e with $\Lambda = \mathrm{Sc} = 0.72$, except that $f(0) = -K$, so the velocity profile and $f$ are recomputed for each $K$ [3, p.~612]. Positive $K$ is blowing (mass transfer into the stream) and negative $K$ is suction [3, pp.~612--613].
+
+\begin{table}[H]
+\centering
+\caption{Wall gradients for $\Lambda = 0.72$. $K = 1$, BSL's own blowing case, is added for comparison.}
+\begin{tabular}{c c c c}
+\toprule
+$K$ & $2\,d\Pi_v/d\eta_B(0)$ & $2\,d\Pi_{AB}/d\eta_B(0)$ & $\Pi_{AB} = 0.99$ at $\eta_B =$ \\
+\midrule
+$-4$ & 8.42956 & 6.22863 & 1.21 \\
+0    & 1.32823 & 1.18254 & 2.79 \\
+1    & 0.14208 & 0.20210 & 4.50 \\
+2    & \multicolumn{3}{c}{no boundary-layer solution (see below)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{DiPietrantonio_ME5130_Final_P2f_concentration.png}
+\caption{Concentration profiles for $\Lambda = 0.72$ in the format of BSL Fig.~19.3-2, with BSL's $\Lambda = 0.72$, $K = 0$ solution overlaid as in 2e.}
+\end{figure}
+
+\textbf{Trends.} Suction ($K = -4$) thins the layer (0.99 at $\eta_B = 1.21$) and raises the wall gradient 5.3 times over $K = 0$. Blowing ($K = 1$) thickens it (0.99 at 4.50) and lowers the gradient, as BSL states [3, p.~612]. The method reproduces 18 entries of BSL Table~19.3-1 [3, p.~614] within 0.2\% (Table~\ref{tab:bsl}).
+
+\subsection*{The case $K = 2$}
+
+$K = 2$ exceeds the blow-off limit of the laminar similarity solution, so no boundary-layer profile exists. As requested, this was investigated in five parts.
+
+\stp{1. A forced answer passes a grid study.} On a finite domain the shooting always finds a wall slope with $\Pi_v(\eta_{B\infty}) = 1$. At $\eta_{B\infty} = 4$ (the edge of Fig.~19.3-2) this gives $2\,d\Pi_v/d\eta_B(0) = 1.80676\times10^{-3}$ and $2\,d\Pi_{AB}/d\eta_B(0) = 1.09047\times10^{-2}$, unchanged to six digits for every $h$ from 0.02 to 0.005.
+
+\stp{2. It fails the domain test.} The forced answer changes with every numerical infinity (Table~\ref{tab:k2}). $\Pi_{AB}$ always reaches 0.99 exactly at $\eta_{B\infty}$, and the velocity is still rising steeply there ($d\Pi_v/d\eta_B = 1.45$ instead of about 0), so convergence criterion 3 fails. The real solutions $K = -4$, 0 and 1 do not change with $\eta_{B\infty}$. A collocation solver (scipy's \texttt{solve\_bvp}, equivalent to MATLAB's \texttt{bvp4c}) reports convergence for $K = 2$ on every domain and reproduces the same domain-dependent values to six digits.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Forced $K = 2$ answers ($h = 0.01$, $\Lambda = 0.72$).}
+\label{tab:k2}
+\begin{tabular}{c c c c c}
+\toprule
+$\eta_{B\infty}$ & $2\,d\Pi_v/d\eta_B(0)$ & $2\,d\Pi_{AB}/d\eta_B(0)$ & $\Pi_{AB} = 0.99$ at & $d\Pi_v/d\eta_B$ at $\eta_{B\infty}$ \\
+\midrule
+3  & $1.30\times10^{-2}$  & $4.58\times10^{-2}$ & 3.00  & 1.48 \\
+4  & $1.81\times10^{-3}$  & $1.09\times10^{-2}$ & 4.00  & 1.45 \\
+6  & $3.33\times10^{-5}$  & $6.13\times10^{-4}$ & 6.00  & 1.45 \\
+8  & $6.11\times10^{-7}$  & $3.44\times10^{-5}$ & 8.00  & 1.45 \\
+12 & $2.05\times10^{-10}$ & $1.08\times10^{-7}$ & 12.00 & 1.45 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{DiPietrantonio_ME5130_Final_P2f_K2_blowoff.png}
+\caption{$K = 2$ forced onto four domains. Each forced curve ends at its own $\eta_{B\infty}$ (dot); the real $K = 0$ and $K = 1$ profiles (black) do not depend on the domain.}
+\end{figure}
+
+\stp{3. No wall slope works.} Marching from the wall with every wall slope from $10^{-10}$ to 10 shows that for $K = 2$ the velocity always levels off at $\Pi_v \ge 2.61$ (Figure~\ref{fig:noroot}). The velocity cannot come back down: the integrating-factor solution with $\Lambda = 1$ gives
+\[
+\frac{d\Pi_v}{d\eta_B} = \left(\frac{d\Pi_v}{d\eta_B}\right)_{\!0}\exp\!\left(-\int_0^{\eta_B} f\,d\bar{\eta}\right),
+\]
+which never changes sign. As the wall slope goes to zero the layer becomes a free mixing layer whose far velocity is $\Pi_v = 0.651946\,K^2$. That is 0.652 for $K = 1$, so one slope reaches 1, but 2.608 for $K = 2$, so none can.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{DiPietrantonio_ME5130_Final_P2f_K2_no_root.png}
+\caption{Far-field velocity for every wall-slope guess. A solution must land on the target $\Pi_v = 1$; $K = 0$ and $K = 1$ cross it once (dots), and $K = 2$ never does.}
+\label{fig:noroot}
+\end{figure}
+
+\stp{4. The blow-off limit.} Setting $0.651946\,K^2 = 1$ gives $K_{\text{crit}} = 1.238494$, and the velocity wall gradient computed directly falls to zero at the same value. Two published results agree.
+
+Emmons and Leigh [6], cited in the footnote of [5, p.~630], give $K = 0.87574$. That value uses the 2nd edition's definition of $K$, Eq.~20.2-37 of Example 20.2-2 [5, p.~629]:
+\[
+K_{2002} = \frac{v_0(x)}{v_\infty}\sqrt{\frac{2\,v_\infty x}{\nu}}
+\]
+Here $v_0(x)$ is $v_y$ at the plate surface, $y = 0$ [5, p.~628], the quantity BSL (1960) calls $v_{y0}$. Writing $v_0 = v_{y0}$ and $\sqrt{2v_\infty x/\nu} = \sqrt{2}\,\sqrt{v_\infty x/\nu}$, and dividing BSL's Eq.~19.3-28a [3, p.~612] by it:
+\[
+\frac{K_{1960}}{K_{2002}} = \frac{2\,(v_{y0}/v_\infty)\sqrt{v_\infty x/\nu}}{\sqrt{2}\,(v_{y0}/v_\infty)\sqrt{v_\infty x/\nu}} = \frac{2}{\sqrt{2}} = \sqrt{2}
+\]
+So the footnote's limit is $K_{\text{crit}} = \sqrt{2}\times0.87574 = 1.2385$ in BSL's units.
+
+Klemp and Acrivos [7] find that the boundary-layer approximation breaks down for a blowing velocity $v_{y0} = C\sqrt{v_\infty\nu/x}$ as $C \to 0.6192$, which by Eq.~19.3-28a is $K = 2C = 1.2384$.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{l c}
+\toprule
+Source & $K_{\text{crit}}$ (BSL 1960 units) \\
+\midrule
+This code: velocity wall gradient $\to 0$ & 1.2385 \\
+This code: free mixing layer & 1.238494 \\
+Emmons \& Leigh [6]: $\sqrt{2}\times0.87574$ & 1.2385 \\
+Klemp \& Acrivos [7]: $2\times0.6192$ & 1.2384 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\stp{5. What $K = 2$ would require.} Above $K_{\text{crit}}$ the injected gas forms a nearly inviscid layer next to the plate, separated from the free stream by a free shear layer [7], and BSL's boundary-layer Eqs.~19.3-27 to 31 no longer apply. A valid $K = 2$ solution needs a model of this layer and of its interaction with the outer flow, which produces a favorable pressure gradient that prevents the classical blow-off breakdown [8], or the full Navier--Stokes equations. Either result depends on the Reynolds number instead of collapsing onto one similarity curve.
+
+\textbf{Conclusion for $K = 2$.} A converged-looking value can be produced on any finite domain, but it is set by the domain size, not by the physics. The steady laminar similarity solution exists only for $K < 1.2385$, so the $K = 2$ curve is reported as blow-off, and $K = 1$ is shown as the largest tabulated blowing case.
+
+\begin{table}[H]
+\centering
+\small
+\caption{$2\,d\Pi/d\eta_B(0)$: this work / BSL Table~19.3-1 [3, p.~614].}
+\label{tab:bsl}
+\begin{tabular}{c c c c}
+\toprule
+$K$ & $\Lambda = 0.7$ & $\Lambda = 1.0$ & $\Lambda = 2.0$ \\
+\midrule
+1.0    & 0.2070 / 0.2067 & 0.1421 / 0.1419 & 0.0343 / 0.03423 \\
+0.5    & 0.6644 / 0.6644 & 0.6580 / 0.6580 & 0.5586 / 0.5587 \\
+0.0    & 1.1707 / 1.170  & 1.3282 / 1.328  & 1.6892 / 1.689  \\
+$-1.0$ & 2.2877 / 2.288  & 2.9155 / 2.916  & 4.8904 / 4.892  \\
+$-3.0$ & 4.7659 / 4.765  & 6.5289 / 6.529  & 12.4099 / 12.41 \\
+$-5.0$ & 7.4014 / 7.402  & 10.3596 / 10.36 & 20.2583 / 20.26 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Source code.} All of 2d--2f comes from the attached \texttt{DiPietrantonio\_ME5130\_Final\_P2.py}.
+
+%==========================================================================
+\section*{References}
+%==========================================================================
+
+{\raggedright
+\begin{enumerate}[label={[\arabic*]}, leftmargin=26pt, itemsep=1pt]
+\item ME 5130 Final Assessment, Fall 2026 (\texttt{ME5130\_\allowbreak FinalAssessment\_\allowbreak Fall2026.pdf}).
+\item ME 5130 Lecture Notes, Set 4: Laminar Boundary Layers (\texttt{ME5130\_\allowbreak LectureNotes\_\allowbreak Set04\_\allowbreak LaminarBoundaryLayers.pdf}); PDF page numbers.
+\item R.~B. Bird, W.~E. Stewart and E.~N. Lightfoot, \emph{Transport Phenomena}, Wiley (1960), \S19.3, pp.~608--619, as provided in ME 5130 Lecture Notes, Set 5 (\texttt{ME5130\_\allowbreak LectureNotes\_\allowbreak Set05\_\allowbreak HMTBoundaryLayerSolution.pdf}); book page numbers.
+\item ME 5130 Homework 3 solutions (\texttt{HW03\_\allowbreak ExternalFlow.pdf}); PDF page numbers.
+\item R.~B. Bird, W.~E. Stewart and E.~N. Lightfoot, \emph{Transport Phenomena}, 2nd ed., Wiley (2002) (\texttt{transport\_\allowbreak phenomena\_\allowbreak 2nd\_\allowbreak ed.pdf}).
+\item H.~W. Emmons and D.~C. Leigh, \emph{Tabulation of the Blasius function with blowing and suction}, Interim Technical Report No.~9, Combustion Aerodynamics Laboratory, Harvard University (1953); also Aeronautical Research Council Current Paper No.~157 (1954).
+\item J.~B. Klemp and A. Acrivos, ``High Reynolds number flow past a flat plate with strong blowing,'' \emph{J. Fluid Mech.} 51(2), 337--356 (1972).
+\item D.~R. Kassoy, ``On laminar boundary-layer blow-off. Part 2,'' \emph{J. Fluid Mech.} 48(2), 209--228 (1971).
+\end{enumerate}
+}
+
+\end{document}

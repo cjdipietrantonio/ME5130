@@ -1,5 +1,5 @@
 \documentclass[letterpaper,12pt]{article}
-\usepackage{amsmath, amssymb, geometry, listings, xcolor, graphicx, float, booktabs}
+\usepackage{amsmath, amssymb, geometry, listings, xcolor, graphicx, float, booktabs, array}
 \geometry{margin=1in}
 \setlength{\parindent}{0pt} % no indentation
 
@@ -35,14 +35,1338 @@ Midterm Exam: Take-Home \\
 %==========================================================
 \textbf{Problem 1: Governing Equations for the Laminar Boundary Layer}
 
-TBD
+\vspace{6pt}
+
+\textbf{1a, Problem Statement:}
+Using the Shell Balance approach for Continuity, create a sketch of a control volume in Cartesian coordinates, and indicate all fluxes in your sketch. Use this Shell Balance to derive the Continuity equation.
+
+\begin{equation}
+    \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0
+\end{equation}
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{1b, Problem Statement:}
+Use the Shell Balance approach for Momentum conservation, create a sketch of a control volume in Cartesian coordinates, and indicate all fluxes and forces in your sketch. Use this Shell Balance to derive the following Momentum conservation equations.
+
+\begin{align}
+    \text{x-motion:} &\quad \rho\left(u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right)=-\frac{\partial p}{\partial x}+\mu\left(\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}\right)+B_x \\
+    \text{y-motion:} &\quad \rho\left(u\frac{\partial v}{\partial x}+v\frac{\partial v}{\partial y}\right)=-\frac{\partial p}{\partial y}+\mu\left(\frac{\partial^2 v}{\partial x^2}+\frac{\partial^2 v}{\partial y^2}\right)+B_y
+\end{align}
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{1c, Problem Statement:}
+Use the Shell Balance approach for Energy conservation, create a sketch of a control volume in Cartesian coordinates, and indicate all fluxes in your sketch. Use this Shell Balance to derive the following Energy conservation equation.
+
+\begin{equation}
+    \rho C_p\left(u\frac{\partial T}{\partial x}+v\frac{\partial T}{\partial y}\right)=k\left(\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}\right)
+\end{equation}
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{1d, Problem Statement:}
+Use the Shell Balance approach for the Mass conservation of Species a transporting in species b, create a sketch of a control volume in Cartesian coordinates, and indicate all fluxes in your sketch. Use this Shell Balance to derive the following Species conservation equation.
+
+\begin{equation}
+    \rho\left(u\frac{\partial \omega_a}{\partial x}+v\frac{\partial \omega_a}{\partial y}\right)=\rho D_{ab}\left(\frac{\partial^2 \omega_a}{\partial x^2}+\frac{\partial^2 \omega_a}{\partial y^2}\right)
+\end{equation}
+
+where $\omega_a=\rho_a/\rho$ is the mass fraction of species a.
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{1e, Problem Statement:}
+Using the following dimensional scales $x'=x/l$; $y'=y/l$; $u'=u/U$; $v'=v/U$; $p'=p/(\rho U^2)$; $B'=B/(\rho U^2/l)$; $\theta=(T-T_r)/\Delta T$; $\text{Re}=UL/\nu$; $\text{Pr}=\nu/\alpha$; $\text{Sc}=\nu/D_{ab}$, show that the governing equations can be written in the following non-dimensional form:
+
+\begin{align}
+    \text{continuity:} &\quad \frac{\partial u'}{\partial x'}+\frac{\partial v'}{\partial y'}=0 \\
+    \text{x-motion:}   &\quad u'\frac{\partial u'}{\partial x'}+v'\frac{\partial u'}{\partial y'}=-\frac{\partial p'}{\partial x'}+\frac{1}{\text{Re}}\left(\frac{\partial^2 u'}{\partial x'^2}+\frac{\partial^2 u'}{\partial y'^2}\right)+B'_x \\
+    \text{y-motion:}   &\quad u'\frac{\partial v'}{\partial x'}+v'\frac{\partial v'}{\partial y'}=-\frac{\partial p'}{\partial y'}+\frac{1}{\text{Re}}\left(\frac{\partial^2 v'}{\partial x'^2}+\frac{\partial^2 v'}{\partial y'^2}\right)+B'_y \\
+    \text{Energy:}     &\quad u'\frac{\partial \theta}{\partial x'}+v'\frac{\partial \theta}{\partial y'}=\frac{1}{\text{Re}\,\text{Pr}}\left(\frac{\partial^2 \theta}{\partial x'^2}+\frac{\partial^2 \theta}{\partial y'^2}\right) \\
+    \text{Species a:}  &\quad u'\frac{\partial \omega_A}{\partial x'}+v'\frac{\partial \omega_A}{\partial y'}=\frac{1}{\text{Re}\,\text{Sc}}\left(\frac{\partial^2 \omega_A}{\partial x'^2}+\frac{\partial^2 \omega_A}{\partial y'^2}\right)
+\end{align}
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{1f, Problem Statement:}
+Show that for a laminar boundary layer, the governing equations are:
+
+\begin{align}
+    \text{continuity:} &\quad \frac{\partial u'}{\partial x'}+\frac{\partial v'}{\partial y'}=0 \\
+    \text{x-motion:}   &\quad u'\frac{\partial u'}{\partial x'}+v'\frac{\partial u'}{\partial y'}=-\frac{\partial p'}{\partial x'}+\frac{1}{\text{Re}}\frac{\partial^2 u'}{\partial y'^2}+B'_x \\
+    \text{y-motion:}   &\quad B'_y-\frac{\partial p'}{\partial y'}=0 \\
+    \text{Energy:}     &\quad u'\frac{\partial \theta}{\partial x'}+v'\frac{\partial \theta}{\partial y'}=\frac{1}{\text{Re}\,\text{Pr}}\frac{\partial^2 \theta}{\partial y'^2} \\
+    \text{Species a:}  &\quad u'\frac{\partial \omega_A}{\partial x'}+v'\frac{\partial \omega_A}{\partial y'}=\frac{1}{\text{Re}\,\text{Sc}}\frac{\partial^2 \omega_A}{\partial y'^2}
+\end{align}
 
 \vspace{6pt}
 
 %==========================================================
 \textbf{Problem 2: Falkner-Skan (Wedge) Flow}
 
-TBD
+\vspace{6pt}
+
+\textbf{2a, Problem Statement:}
+For laminar flow over a wedge, potential (inviscid) flow theory shows that the free-stream velocity at the wedge surface varies with distance from the tip as:
+
+\begin{equation}
+    U=Cx^m
+\end{equation}
+
+where the exponent $m$ is related to the wedge angle $\beta\pi$ by:
+
+\begin{equation}
+    m=\frac{\beta}{2-\beta} \quad \text{or} \quad \beta=\frac{2m}{1+m}
+\end{equation}
+
+Using this information, show that the continuity and x-motion governing equations from problems 1a and 1b can be rewritten as:
+
+\begin{align}
+    \text{continuity:} &\quad \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0 \\
+    \text{x-motion:}   &\quad u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=\frac{m}{x}U^2+\nu\frac{\partial^2 u}{\partial y^2}
+\end{align}
+
+subjected to the following boundary conditions:
+
+\begin{equation}
+\begin{aligned}
+    \text{At } y=0\text{:}        &\quad u=0,\ v=0. \\
+    \text{At } y\to\infty\text{:} &\quad u\to U,\ v\to 0.
+\end{aligned}
+\end{equation}
+
+\vspace{6pt}
+
+\textbf{2a, Solution:}
+
+\vspace{6pt}
+
+We can begin by listing the following assumptions:
+
+\begin{enumerate}
+    \item The flow is steady, as free stream velocity and the wedge do not change with time.
+    \item The flow is two-dimensional and the wedge is long in the $z$-direction, so nothing depends on $z$.
+    \item The flow is laminar.
+    \item The working fluid is Newtonian with constant properties $\rho$ and $\mu$. Therefore, $\nu=\mu/\rho$ is also constant.
+    \item The effect of body forces is negligible compared with the inertial effects of the incoming free stream.
+    \item The boundary layer is thin compared to the distance from the tip of the wedge, $\delta\ll x$ (large $Re_x$).
+    \item The flow outside the boundary layer (the free stream) is inviscid.
+    \item The wedge surface is impermeable and the no-slip condition applies at its surface.
+\end{enumerate}
+
+From Problems 1a and 1b, written for steady, two-dimensional, laminar flow of a constant-property fluid, the continuity equation is:
+
+\begin{equation}
+    \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0
+\end{equation}
+
+and the $x$- and $y$-motion equations are:
+
+\begin{equation}
+    \rho\left(u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right)=-\frac{\partial p}{\partial x}+\mu\left(\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}\right)+B_x
+\end{equation}
+
+\begin{equation}
+    \rho\left(u\frac{\partial v}{\partial x}+v\frac{\partial v}{\partial y}\right)=-\frac{\partial p}{\partial y}+\mu\left(\frac{\partial^2 v}{\partial x^2}+\frac{\partial^2 v}{\partial y^2}\right)+B_y
+\end{equation}
+
+Above, we assumed that the effect of body forces are negligible because flow is dominated by the incoming free stream. Therefore:
+
+\begin{equation}
+    B_x=B_y=0
+\end{equation}
+
+and the $x$-motion equation become:
+
+\begin{equation}
+    \rho\left(u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right)=-\frac{\partial p}{\partial x}+\mu\left(\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}\right)
+\end{equation}
+
+Inside the boundary layer, $u$ changes from $0$ at the wall to $U$ at the edge over the small distance $\delta$, but along the wall it changes by only about $U$ over the much longer distance $x$. Therefore, the orders of magnitude of the two viscous terms are:
+
+\begin{equation}
+\begin{aligned}
+    \frac{\partial^2 u}{\partial y^2} &\sim \frac{U}{\delta^2} \\
+    \frac{\partial^2 u}{\partial x^2} &\sim \frac{U}{x^2}
+\end{aligned}
+\end{equation}
+
+Taking their ratio:
+
+\begin{equation}
+\begin{aligned}
+    \frac{\partial^2 u/\partial x^2}{\partial^2 u/\partial y^2} &\sim \frac{U/x^2}{U/\delta^2} \\
+                                                                &= \frac{\delta^2}{x^2} \\
+                                                                &= \left(\frac{\delta}{x}\right)^2\ll 1
+\end{aligned}
+\end{equation}
+
+Since $\delta\ll x$ (Assumption 6), $\partial^2 u/\partial x^2$ is negligible compared to $\partial^2 u/\partial y^2$. Therefore:
+
+\begin{equation}
+    \rho\left(u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right)=-\frac{\partial p}{\partial x}+\mu\frac{\partial^2 u}{\partial y^2}
+\end{equation}
+
+Next, from Problem 1f, the $y$-motion equation for a laminar boundary layer is:
+
+\begin{equation}
+    B'_y-\frac{\partial p'}{\partial y'}=0
+\end{equation}
+
+Using the scales from Problem 1e ($y'=y/l$, $p'=p/(\rho U^2)$, $B'=B/(\rho U^2/l)$), and since $\rho$, $U$, and $l$ do not depend on $y$:
+
+\begin{equation}
+\begin{aligned}
+    B'_y                            &= \frac{B_y}{\rho U^2/l}=\frac{l}{\rho U^2}\,B_y \\
+    \frac{\partial p'}{\partial y'} &= \frac{\partial\left[p/(\rho U^2)\right]}{\partial\left(y/l\right)}=\frac{l}{\rho U^2}\,\frac{\partial p}{\partial y}
+\end{aligned}
+\end{equation}
+
+So we have:
+
+\begin{equation}
+\begin{aligned}
+    \frac{l}{\rho U^2}\,B_y-\frac{l}{\rho U^2}\,\frac{\partial p}{\partial y} &= 0 \\
+    \frac{l}{\rho U^2}\left(B_y-\frac{\partial p}{\partial y}\right)       &= 0 \\
+    B_y-\frac{\partial p}{\partial y}                                      &= 0
+\end{aligned}
+\end{equation}
+
+and since $B_y=0$:
+
+\begin{equation}
+    \frac{\partial p}{\partial y}=0
+\end{equation}
+
+Therefore, the pressure does not change across the boundary layer, and it depends on $x$ only $(p=p(x))$, so we can write:
+
+\begin{equation}
+    \frac{\partial p}{\partial x}=\frac{dp}{dx}
+\end{equation}
+
+and the $x$-motion equation becomes:
+
+\begin{equation}
+    \rho\left(u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right)=-\frac{dp}{dx}+\mu\frac{\partial^2 u}{\partial y^2}
+\end{equation}
+
+Since the pressure inside the boundary layer equals the pressure just outside of it, we can find $dp/dx$ from the free stream. The free stream is inviscid, therefore Bernoulli's can be considred outside of the boundary layer: 
+
+\begin{equation}
+    \frac{p}{\rho}+\frac{U^2}{2}=\text{const}
+\end{equation}
+
+Differentiating with respect to $x$:
+
+\begin{equation}
+\begin{aligned}
+    \frac{1}{\rho}\frac{dp}{dx}+\frac{1}{2}\left(2U\frac{dU}{dx}\right) &= 0 \\
+    \frac{1}{\rho}\frac{dp}{dx}+U\frac{dU}{dx}                          &= 0 \\
+    -\frac{1}{\rho}\frac{dp}{dx}                                        &= U\frac{dU}{dx}
+\end{aligned}
+\end{equation}
+
+Now, using $U=Cx^m$:
+
+\begin{equation}
+\begin{aligned}
+    \frac{dU}{dx} &= Cmx^{m-1} \\
+                  &= Cm\,\frac{x^m}{x} \\
+                  &= \frac{m}{x}\left(Cx^m\right) \\
+                  &= \frac{m}{x}\,U
+\end{aligned}
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+\begin{aligned}
+    U\frac{dU}{dx}               &= \frac{m}{x}\,U^2 \\
+    -\frac{1}{\rho}\frac{dp}{dx} &= \frac{m}{x}\,U^2
+\end{aligned}
+\end{equation}
+
+We can now divide the $x$-motion equation by $\rho$:
+
+\begin{equation}
+    u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=-\frac{1}{\rho}\frac{dp}{dx}+\frac{\mu}{\rho}\frac{\partial^2 u}{\partial y^2}
+\end{equation}
+
+and using $\nu=\mu/\rho$ and $-(1/\rho)(dp/dx)=(m/x)U^2$, we have:
+
+\begin{equation}
+\boxed{
+    u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=\frac{m}{x}\,U^2+\nu\frac{\partial^2 u}{\partial y^2}
+}
+\end{equation}
+
+Furthermore, none of the steps above changed the continuity equation, so it remains:
+
+\begin{equation}
+\boxed{
+    \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}=0
+}
+\end{equation}
+
+Finally, at the wall the surface is impermeable and the no-slip condition applies, therefore:
+
+\begin{equation}
+    \text{At } y=0\text{:}\quad u=0,\quad v=0
+\end{equation}
+
+Far from the wall, outside the boundary layer, the horizontal velocity matches that of the free stream. Furthermore, the order of magnitude of $v$ is only $(\delta/x)U$. Given that $\delta\ll x$, we have $\delta/x\ll1$, and thus the vertical velocity can be neglected:
+
+\begin{equation}
+    \text{At } y\to\infty\text{:}\quad u\to U,\quad v\to 0
+\end{equation}
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{2b, Problem Statement:}
+Consider the similarity variable $\eta$ for wedge flow:
+
+\begin{equation}
+    \eta=y\sqrt{\frac{U}{\nu x}}
+\end{equation}
+
+A stream function that automatically satisfies continuity is $\psi=(\nu Ux)^{1/2}F$, where $F(\eta)$ and $F'=u/U$. Using these relations, show that a similarity transformation of the x-motion governing equation in problem 2a results in the Falkner-Skan equation:
+
+\begin{equation}
+\begin{gathered}
+    F'''+\frac{m+1}{2}FF''+m\left[1-(F')^2\right]=0 \\
+    F(0)=0 \\
+    F'(0)=0 \\
+    F'(\infty)=1
+\end{gathered}
+\end{equation}
+
+\vspace{6pt}
+
+\textbf{2b, Solution:}
+
+We can begin with the $x$-motion equation from Problem 2a:
+
+\begin{equation}
+    u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}=\frac{m}{x}\,U^2+\nu\frac{\partial^2 u}{\partial y^2}
+\end{equation}
+
+
+The stream function, $\psi$, is defined such that:
+
+\begin{equation}
+\begin{aligned}
+    u &= \frac{\partial\psi}{\partial y} \\
+    v &= -\frac{\partial\psi}{\partial x}
+\end{aligned}
+\end{equation}
+
+Substituting these into the continuity equation:
+
+\begin{equation}
+\begin{aligned}
+    \frac{\partial u}{\partial x}+\frac{\partial v}{\partial y} &= \frac{\partial}{\partial x}\left(\frac{\partial\psi}{\partial y}\right)+\frac{\partial}{\partial y}\left(-\frac{\partial\psi}{\partial x}\right) \\
+                                                                &= \frac{\partial^2\psi}{\partial x\,\partial y}-\frac{\partial^2\psi}{\partial y\,\partial x} \\
+                                                                &= 0
+\end{aligned}
+\end{equation}
+
+Therefore, the stream function satisfies continuity, and we can now transform the $x$-motion equation. As listed above, the similarity variable and stream function are:
+
+\begin{equation}
+\begin{aligned}
+    \eta &= y\sqrt{\frac{U}{\nu x}} \\
+    \psi &= \sqrt{\nu Ux}\,F(\eta)
+\end{aligned}
+\end{equation}
+
+Using $U=Cx^m$, we can write $\eta$ as:
+
+\begin{equation}
+\begin{aligned}
+    \eta &= y\sqrt{\frac{Cx^m}{\nu x}} \\
+         &= y\sqrt{\frac{C}{\nu}\,x^{m-1}} \\
+         &= y\sqrt{\frac{C}{\nu}}\;x^{\frac{m-1}{2}}
+\end{aligned}
+\end{equation}
+
+and $\psi$ as:
+
+\begin{equation}
+\begin{aligned}
+    \psi &= \sqrt{\nu\,Cx^m\,x}\;F(\eta) \\
+         &= \sqrt{\nu C\,x^{m+1}}\;F(\eta) \\
+         &= \sqrt{\nu C}\;x^{\frac{m+1}{2}}\,F(\eta)
+\end{aligned}
+\end{equation}
+
+Next, can find:
+
+\begin{equation}
+    \frac{\partial\eta}{\partial y}=\sqrt{\frac{U}{\nu x}}
+\end{equation}
+
+and:
+
+\begin{equation}
+\begin{aligned}
+    \frac{\partial\eta}{\partial x} &= y\sqrt{\frac{C}{\nu}}\;\frac{m-1}{2}\,x^{\frac{m-1}{2}-1} \\
+                                    &= \frac{m-1}{2}\,\frac{1}{x}\left(y\sqrt{\frac{C}{\nu}}\;x^{\frac{m-1}{2}}\right) \\
+                                    &= \frac{m-1}{2}\,\frac{\eta}{x}
+\end{aligned}
+\end{equation}
+
+We can now evaluate:
+
+\begin{equation}
+\begin{aligned}
+    u &= \frac{\partial\psi}{\partial y} \\
+      &= \sqrt{\nu Ux}\;\frac{dF}{d\eta}\,\frac{\partial\eta}{\partial y} \\
+      &= \sqrt{\nu Ux}\,\sqrt{\frac{U}{\nu x}}\;\frac{dF}{d\eta} \\
+      &= \sqrt{U^2}\;\frac{dF}{d\eta} \\
+      &= U\,\frac{dF}{d\eta}
+\end{aligned}
+\end{equation}
+
+Confirming that:
+
+\begin{equation}
+    \frac{dF}{d\eta}=\frac{u}{U}
+\end{equation}
+
+Next, we can write:
+
+\begin{equation}
+    \frac{\partial u}{\partial x}=\frac{dU}{dx}\,\frac{dF}{d\eta}+U\,\frac{d^2F}{d\eta^2}\,\frac{\partial\eta}{\partial x}
+\end{equation}
+
+From Problem 2a, we know that $dU/dx=(m/x)\,U$, therefore:
+
+\begin{equation}
+    \frac{\partial u}{\partial x}=\frac{m}{x}\,U\,\frac{dF}{d\eta}+\frac{m-1}{2}\,\frac{\eta}{x}\,U\,\frac{d^2F}{d\eta^2}
+\end{equation}
+
+Now, using the definition $\psi=\sqrt{\nu C}\,x^{\frac{m+1}{2}}F(\eta)$:
+
+\begin{equation}
+    \frac{\partial\psi}{\partial x}=\sqrt{\nu C}\;\frac{m+1}{2}\,x^{\frac{m-1}{2}}\,F+\sqrt{\nu C}\;x^{\frac{m+1}{2}}\,\frac{dF}{d\eta}\,\frac{\partial\eta}{\partial x}
+\end{equation}
+
+Using $U=Cx^m$:
+
+\begin{equation}
+\begin{aligned}
+    \sqrt{\nu C}\;x^{\frac{m-1}{2}} &= \sqrt{\nu C\,x^{m-1}} \\
+                                    &= \sqrt{\frac{\nu\,Cx^m}{x}} \\
+                                    &= \sqrt{\frac{\nu U}{x}}
+\end{aligned}
+\end{equation}
+
+Furthermore, since $\sqrt{\nu C}\,x^{\frac{m+1}{2}}=\sqrt{\nu Ux}$ and $\partial\eta/\partial x=\frac{m-1}{2}\frac{\eta}{x}$:
+
+\begin{equation}
+\begin{aligned}
+    \sqrt{\nu C}\;x^{\frac{m+1}{2}}\,\frac{dF}{d\eta}\,\frac{\partial\eta}{\partial x} &=\sqrt{\nu Ux}\;\frac{m-1}{2}\,\frac{\eta}{x}\,\frac{dF}{d\eta} \\
+                                                                   &= \frac{m-1}{2}\,\sqrt{\frac{\nu Ux}{x^2}}\;\eta\,\frac{dF}{d\eta} \\
+                                                                   &= \frac{m-1}{2}\,\sqrt{\frac{\nu U}{x}}\;\eta\,\frac{dF}{d\eta}
+\end{aligned}
+\end{equation}
+
+We can now write:
+
+\begin{equation}
+    \frac{\partial\psi}{\partial x}=\sqrt{\frac{\nu U}{x}}\left[\frac{m+1}{2}\,F+\frac{m-1}{2}\,\eta\,\frac{dF}{d\eta}\right]
+\end{equation}
+
+and since $v=-\partial\psi/\partial x$:
+
+\begin{equation}
+    v=-\sqrt{\frac{\nu U}{x}}\left[\frac{m+1}{2}\,F+\frac{m-1}{2}\,\eta\,\frac{dF}{d\eta}\right]
+\end{equation}
+
+We can now find:
+
+\begin{equation}
+\begin{aligned}
+    \frac{\partial u}{\partial y} &= U\,\frac{d^2F}{d\eta^2}\,\frac{\partial\eta}{\partial y} \\
+                                  &= U\sqrt{\frac{U}{\nu x}}\;\frac{d^2F}{d\eta^2}
+\end{aligned}
+\end{equation}
+
+and differentiating again:
+
+\begin{equation}
+\begin{aligned}
+    \frac{\partial^2 u}{\partial y^2} &= U\sqrt{\frac{U}{\nu x}}\;\frac{d^3F}{d\eta^3}\,\frac{\partial\eta}{\partial y} \\
+                                      &= U\sqrt{\frac{U}{\nu x}}\,\sqrt{\frac{U}{\nu x}}\;\frac{d^3F}{d\eta^3} \\
+                                      &= \frac{U^2}{\nu x}\,\frac{d^3F}{d\eta^3}
+\end{aligned}
+\end{equation}
+
+We can now write each term of the $x$-motion equation in terms of $F$. For the first term:
+
+\begin{equation}
+\begin{aligned}
+    u\frac{\partial u}{\partial x} &= U\frac{dF}{d\eta}\left[\frac{m}{x}\,U\,\frac{dF}{d\eta}+\frac{m-1}{2}\,\frac{\eta}{x}\,U\,\frac{d^2F}{d\eta^2}\right] \\
+                                   &= \frac{U^2}{x}\left[m\left(\frac{dF}{d\eta}\right)^2+\frac{m-1}{2}\,\eta\,\frac{dF}{d\eta}\,\frac{d^2F}{d\eta^2}\right]
+\end{aligned}
+\end{equation}
+
+For the second term, using $\sqrt{\nu U/x}\,\sqrt{U/(\nu x)}=U/x$:
+
+\begin{equation}
+\begin{aligned}
+    v\frac{\partial u}{\partial y} &= -\sqrt{\frac{\nu U}{x}}\left[\frac{m+1}{2}\,F+\frac{m-1}{2}\,\eta\,\frac{dF}{d\eta}\right]U\sqrt{\frac{U}{\nu x}}\;\frac{d^2F}{d\eta^2} \\
+                                   &= -\frac{U^2}{x}\left[\frac{m+1}{2}\,F\,\frac{d^2F}{d\eta^2}+\frac{m-1}{2}\,\eta\,\frac{dF}{d\eta}\,\frac{d^2F}{d\eta^2}\right]
+\end{aligned}
+\end{equation}
+
+The pressure term can be rewritten as:
+
+\begin{equation}
+    \frac{m}{x}\,U^2=\frac{U^2}{x}\,m
+\end{equation}
+
+and the viscous term as:
+
+\begin{equation}
+\begin{aligned}
+    \nu\frac{\partial^2 u}{\partial y^2} &= \nu\,\frac{U^2}{\nu x}\,\frac{d^3F}{d\eta^3} \\
+                                         &= \frac{U^2}{x}\,\frac{d^3F}{d\eta^3}
+\end{aligned}
+\end{equation}
+
+Substituting all four terms into the $x$-motion equation and dividing every term by $U^2/x$:
+
+\begin{equation}
+\begin{aligned}
+    &m\left(\frac{dF}{d\eta}\right)^2+\frac{m-1}{2}\,\eta\,\frac{dF}{d\eta}\,\frac{d^2F}{d\eta^2} \\
+    &\qquad-\frac{m+1}{2}\,F\,\frac{d^2F}{d\eta^2}-\frac{m-1}{2}\,\eta\,\frac{dF}{d\eta}\,\frac{d^2F}{d\eta^2}=m+\frac{d^3F}{d\eta^3}
+\end{aligned}
+\end{equation}
+
+Which can be simplified to:
+
+\begin{equation}
+    m\left(\frac{dF}{d\eta}\right)^2-\frac{m+1}{2}\,F\,\frac{d^2F}{d\eta^2}=m+\frac{d^3F}{d\eta^3}
+\end{equation}
+
+then rewritten as:
+
+\begin{equation}
+    0=\frac{d^3F}{d\eta^3}+m-m\left(\frac{dF}{d\eta}\right)^2+\frac{m+1}{2}\,F\,\frac{d^2F}{d\eta^2}
+\end{equation}
+
+and finally as:
+
+\begin{equation}
+\boxed{
+    \frac{d^3F}{d\eta^3}+\frac{m+1}{2}\,F\,\frac{d^2F}{d\eta^2}+m\left[1-\left(\frac{dF}{d\eta}\right)^2\right]=0
+}
+\end{equation}
+
+which, with $F'=dF/d\eta$, is the Falkner-Skan equation:
+
+\begin{equation}
+    F'''+\frac{m+1}{2}FF''+m\left[1-(F')^2\right]=0
+\end{equation}
+
+For $m=0$ (flat plate), this reduces to the Blasius equation, $F'''+\frac{1}{2}FF''=0$. Finally, we can transform the boundary conditions. At the wall, $y=0$, so $\eta=0$. Since $u=U\,dF/d\eta$ and $u=0$ at $y=0$:
+
+\begin{equation}
+\begin{aligned}
+    U\left.\frac{dF}{d\eta}\right|_{\eta=0} &= 0
+\end{aligned}
+\end{equation}
+
+and because since $U\neq 0$:
+
+\begin{equation}
+\begin{aligned}
+    \left.\frac{dF}{d\eta}\right|_{\eta=0}  &= 0
+\end{aligned}
+\end{equation}
+
+Furthermore, $v=0$ at $\eta=0$:
+
+\begin{equation}
+\begin{aligned}
+    -\sqrt{\frac{\nu U}{x}}\;\frac{m+1}{2}\,F(0) &= 0
+\end{aligned}
+\end{equation}
+
+and since $\sqrt{\nu U/x}\neq 0$ and $m+1\neq 0$:
+
+\begin{equation}
+\begin{aligned}
+    F(0)                                         &= 0
+\end{aligned}
+\end{equation}
+
+Now, as $y\to\infty$, $\eta\to\infty$, and $u\to U$, therefore:
+
+\begin{equation}
+    \left.\frac{dF}{d\eta}\right|_{\eta\to\infty}=1
+\end{equation}
+
+Since the Falkner-Skan equation is a third-order ordinary differential equation, only three independent boundary conditions are required to find the solution. Therefore, we do not need to apply the condition as $v\to 0$, and can continue with:
+
+\begin{equation}
+\boxed{
+    F(0)=0,\qquad F'(0)=0,\qquad F'(\infty)=1
+}
+\end{equation}
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{2c, Problem Statement:}
+Show that for wedge flow, the displacement thickness $\delta_1$ is given by:
+
+\begin{equation}
+    \delta_1\sqrt{\frac{U}{\nu x}}=\left.(\eta-F)\right|_{\infty}
+\end{equation}
+
+and the momentum thickness $\delta_2$ is given by:
+
+\begin{equation}
+    \delta_2\sqrt{\frac{U}{\nu x}}=\frac{2\left[F''(0)-m\left.(\eta-F)\right|_{\infty}\right]}{3m+1}
+\end{equation}
+
+\vspace{6pt}
+
+\textbf{2c, Solution:}
+
+The displacement thickness $\delta_1$ is the distance the boundary layer displaces the outer flow from the wall and is expressed as:
+
+\begin{equation}
+    U\delta_1=\int_0^\infty U\,dy-\int_0^\infty u\,dy
+\end{equation}
+
+Combining the integrals and dividing by $U$, which is constant at a given $x$:
+
+\begin{equation}
+\begin{aligned}
+    U\delta_1 &= \int_0^\infty (U-u)\,dy \\
+    \delta_1  &= \int_0^\infty \left(1-\frac{u}{U}\right)dy
+\end{aligned}
+\end{equation}
+
+At a fixed $x$, the similarity variable $\eta=y\sqrt{U/(\nu x)}$ gives:
+
+\begin{equation}
+\begin{aligned}
+    y  &= \eta\sqrt{\frac{\nu x}{U}} \\
+    dy &= \sqrt{\frac{\nu x}{U}}\,d\eta
+\end{aligned}
+\end{equation}
+
+Since $y=0$ gives $\eta=0$ and $y\to\infty$ gives $\eta\to\infty$ the limits of integration are unchanged. Using $u/U=dF/d\eta$ from Problem 2b:
+
+\begin{equation}
+    \delta_1=\sqrt{\frac{\nu x}{U}}\int_0^\infty\left(1-\frac{dF}{d\eta}\right)d\eta
+\end{equation}
+
+We can now evaluate:
+
+\begin{equation}
+\begin{aligned}
+    \int_0^\infty\left(1-\frac{dF}{d\eta}\right)d\eta &= \Big[\eta-F\Big]_0^\infty \\
+                                                       &= \left.(\eta-F)\right|_{\infty}-\big(0-F(0)\big)
+\end{aligned}
+\end{equation}
+
+since $F(0)=0$, we have:
+
+\begin{equation}
+\begin{aligned}
+    \int_0^\infty\left(1-\frac{dF}{d\eta}\right)d\eta &= \left.(\eta-F)\right|_{\infty}
+\end{aligned}
+\end{equation}
+
+Now, as $\eta \to \infty$, $dF/d\eta\to 1$, so $\eta$ and $F$ change at the same rate and their difference approaches a constant. Therefore:
+
+\begin{equation}
+    \delta_1=\sqrt{\frac{\nu x}{U}}\,\left.(\eta-F)\right|_{\infty}
+\end{equation}
+
+and multiplying both sides by $\sqrt{U/(\nu x)}$ yields:
+
+\begin{equation}
+\boxed{
+    \delta_1\sqrt{\frac{U}{\nu x}}=\left.(\eta-F)\right|_{\infty}
+}
+\end{equation}
+
+The momentum thickness $\delta_2$ measures the distance by which the free stream flow would need to be displaced to account for the momentum loss resulting from friction within the boundary layer and is expressed by:
+
+\begin{equation}
+    U^2\delta_2 = \int_0^\infty u\,(U-u)\,dy
+\end{equation}
+
+Dividing by $U^2$, which is constant at a given $x$:
+
+\begin{equation}
+    \delta_2=\int_0^\infty \frac{u}{U}\left(1-\frac{u}{U}\right)dy
+\end{equation}
+
+We can then write the equation above in terms of $\eta$. Substituting $dy=\sqrt{\frac{\nu x}{U}}\,d\eta$ and $\frac{u}{U}=\frac{dF}{d\eta}$and multiplying both sides by $\sqrt{U/(\nu x)}$ yeilds:
+
+\begin{equation}
+    \delta_2\sqrt{\frac{U}{\nu x}}=\int_0^\infty\frac{dF}{d\eta}\left(1-\frac{dF}{d\eta}\right)d\eta
+\end{equation}
+
+To simplify the algebra to follow, we can define:
+
+\begin{equation}
+\begin{aligned}
+    I_1 &= \delta_1\sqrt{\frac{U}{\nu x}}=\int_0^\infty\left(1-\frac{dF}{d\eta}\right)d\eta=\left.(\eta-F)\right|_{\infty} \\
+    I_2 &= \delta_2\sqrt{\frac{U}{\nu x}}=\int_0^\infty\frac{dF}{d\eta}\left(1-\frac{dF}{d\eta}\right)d\eta
+\end{aligned}
+\end{equation}
+
+We can now integrate $I_2$ by parts, using $\int a\,db=\big[ab\big]-\int b\,da$ where:
+
+\begin{equation}
+\begin{aligned}
+    a  &= 1-\frac{dF}{d\eta}, & da &= -\frac{d^2F}{d\eta^2}\,d\eta \\
+    db &= \frac{dF}{d\eta}\,d\eta, & b &= F
+\end{aligned}
+\end{equation}
+
+Which gives:
+
+\begin{equation}
+\begin{aligned}
+    I_2 &= \left[F\left(1-\frac{dF}{d\eta}\right)\right]_0^\infty-\int_0^\infty F\left(-\frac{d^2F}{d\eta^2}\right)d\eta \\
+        &= \left[F\left(1-\frac{dF}{d\eta}\right)\right]_0^\infty+\int_0^\infty F\,\frac{d^2F}{d\eta^2}\,d\eta
+\end{aligned}
+\end{equation}
+
+At $\eta=0$, $F(0)=0$, and as $\eta\to\infty$,  $dF/d\eta\to 1$. Therefore:
+
+\begin{equation}
+    \left[F\left(1-\frac{dF}{d\eta}\right)\right]_0^\infty = 0
+\end{equation}
+
+and:
+
+\begin{equation}
+    I_2=\int_0^\infty F\,\frac{d^2F}{d\eta^2}\,d\eta
+\end{equation}
+
+From the Falkner-Skan equation, we can find:
+
+\begin{equation}
+\begin{aligned}
+    \frac{m+1}{2}\,F\,\frac{d^2F}{d\eta^2} &= -\frac{d^3F}{d\eta^3}-m\left[1-\left(\frac{dF}{d\eta}\right)^2\right] \\
+    F\,\frac{d^2F}{d\eta^2}                &= -\frac{2}{m+1}\left(\frac{d^3F}{d\eta^3}+m\left[1-\left(\frac{dF}{d\eta}\right)^2\right]\right)
+\end{aligned}
+\end{equation}
+
+Substituting into $I_2$:
+
+\begin{equation}
+    I_2=-\frac{2}{m+1}\left(\int_0^\infty\frac{d^3F}{d\eta^3}\,d\eta+m\int_0^\infty\left[1-\left(\frac{dF}{d\eta}\right)^2\right]d\eta\right)
+\end{equation}
+
+For the first integral, since $dF/d\eta\to 1$ as $\eta\to\infty$, $d^2F/d\eta^2\to 0$. Therefore:
+
+\begin{equation}
+\begin{aligned}
+    \int_0^\infty\frac{d^3F}{d\eta^3}\,d\eta &= \left.\frac{d^2F}{d\eta^2}\right|_{\eta\to\infty}-\left.\frac{d^2F}{d\eta^2}\right|_{\eta=0} \\
+                                              &= -\left.\frac{d^2F}{d\eta^2}\right|_{\eta=0}
+\end{aligned}
+\end{equation}
+
+For the second integral, we can rewrite the integrand as:
+
+\begin{equation}
+\begin{aligned}
+    1-\left(\frac{dF}{d\eta}\right)^2 &= \left(1-\frac{dF}{d\eta}\right)\left(1+\frac{dF}{d\eta}\right) \\
+                                      &= \left(1-\frac{dF}{d\eta}\right)+\frac{dF}{d\eta}\left(1-\frac{dF}{d\eta}\right)
+\end{aligned}
+\end{equation}
+
+so that:
+
+\begin{equation}
+    \int_0^\infty\left[1-\left(\frac{dF}{d\eta}\right)^2\right]d\eta=I_1+I_2
+\end{equation}
+
+Therefore:
+
+\begin{equation}
+\begin{aligned}
+    I_2 &= -\frac{2}{m+1}\left(-\left.\frac{d^2F}{d\eta^2}\right|_{\eta=0}+m\left(I_1+I_2\right)\right) \\
+        &= \frac{2}{m+1}\left(\left.\frac{d^2F}{d\eta^2}\right|_{\eta=0}-m\,I_1-m\,I_2\right)
+\end{aligned}
+\end{equation}
+
+Solving for $I_2$:
+
+\begin{equation}
+\begin{aligned}
+    \frac{m+1}{2}\,I_2        &= \left.\frac{d^2F}{d\eta^2}\right|_{\eta=0}-m\,I_1-m\,I_2 \\
+    \frac{m+1}{2}\,I_2+m\,I_2 &= \left.\frac{d^2F}{d\eta^2}\right|_{\eta=0}-m\,I_1 \\
+    \frac{3m+1}{2}\,I_2       &= \left.\frac{d^2F}{d\eta^2}\right|_{\eta=0}-m\,I_1 \\
+    I_2                       &= \frac{2}{3m+1}\left[\left.\frac{d^2F}{d\eta^2}\right|_{\eta=0}-m\,I_1\right]
+\end{aligned}
+\end{equation}
+
+And if we recall that $I_1=\left.(\eta-F)\right|_{\infty}$ and $I_2=\delta_2\sqrt{U/(\nu x)}$, and write $F''(0)=\left.d^2F/d\eta^2\right|_{\eta=0}$, we obtain:
+
+\begin{equation}
+\boxed{
+    \delta_2\sqrt{\frac{U}{\nu x}}=\frac{2\left[F''(0)-m\left.(\eta-F)\right|_{\infty}\right]}{3m+1}
+}
+\end{equation}
+
+For $m=0$ (flat plate), this reduces to $\delta_2\sqrt{U/(\nu x)}=2F''(0)$, which is consistent with the Blasius solution.
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{2d, Problem Statement:}
+Numerically solve the Falkner-Skan equation, and plot $(\eta-F)$ versus $\eta$ for:
+
+\begin{equation}
+    m=\{-0.09041,\ -0.08257,\ -0.06542,\ 0.0,\ 1/9,\ 1/3,\ 1.0,\ 5.0\}
+\end{equation}
+
+In this plot, set the abscissa range to be $0\le\eta\le10$.
+
+From the numerical solution of the Falkner-Skan equation, plot $F'$ versus $\eta$ for:
+
+\begin{equation}
+    m=\{-0.09041,\ -0.08257,\ -0.06542,\ 0.0,\ 1/9,\ 1/3,\ 1.0,\ 5.0\}
+\end{equation}
+
+In this plot, set the abscissa range to be $0\le\eta\le8$.
+
+Using these solutions, fill in the last three columns of this table.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{c@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c}
+        \toprule
+        $m$ & \begin{tabular}[c]{@{}c@{}}$F''(0)$\\(approximate --\\must refine)\end{tabular} & \begin{tabular}[c]{@{}c@{}}$F''(0)$\\refined\end{tabular} & $\delta_1\sqrt{\dfrac{U}{\nu x}}$ & $\delta_2\sqrt{\dfrac{U}{\nu x}}$ \\
+        \midrule
+        $5.0$      & $2.6844$  & & & \\ \addlinespace[6pt]
+        $1.0$      & $1.2326$  & & & \\ \addlinespace[6pt]
+        $1/3$      & $0.75746$ & & & \\ \addlinespace[6pt]
+        $1/9$      & $0.51199$ & & & \\ \addlinespace[6pt]
+        $0$        & $0.33206$ & & & \\ \addlinespace[6pt]
+        $-0.06542$ & $0.16372$ & & & \\ \addlinespace[6pt]
+        $-0.08257$ & $0.08228$ & & & \\ \addlinespace[6pt]
+        $-0.09041$ & $0$       & & & \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\vspace{6pt}
+
+\textbf{2d, Solution:}
+
+The Falkner-Skan equation from Problem 2b,
+
+\begin{equation}
+    \frac{d^3F}{d\eta^3}+\frac{m+1}{2}\,F\,\frac{d^2F}{d\eta^2}+m\left[1-\left(\frac{dF}{d\eta}\right)^2\right]=0
+\end{equation}
+
+with $F(0)=0$, $dF/d\eta(0)=0$ and $dF/d\eta(\infty)=1$, is a third-order nonlinear boundary-value problem with no closed-form solution, so we must solve it numerically. To do so we can express the equation as a system of first-order differential equaions by defining $Y_1=F$, $Y_2=dF/d\eta$ and $Y_3=d^2F/d\eta^2$:
+
+\begin{equation}
+\begin{aligned}
+    \frac{dY_1}{d\eta} &= Y_2 \\
+    \frac{dY_2}{d\eta} &= Y_3 \\
+    \frac{dY_3}{d\eta} &= -\frac{m+1}{2}\,Y_1Y_3-m\left(1-Y_2^2\right)
+\end{aligned}
+\end{equation}
+
+with the initial values:
+
+\begin{equation}
+    Y_1(0)=0,\qquad Y_2(0)=0,\qquad Y_3(0)=s
+\end{equation}
+
+where $s=d^2F/d\eta^2(0)$ is unknown. Nevertheless, we can find this unknown wall value, $s$, using a shooting method. A value of $s$ is guessed, the system is integrated from the wall out to a large value of $\eta$, and $s$ is corrected until the following outer boundary condition is met:
+
+\begin{equation}
+    \frac{dF}{d\eta}(\eta_\infty)=1
+\end{equation}
+
+where $\eta_\infty$ is refered to as numerical infinity, is a large value of $\eta$ that can be used in place of $\eta\to\infty$. The system is integrated with the classical fourth-order Runge-Kutta (RK4) method using a fixed step $h=0.01$. RK4 is a fourth-order numerical method, meaning its overall error decreases proportionally to $(h^4)$. We can write the system using vector notation as $d\mathbf{Y}/d\eta=\mathbf{f}(\mathbf{Y})$ with $\mathbf{Y}=[Y_1,\,Y_2,\,Y_3]$, threfore each step from $\eta_i$ to $\eta_{i+1}=\eta_i+h$ is expressed as:
+
+\begin{equation}
+\begin{aligned}
+    \mathbf{k}_1     &= \mathbf{f}(\mathbf{Y}_i) \\
+    \mathbf{k}_2     &= \mathbf{f}\left(\mathbf{Y}_i+\tfrac{h}{2}\,\mathbf{k}_1\right) \\
+    \mathbf{k}_3     &= \mathbf{f}\left(\mathbf{Y}_i+\tfrac{h}{2}\,\mathbf{k}_2\right) \\
+    \mathbf{k}_4     &= \mathbf{f}\left(\mathbf{Y}_i+h\,\mathbf{k}_3\right) \\
+    \mathbf{Y}_{i+1} &= \mathbf{Y}_i+\frac{h}{6}\left(\mathbf{k}_1+2\mathbf{k}_2+2\mathbf{k}_3+\mathbf{k}_4\right)
+\end{aligned}
+\end{equation}
+
+The value used for numerical infinity must lie well outside the boundary layer. For the flat plate, $u/U=0.99$ at $\eta\approx 5$, and layers with an adverse pressure gradient ($m<0$) are thicker. Of the eight cases, $m=-0.09041$ has the thickest layer, reaching $u/U=0.99$ at $\eta=7.1$. Therefore, $\eta_\infty=15$ is used, which is roughly twice the thickest layer. The domain study below confirms that this is large enough.
+
+The guess for the unknown wall value $s$ is corrected using the bisection method. RK4 is evaluated for each trial value of $s$, and the resulting solution is classified as:
+
+\begin{itemize}
+    \item \textbf{too big}, if $dF/d\eta$ exceeds 1 (the velocity overshoots the free stream);
+    \item \textbf{too small}, if $d^2F/d\eta^2$ becomes negative while $dF/d\eta<1$ (the velocity decreases before reaching the free stream);
+    \item otherwise, $dF/d\eta(\eta_\infty)$ is compared with 1 to determine wether the trial version of $s$ is too large or too small.
+\end{itemize}
+
+The integration is stopped as soon as a trial can be classified, rather than continuing to $\eta_\infty$ unnecessarily. The approximate values of $d^2F/d\eta^2(0)$ given in the problem statement are used only as starting guesses. The initial bracket for the bisection method is created with $s_{lo}=0$, which is always too small, and $s_{hi}=1.5\times(\text{given value})+0.1$. If this upper bound is too small, it is doubled until it is too big. The midpoint of the bracket is then evaluated using RK4. If the resulting solution is too small, the lower bound is replaced by the midpoint; if it is too large, the upper bound is replaced. This process is repeated, halving the bracket at each iteration, until:
+
+\begin{equation}
+    s_{hi}-s_{lo}<10^{-12}\,s_{hi}
+\end{equation}
+
+The bisection method was chosen for several reasons. It maintains a valid bracket around the solution, allows the solution to start from $s=0$ which finds the attatched-flow solution for $m<0$, where a second, reverse-flow solution can also exist, and because near separation $dF/d\eta(\eta_\infty)$ changes very little with $s$, which can make other numerical methods such as Newton's unreliable. A case is considered to be converged when all of the following hold:
+
+\begin{enumerate}
+    \item the bisection bracket is narrower than $10^{-12}\,s_{hi}$;
+    \item the outer boundary condition is met: $|dF/d\eta(\eta_\infty)-1|\le 2.2\times10^{-10}$ for every $m$;
+    \item the velocity profile is flat at the edge: $|d^2F/d\eta^2(\eta_\infty)|\le 4.9\times10^{-11}$ for every $m$ at $\eta_{\infty} = 15$;
+    \item the result does not change with the step size $h$;
+    \item the result does not change with $\eta_\infty$.
+\end{enumerate}
+
+The convergence history of the bisection is shown in Figure~\ref{fig:2d_conv}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{DiPietrantonio_ME5130_Final_P2d_shooting_convergence.png}
+    \caption{Bisection convergence: error in $d^2F/d\eta^2(0)$ at each iteration (dashed lines: $m<0$).}
+    \label{fig:2d_conv}
+\end{figure}
+
+To check criterion 4, every case was solved with five step sizes (Table~\ref{tab:2d_step}). The observed order of accuracy was calculated using:
+
+\begin{equation}
+    p=\log_2\left(\frac{|s_{h=0.04}-s_{h=0.02}|}{|s_{h=0.02}-s_{h=0.01}|}\right)
+\end{equation}
+
+Where $s=F''(0)$ is the unknown wall slope determined by the shooting method. This expression estimates the convergence order by comparing the changes in the solution as the step size is halved. As mentioned previously, for RK4, the expected order is $p=4$.
+
+\begin{table}[H]
+    \centering
+    \caption{Step-size study: $d^2F/d\eta^2(0)$ for five RK4 step sizes ($\eta_\infty=15$).}
+    \label{tab:2d_step}
+    \footnotesize
+    \begin{tabular}{c@{\hspace{0.5em}}c@{\hspace{0.5em}}c@{\hspace{0.5em}}c@{\hspace{0.5em}}c@{\hspace{0.5em}}c@{\hspace{0.5em}}c}
+        \toprule
+        $m$ & $h=0.04$ & $h=0.02$ & $h=0.01$ & $h=0.005$ & $h=0.0025$ & $p$ \\
+        \midrule
+        $5$        & $2.6852782640$ & $2.6852798634$ & $2.6852799616$ & $2.6852799677$ & $2.6852799681$ & $4.03$ \\ \addlinespace[6pt]
+        $1$        & $1.2325876326$ & $1.2325876553$ & $1.2325876567$ & $1.2325876568$ & $1.2325876568$ & $4.03$ \\ \addlinespace[6pt]
+        $1/3$      & $0.7574475804$ & $0.7574475807$ & $0.7574475807$ & $0.7574475807$ & $0.7574475807$ & $4.23$ \\ \addlinespace[6pt]
+        $1/9$      & $0.5118420583$ & $0.5118420579$ & $0.5118420578$ & $0.5118420578$ & $0.5118420578$ & $3.95$ \\ \addlinespace[6pt]
+        $0$        & $0.3320573364$ & $0.3320573362$ & $0.3320573362$ & $0.3320573362$ & $0.3320573362$ & $3.98$ \\ \addlinespace[6pt]
+        $-0.06542$ & $0.1638821462$ & $0.1638821460$ & $0.1638821460$ & $0.1638821460$ & $0.1638821460$ & $3.99$ \\ \addlinespace[6pt]
+        $-0.08257$ & $0.0871162958$ & $0.0871162955$ & $0.0871162955$ & $0.0871162955$ & $0.0871162955$ & $4.00$ \\ \addlinespace[6pt]
+        $-0.09041$ & $0.0038394589$ & $0.0038394531$ & $0.0038394528$ & $0.0038394528$ & $0.0038394528$ & $4.00$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The calculated values are all approximately 4, confirming the expected fourth-order convergence. Furthermore, the wall slope changes negligibly between $h=0.01$ and $h=0.005$, indicating that $h=0.01$ provides sufficient accuracy for the calculations completed in this project. To check criterion 5, the computational domain was varied by solving each case with $\eta_\infty=10,\ 15,$ and $20$, while keeping $h=0.01$. Table~\ref{tab:2d_domain} shows the results from three selected cases: $m=5$, $m=0$, and $m=-0.09041$, corresponding to a favorable, zero, and the strongest adverse pressure gradients considered in this project.
+
+\begin{table}[H]
+    \centering
+    \caption{Domain study ($h=0.01$) for selected cases.}
+    \label{tab:2d_domain}
+    \small
+    \begin{tabular}{c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c}
+        \toprule
+        $m$ & $\eta_\infty$ & \begin{tabular}[c]{@{}c@{}}$F''(0)$\end{tabular} & $\delta_1\sqrt{\dfrac{U}{\nu x}}$ & $\delta_2\sqrt{\dfrac{U}{\nu x}}$ & \begin{tabular}[c]{@{}c@{}}$F''(\eta_\infty)$\end{tabular} \\
+        \midrule
+        $5$ & $10$ & $2.6852799616$ & $0.30907809$ & $0.14248619$ & $-1.9\times10^{-11}$ \\ \addlinespace[6pt]
+        $5$ & $15$ & $2.6852799616$ & $0.30907809$ & $0.14248619$ & $-4.9\times10^{-11}$ \\ \addlinespace[6pt]
+        $5$ & $20$ & $2.6852799616$ & $0.30907810$ & $0.14248619$ & $-9.7\times10^{-11}$ \\ \addlinespace[6pt]
+        \midrule
+        $0$ & $10$ & $0.3320573372$ & $1.72078764$ & $0.66411467$ & $8.4\times10^{-9}$ \\ \addlinespace[6pt]
+        $0$ & $15$ & $0.3320573362$ & $1.72078766$ & $0.66411467$ & $1.7\times10^{-20}$ \\ \addlinespace[6pt]
+        $0$ & $20$ & $0.3320573362$ & $1.72078766$ & $0.66411467$ & $1.2\times10^{-37}$ \\ \addlinespace[6pt]
+        \midrule
+        $-0.09041$ & $10$ & $0.0041002514$ & $3.45308627$ & $0.86802086$ & $2.4\times10^{-5}$ \\ \addlinespace[6pt]
+        $-0.09041$ & $15$ & $0.0038394528$ & $3.45598176$ & $0.86802356$ & $3.7\times10^{-14}$ \\ \addlinespace[6pt]
+        $-0.09041$ & $20$ & $0.0038394528$ & $3.45598176$ & $0.86802356$ & $5.0\times10^{-28}$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+For $m=-0.09041$, increasing $\eta_\infty$ from 10 to 15 changes the calculated wall slope from $0.0041002514$ to $0.0038394528$, a difference of approximately 7\%. However, increasing $\eta_\infty$ from 15 to 20 produces no change in the reported wall slope or thicknesses. The results therefore indicate that $\eta_\infty=10$ is insufficient for the thickest boundary layers, while $\eta_\infty=15$ provides a sufficiently large computational domain. The values of $F''(\eta_\infty)$ also approach zero, confirming that the velocity profile has flattened near the edge of the computational domain. The same domain-independence check was performed for all eight cases. Based on these results, $h=0.01$ and $\eta_\infty=15$ were used for the remaining calculations. The impact of the starting bracket for the bisection method on the results was also investigated and found to have no significant impact. For $m=-0.09041$, starting values $s_{hi}=0.01$, 0.1, 1 and 5 all give $d^2F/d\eta^2(0)=0.003839452789$. Using the converged numerical solutions of the Falkner-Skan equation, the displacement and momentum thicknesses were calculated from the expressions derived in Problem 2c:
+
+\begin{equation}
+\begin{aligned}
+    \delta_1\sqrt{\frac{U}{\nu x}} &= \left.(\eta-F)\right|_{\eta_\infty} \\
+    \delta_2\sqrt{\frac{U}{\nu x}} &= \frac{2\left[F''(0)-m\left.(\eta-F)\right|_{\eta_\infty}\right]}{3m+1}
+\end{aligned}
+\end{equation}
+
+To confirm the results, the momentum thickness was also calculated by numerically integrating its definition using Simpson's rule:
+
+\begin{equation}
+    \delta_2\sqrt{\frac{U}{\nu x}}=\int_0^{\eta_\infty}\frac{dF}{d\eta}\left(1-\frac{dF}{d\eta}\right)d\eta
+\end{equation}
+
+The two methods agree to five decimal places for all eight cases, as shown in the last column of Table~\ref{tab:2d_results}.
+
+
+The final results are presented in Table~\ref{tab:2d_results}, and the corresponding curves are plotted in Figures~\ref{fig:2d_etaF} and~\ref{fig:2d_Fp} below.
+
+\begin{table}[H]
+    \centering
+    \caption{Completed 2d table ($h=0.01$, $\eta_\infty=15$). The last column is $\delta_2$ from numerically integrating its definition using Simpson's rule.}
+    \label{tab:2d_results}
+    \small
+    \begin{tabular}{c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c}
+        \toprule
+        $m$ & \begin{tabular}[c]{@{}c@{}}$F''(0)$\\(approximate)\end{tabular} & \begin{tabular}[c]{@{}c@{}}$F''(0)$\\refined\end{tabular} & $\delta_1\sqrt{\dfrac{U}{\nu x}}$ & $\delta_2\sqrt{\dfrac{U}{\nu x}}$ & \begin{tabular}[c]{@{}c@{}}$\delta_2\sqrt{\dfrac{U}{\nu x}}$\\(Simpson's Rule)\end{tabular} \\
+        \midrule
+        $5$        & $2.6844$  & $2.685280$ & $0.30908$ & $0.14249$ & $0.14249$ \\ \addlinespace[6pt]
+        $1$        & $1.2326$  & $1.232588$ & $0.64790$ & $0.29234$ & $0.29234$ \\ \addlinespace[6pt]
+        $1/3$      & $0.75746$ & $0.757448$ & $0.98537$ & $0.42899$ & $0.42899$ \\ \addlinespace[6pt]
+        $1/9$      & $0.51199$ & $0.511842$ & $1.32039$ & $0.54770$ & $0.54770$ \\ \addlinespace[6pt]
+        $0$        & $0.33206$ & $0.332057$ & $1.72079$ & $0.66411$ & $0.66411$ \\ \addlinespace[6pt]
+        $-0.06542$ & $0.16372$ & $0.163882$ & $2.33459$ & $0.78784$ & $0.78784$ \\ \addlinespace[6pt]
+        $-0.08257$ & $0.08228$ & $0.087116$ & $2.76339$ & $0.83821$ & $0.83821$ \\ \addlinespace[6pt]
+        $-0.09041$ & $0$       & $0.003839$ & $3.45598$ & $0.86802$ & $0.86802$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{DiPietrantonio_ME5130_Final_P2d_eta_minus_F.png}
+    \caption{$\eta-F$ versus $\eta$. Each curve levels off at its value of $\delta_1\sqrt{U/(\nu x)}$.}
+    \label{fig:2d_etaF}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{DiPietrantonio_ME5130_Final_P2d_Fprime.png}
+    \caption{Velocity profiles $dF/d\eta=u/U$ versus $\eta$.}
+    \label{fig:2d_Fp}
+\end{figure}
+
+The results show the following trends:
+
+\begin{itemize}
+    \item \textbf{Wall friction:} The wall velocity gradient $F''(0)$, and therefore the skin-friction coefficient $C_f/2=F''(0)\,\text{Re}_x^{-1/2}$, increases with $m$. Therefore, we can conclude that favorable pressure gradients ($m>0$) produce higher wall shear stresses than adverse pressure gradients ($m<0$).
+
+    \item \textbf{Boundary-layer thickness:} Both $\delta_1$ and $\delta_2$ increase as $m$ decreases. This is also evident in the velocity profiles, as they reach $u/U=0.99$ at $\eta=1.2$ for $m=5$, $\eta=4.9$ for $m=0$, and $\eta=7.1$ for $m=-0.09041$. Therefore, the adverse pressure gradient produces a thicker boundary layer, which results in a greater displacement and momentum thickness.
+
+    \item \textbf{Flat plate:} For $m=0$, the results are $F''(0)=0.33206$, $\delta_1\sqrt{U/(\nu x)}=1.72079$, and $\delta_2\sqrt{U/(\nu x)}=0.66411$. All of which agree with their respectivly known Blasius solution values.
+    
+    \item \textbf{Profile shape for $m<0$:} At the wall, the Falkner--Skan equation gives $F'''(0)=-m$, which is positive for $m<0$. Consequently, the velocity profiles initially curve upward near the wall, producing the S-shaped profiles with an inflection point observed in Figure~\ref{fig:2d_Fp}, in contrast with the monotonically increasing velocity profiles for $m\geq 0$. Therefore, an adverse pressure gradient changes the shape of the velocity profile in addition to its thickness.
+\end{itemize}
+
+\textbf{Near separation.} Boundary-layer separation occurs when the wall shear stress becomes zero, which corresponds to $F''(0)=0$. For this problem, the exact separation point was calculated directly. At separation, the wall value is known, $F''(0)=0$, and $m$ becoms the shooting parameter instead. Therefore, we can find the separation point using the same shooting method with $Y_3(0)=0$, applying the bisection method to $m$ instead of $s$ until the outer boundary condition, $dF/d\eta(\eta_\infty)=1$, is met. If a trial value of $m$ is too negative, the velocity overshoots the free stream, and if it is not negative enough, the velocity is still below the free-stream velocity at $\eta_\infty$. This gives the separation point:
+
+\begin{equation}
+    m_{\mathrm{sep}}=-0.0904286
+\end{equation}
+
+which does not change when the step size is halved or when $\eta_\infty$ is increased to 20. The corresponding value of $\beta$ is found by solving $m=\beta/(2-\beta)$ for $\beta$:
+
+\begin{equation}
+    \beta_{\mathrm{sep}}=\frac{2m_{\mathrm{sep}}}{1+m_{\mathrm{sep}}}=-0.198838
+\end{equation}
+
+The case $m=-0.09041$ is therefore just on the attached-flow side of the separation point and retains a small positive wall shear stress of $F''(0)=0.003839$. To examine the behavior near separation more closely, additional calculations were performed for values of $m$ approaching $m_{\mathrm{sep}}$, as shown in Table~\ref{tab:2d_sep}.
+
+\begin{table}[H]
+    \centering
+    \caption{Wall velocity gradient $F''(0)$ for values of $m$ approaching the separation point ($h=0.01$, $\eta_\infty=15$).}
+    \label{tab:2d_sep}
+    \small
+    \begin{tabular}{c@{\hspace{1em}}c@{\hspace{1em}}c@{\hspace{1em}}c@{\hspace{1em}}c@{\hspace{1em}}c@{\hspace{1em}}c}
+        \toprule
+        $m$ & $-0.09040$ & $-0.09041$ & $-0.09042$ & $-0.090428$ & \begin{tabular}[c]{@{}c@{}}$-0.0904286$\\($m_{\mathrm{sep}}$)\end{tabular} & $-0.090429$ \\
+        \midrule
+        $F''(0)$ & $0.00477$ & $0.00384$ & $0.00260$ & $0.00066$ & $0$ & no solution \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The results show that $F''(0)$ decreases toward zero as $m$ approaches $m_{\mathrm{sep}}$.
+
+For $m=-0.090429$, which is just past $m_{\mathrm{sep}}$, the adverse pressure gradient is too strong for the boundary layer to stay attached to the surface. Therefore, a solution could not be found with the current solver because it is currently configured to only find the attached-flow solution.
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{2e, Problem Statement:}
+Using Eq.~19.3-27 through 31 in BSL (1960), solve for the temperature profiles in the laminar boundary layer on a flat plate with no mass transfer at the wall ($K=0$). Calculate and plot three curves at $\Lambda=\{0.5, 0.72, 3\}$ and $K=0$ in a similar format as Figure 19.3-2 of BSL (1960). Overlay with BSL's $\Lambda=0.72$ solution.
+
+\vspace{6pt}
+
+\textbf{2e, Solution:}
+
+For this problem we use the approach of BSL (1960), Section 19.3, which solves the velocity, temperature, and concentration boundary layers on a flat plate together. To do so, BSL scales each quantity so that it varies from 0 at the wall to 1 in the free stream (Eqs.~19.3-16 to 19.3-18):
+
+\begin{equation}
+    \Pi_v=\frac{v_x}{v_\infty},\qquad \Pi_T=\frac{T-T_0}{T_\infty-T_0},\qquad \Pi_{AB}=\frac{x_A-x_{A0}}{x_{A\infty}-x_{A0}}
+\end{equation}
+
+where $v_x$ is the velocity along the plate, $v_\infty$ is the free-stream velocity ($U$ in Problem 2d), $T_0$ and $x_{A0}$ are the temperature and mole fraction of species $A$ at the wall, and $T_\infty$ and $x_{A\infty}$ are their free-stream values. Each of these profiles is paired with a dimensionless property ratio, $\Lambda$ (Eqs.~19.3-19 to 19.3-21):
+
+\begin{equation}
+    \Lambda_v=1,\qquad \Lambda_T=\frac{\nu}{\alpha}=\mathrm{Pr},\qquad \Lambda_{AB}=\frac{\nu}{\mathcal{D}_{AB}}=\mathrm{Sc}
+\end{equation}
+
+The Prandtl number, $\mathrm{Pr}$, compares how quickly momentum and heat diffuse through the fluid. When $\mathrm{Pr}>1$, heat diffuses more slowly than momentum, so the thermal boundary layer is thinner than the velocity boundary layer, and when $\mathrm{Pr}<1$ it is thicker. In this problem, the temperature profiles are found for $\Lambda=\mathrm{Pr}=0.5$, $0.72$ (approximately the value for air), and $3$. BSL also defines its own similarity variable (Eq.~19.3-25):
+
+\begin{equation}
+    \eta_B=\frac{y}{2}\sqrt{\frac{v_\infty}{\nu x}}
+\end{equation}
+
+BSL writes this variable as $\eta$, but here it is written as $\eta_B$ because it is half of the similarity variable used in Problems 2b through 2d, $\eta=y\sqrt{U/(\nu x)}$, so that $\eta=2\eta_B$.
+
+
+
+
+-----
+
+
+
+
+
+With these variables, BSL shows that the boundary-layer equations of motion, energy, and continuity of species $A$ all take the same form. For the flat plate, the problem is described by Eqs.~19.3-27 through 19.3-31:
+
+\begin{equation}
+    f=-K+\int_0^{\eta_B}2\,\Pi_v\,d\bar{\eta}
+    \label{eq:2e_f}
+\end{equation}
+
+\begin{equation}
+    -\Lambda\,f\,\frac{d\Pi}{d\eta_B}=\frac{d^2\Pi}{d\eta_B^2}
+    \label{eq:2e_Pi}
+\end{equation}
+
+\begin{equation}
+    \Pi(0)=0,\qquad \Pi(\infty)=1
+\end{equation}
+
+where $\bar{\eta}$ is a dummy integration variable and $\Pi$ represents any one of the three profiles, $\Pi_v$, $\Pi_T$, or $\Pi_{AB}$, together with its matching value of $\Lambda$. The function $f$ plays the role of a stream function, and $K$ is a dimensionless mass flux through the wall (Eq.~19.3-28). Since there is no mass transfer at the wall in this problem, $K=0$. In this case, $f$ is the same as the flat-plate stream function $F$ from Problem 2d. This can be shown by changing the integration variable in Eq.~\eqref{eq:2e_f} to $\eta'=2\bar{\eta}$, so that $2\,d\bar{\eta}=d\eta'$, the upper limit becomes $2\eta_B=\eta$, and $\Pi_v=dF/d\eta'$:
+
+\begin{equation}
+    f=\int_0^{\eta_B}2\,\Pi_v\,d\bar{\eta}=\int_0^{\eta}\frac{dF}{d\eta'}\,d\eta'=F(\eta)-F(0)=F(\eta)
+\end{equation}
+
+Similarly, with $\Lambda=\mathrm{Pr}$, Eq.~\eqref{eq:2e_Pi} is the energy equation for the flat plate. Using the chain rule with $\eta=2\eta_B$, the derivatives become $d\Pi_T/d\eta_B=2\,d\Pi_T/d\eta$ and $d^2\Pi_T/d\eta_B^2=4\,d^2\Pi_T/d\eta^2$. Substituting these into Eq.~\eqref{eq:2e_Pi} and dividing by 4 gives:
+
+\begin{equation}
+    \frac{d^2\Pi_T}{d\eta^2}+\frac{\mathrm{Pr}}{2}\,F\,\frac{d\Pi_T}{d\eta}=0
+\end{equation}
+
+which is the flat-plate energy equation given in the lecture notes, with $\theta=\Pi_T$. Therefore, in this problem we solve the same temperature equation as in the lecture notes, written in BSL's variables.
+
+
+
+
+-----
+
+
+
+
+Equations~\eqref{eq:2e_f} and~\eqref{eq:2e_Pi} are solved numerically in the same way as the Falkner-Skan equation in Problem 2d. First, differentiating Eq.~\eqref{eq:2e_f} with respect to $\eta_B$ gives $df/d\eta_B=2\,\Pi_v$, since the derivative of an integral with respect to its upper limit is the integrand evaluated at that limit. At the wall the integral is zero, so $f(0)=-K=0$. Then, writing Eq.~\eqref{eq:2e_Pi} once for the velocity ($\Lambda=1$) and once for the temperature ($\Lambda=\mathrm{Pr}$), and defining $Y_1=f$, $Y_2=\Pi_v$, $Y_3=d\Pi_v/d\eta_B$, $Y_4=\Pi_T$, and $Y_5=d\Pi_T/d\eta_B$, we obtain a system of five first-order differential equations:
+
+\begin{equation}
+\begin{aligned}
+    \frac{dY_1}{d\eta_B} &= 2\,Y_2 \\
+    \frac{dY_2}{d\eta_B} &= Y_3 \\
+    \frac{dY_3}{d\eta_B} &= -Y_1\,Y_3 \\
+    \frac{dY_4}{d\eta_B} &= Y_5 \\
+    \frac{dY_5}{d\eta_B} &= -\mathrm{Pr}\,Y_1\,Y_5
+\end{aligned}
+\end{equation}
+
+with the initial values:
+
+\begin{equation}
+    Y_1(0)=0,\qquad Y_2(0)=0,\qquad Y_3(0)=s_v,\qquad Y_4(0)=0,\qquad Y_5(0)=s_T
+\end{equation}
+
+where $s_v=d\Pi_v/d\eta_B(0)$ and $s_T=d\Pi_T/d\eta_B(0)$ are the unknown wall slopes of the velocity and temperature profiles. These are found using the outer boundary conditions, $\Pi_v(\infty)=1$ and $\Pi_T(\infty)=1$.
+
+
+
+-----
+
+
+
+Following the procedure described by BSL, the solution is found in two steps. First, the velocity profile $\Pi_v$ and the function $f$ are computed, because $f$ is needed in the temperature equation. The velocity equations (the first three equations of the system) do not depend on the temperature, so they are solved on their own using the same shooting method as in Problem 2d. A value of $s_v$ is guessed, the equations are integrated with RK4 using $h=0.01$, and $s_v$ is corrected with the bisection method until $\Pi_v(\eta_{B\infty})=1$. A trial value of $s_v$ is too big if $\Pi_v$ exceeds 1, and too small if $\Pi_v$ is still below 1 at $\eta_{B\infty}$. The numerical infinity is taken as $\eta_{B\infty}=10$, which corresponds to $\eta=20$ in the variables of Problem 2d, where the domain study showed that $\eta_\infty=15$ is already sufficient for the flat plate. This gives:
+
+\begin{equation}
+    2\,\frac{d\Pi_v}{d\eta_B}(0)=1.32823
+\end{equation}
+
+which agrees with the value of 1.328 listed in BSL Table~19.3-1 for $\Lambda=1$ and $K=0$. Since $\Pi_v=dF/d\eta$ and $d\eta/d\eta_B=2$, the chain rule gives $d\Pi_v/d\eta_B=2F''$, so this result should equal $4F''(0)$ for the flat plate in Problem 2d. Indeed, $4\times0.332057=1.32823$. Therefore, the velocity solution in BSL's variables reproduces the flat-plate solution from Problem 2d.
+
+
+
+
+-----
+
+
+
+
+Second, with $f$ known, the temperature equations (the last two equations of the system) are solved for each Prandtl number. Once $f$ is known, Eq.~\eqref{eq:2e_Pi} is linear and homogeneous in $\Pi_T$, meaning that $\Pi_T$ and its derivatives appear only to the first power and every term contains $\Pi_T$. As a result, any multiple of a solution is also a solution, so the bisection method is not needed. Instead, the equations are integrated once with a trial wall slope of $s_T=1$, which produces a profile, $\Pi_{T,\mathrm{trial}}$, with the correct shape but the wrong value at $\eta_{B\infty}$. Dividing this trial profile by its value at $\eta_{B\infty}$ then satisfies the outer boundary condition, $\Pi_T(\infty)=1$, and the wall slope is divided by the same factor:
+
+\begin{equation}
+    \Pi_T(\eta_B)=\frac{\Pi_{T,\mathrm{trial}}(\eta_B)}{\Pi_{T,\mathrm{trial}}(\eta_{B\infty})},\qquad \frac{d\Pi_T}{d\eta_B}(0)=\frac{1}{\Pi_{T,\mathrm{trial}}(\eta_{B\infty})}
+\end{equation}
+
+This is equivalent to BSL's exact solution of Eq.~\eqref{eq:2e_Pi}, which is obtained with an integrating factor, in the same way as in Problem 5-13 of HW03 (Eqs.~19.3-32 and 19.3-33):
+
+\begin{equation}
+    \Pi(\eta_B)=\frac{\displaystyle\int_0^{\eta_B}\exp\left(-\Lambda\int_0^{\tilde{\eta}}f\,d\bar{\eta}\right)d\tilde{\eta}}{\displaystyle\int_0^{\infty}\exp\left(-\Lambda\int_0^{\tilde{\eta}}f\,d\bar{\eta}\right)d\tilde{\eta}}
+\end{equation}
+
+\begin{equation}
+    \frac{d\Pi}{d\eta_B}(0)=\frac{1}{\displaystyle\int_0^{\infty}\exp\left(-\Lambda\int_0^{\tilde{\eta}}f\,d\bar{\eta}\right)d\tilde{\eta}}
+\end{equation}
+
+where $\tilde{\eta}$ and $\bar{\eta}$ are dummy integration variables. The numerical trial with a wall slope of 1 produces exactly the numerator of Eq.~19.3-32, and dividing by its value at $\eta_{B\infty}$ is the same as dividing by the denominator.
+
+
+
+
+-----
+
+
+
+
+The resulting wall gradients are listed in Table~\ref{tab:2e_results}. They are compared with Pohlhausen's approximation given by BSL (Eq.~19.3-44), $2\,d\Pi_T/d\eta_B(0)\approx1.328\,\mathrm{Pr}^{1/3}$, which is the same as the approximation $\theta'(0)\approx0.332\,\mathrm{Pr}^{1/3}$ given in the lecture notes for $0.6\leq\mathrm{Pr}\leq10$, since $2\,d\Pi_T/d\eta_B(0)=4\,\theta'(0)$. The table also lists where each profile reaches $\Pi_T=0.99$, which defines the thermal boundary-layer thickness $\delta_T$, and the ratio $\delta_T/\delta$, where $\delta$ is the velocity boundary-layer thickness ($\Pi_v=0.99$ at $\eta_B=2.46$).
+
+\begin{table}[H]
+    \centering
+    \caption{Temperature-profile results for $K=0$ ($h=0.01$, $\eta_{B\infty}=10$).}
+    \label{tab:2e_results}
+    \small
+    \begin{tabular}{c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c@{\hspace{1.0em}}c}
+        \toprule
+        $\mathrm{Pr}$ & $2\,\dfrac{d\Pi_T}{d\eta_B}(0)$ & $1.328\,\mathrm{Pr}^{1/3}$ & Difference & \begin{tabular}[c]{@{}c@{}}$\eta_B$ at\\$\Pi_T=0.99$\end{tabular} & $\delta_T/\delta$ & $\mathrm{Pr}^{-1/3}$ \\
+        \midrule
+        $0.5$  & $1.03717$ & $1.05403$ & $-1.6\%$ & $3.22$ & $1.31$ & $1.26$ \\ \addlinespace[6pt]
+        $0.72$ & $1.18254$ & $1.19026$ & $-0.6\%$ & $2.79$ & $1.13$ & $1.12$ \\ \addlinespace[6pt]
+        $3$    & $1.94019$ & $1.91531$ & $+1.3\%$ & $1.64$ & $0.67$ & $0.69$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The computed wall gradients agree with Pohlhausen's approximation to within 2\%, and the thickness ratios agree with the approximation $\delta_T/\delta\approx\mathrm{Pr}^{-1/3}$ given in the lecture notes. The largest differences occur for $\mathrm{Pr}=0.5$, which lies slightly outside the range $0.6\leq\mathrm{Pr}\leq10$ of these approximations. For $\mathrm{Pr}=0.72$, BSL Table~19.3-1 lists 1.170 at $\Lambda=0.7$ and 1.228 at $\Lambda=0.8$, which bracket our value of 1.18254. As an additional check, the code reproduces the values in BSL Table~19.3-1 for $K=0$ at $\Lambda=0.7$, 1.0, and 2.0 (1.1707, 1.3282, and 1.6892, compared with 1.170, 1.328, and 1.689). Finally, the slopes of all profiles at $\eta_{B\infty}$ are smaller than $10^{-18}$, which confirms that each profile has flattened out well before the edge of the computational domain.
+
+
+
+
+-----
+
+
+
+
+The temperature profiles are plotted in Figure~\ref{fig:2e_temp} in the same format as BSL Fig.~19.3-2. As required by the problem statement, BSL's solution for $\Lambda=0.72$ and $K=0$ is overlaid on the same plot in two ways. First, it is calculated from BSL's Eq.~19.3-32 by evaluating both integrals numerically with the trapezoidal rule, using the function $f$ from the velocity solution (dotted line). Second, it is read directly from the printed curve in BSL Fig.~19.3-2 at 23 points (circles). These points were digitized from the scanned figure, using its grid lines for calibration, and are accurate to about $\pm0.002$ in $\Pi_T$, which is roughly the thickness of the printed line.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{DiPietrantonio_ME5130_Final_P2e_temperature.png}
+    \caption{Temperature profiles for $K=0$ and $\mathrm{Pr}=0.5$, $0.72$, and $3$, in the format of BSL Fig.~19.3-2, with BSL's $\Lambda=0.72$, $K=0$ solution overlaid.}
+    \label{fig:2e_temp}
+\end{figure}
+
+The profile calculated from Eq.~19.3-32 differs from our $\mathrm{Pr}=0.72$ profile by at most $2.2\times10^{-6}$, which is the error of the trapezoidal rule, and it gives $2\,d\Pi_T/d\eta_B(0)=1.18255$, compared with 1.18254 from the shooting method. The points read from BSL's figure differ from our $\mathrm{Pr}=0.72$ profile by at most 0.0024, which is within the reading accuracy of the printed curve. Therefore, our solution reproduces BSL's $\Lambda=0.72$ solution.
+
+
+
+
+-----
+
+
+
+
+The results show the following trends:
+
+\begin{itemize}
+    \item \textbf{Thermal boundary-layer thickness:} As the Prandtl number increases, the temperature profile rises more steeply and reaches the free-stream temperature closer to the wall. For $\mathrm{Pr}=3$, the thermal boundary layer is thinner than the velocity boundary layer ($\delta_T/\delta=0.67$), while for $\mathrm{Pr}=0.5$ and $0.72$ it is thicker ($\delta_T/\delta=1.31$ and $1.13$). Therefore, when heat diffuses more slowly than momentum ($\mathrm{Pr}>1$), the thermal boundary layer is thinner than the velocity boundary layer, and when heat diffuses faster ($\mathrm{Pr}<1$), it is thicker.
+
+    \item \textbf{Wall heat flux:} The wall gradient $d\Pi_T/d\eta_B(0)$ increases with $\mathrm{Pr}$, approximately as $\mathrm{Pr}^{1/3}$. Since the wall heat flux is proportional to the temperature gradient at the wall, $q_w=-k\,\partial T/\partial y|_{y=0}$, a higher Prandtl number gives a higher heat transfer coefficient and Nusselt number. Therefore, the thinner thermal boundary layer at higher $\mathrm{Pr}$ results in a higher rate of heat transfer at the wall.
+
+    \item \textbf{Prandtl number of 1:} For $\mathrm{Pr}=1$, the temperature equation is identical to the velocity equation, so the temperature and velocity profiles are the same, $\Pi_T=\Pi_v$. This is confirmed by the check against BSL Table~19.3-1, where the temperature wall gradient for $\Lambda=1.0$, 1.3282, equals the velocity wall gradient.
+\end{itemize}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\vspace{6pt}
+
+%==========================================================
+
+\textbf{2f, Problem Statement:}
+Using Eq.~19.3-27 through 31 in BSL (1960), solve for the concentration profiles in the laminar boundary layer on a flat plate with mass transfer at the wall. Calculate and plot three curves at $\Lambda=0.72$ and $K=\{-4, 0, 2\}$ in a similar format as Figure 19.3-2 of BSL (1960). Overlay with BSL's $\Lambda=0.72$, $K=0$ solution.
 
 %==========================================================
 
