@@ -948,7 +948,7 @@ The bisection method was chosen for several reasons. It maintains a valid bracke
     \item increasing $\eta_\infty$ to the next value in the domain study ($\eta_\infty=10$, 15, 20) changes $F''(0)$ by less than $10^{-6}$.
 \end{enumerate}
 
-The code enforces criterion 1 and evaluates checks 2 through 5 for every case, reporting whether each one passes. With $h=0.01$ and $\eta_\infty=15$, all eight cases pass by a wide margin. The largest values of $|dF/d\eta(\eta_\infty)-1|$ and $|d^2F/d\eta^2(\eta_\infty)|$ are $2.2\times10^{-10}$ and $4.9\times10^{-11}$ (both for $m=5$), the largest change in $F''(0)$ when the step size is halved is $6.1\times10^{-9}$, and increasing $\eta_\infty$ from 15 to 20 it by at most $2.2\times10^{-13}$. The same checks show why coarser settings were not used: halving $h=0.04$ changes $F''(0)$ by $1.6\times10^{-6}$ for $m=5$, which fails check 4, and $\eta_\infty=10$ fails checks 3 and 5 for $m=-0.08257$ and $m=-0.09041$. The step size $h=0.02$ also passes check 4, but $h=0.01$ was used to provide additional margin. The convergence history of the bisection is shown in Figure~\ref{fig:2d_conv}.
+The code enforces criterion 1 and evaluates checks 2 through 5 for every case, reporting whether each one passes. With $h=0.01$ and $\eta_\infty=15$, all eight cases pass by a wide margin. The largest values of $|dF/d\eta(\eta_\infty)-1|$ and $|d^2F/d\eta^2(\eta_\infty)|$ are $2.2\times10^{-10}$ and $4.9\times10^{-11}$ (both for $m=5$), the largest change in $F''(0)$ when the step size is halved is $6.1\times10^{-9}$, and increasing $\eta_\infty$ from 15 to 20 changes it by at most $2.2\times10^{-13}$. The same checks show why coarser settings were not used: halving $h=0.04$ changes $F''(0)$ by $1.6\times10^{-6}$ for $m=5$, which fails check 4, and $\eta_\infty=10$ fails checks 3 and 5 for $m=-0.08257$ and $m=-0.09041$. The step size $h=0.02$ also passes check 4, but $h=0.01$ was used to provide additional margin. The convergence history of the bisection is shown in Figure~\ref{fig:2d_conv}.
 
 \begin{figure}[H]
     \centering
@@ -1275,7 +1275,20 @@ The resulting wall gradients are listed in Table~\ref{tab:2e_results}. They are 
     \end{tabular}
 \end{table}
 
-The computed wall gradients agree with Pohlhausen's approximation to within 2\%, and the thickness ratios agree with the approximation $\delta_T/\delta\approx\mathrm{Pr}^{-1/3}$ given in the lecture notes. The largest differences occur for $\mathrm{Pr}=0.5$, which lies slightly below the lower limit of $\mathrm{Pr}=0.6$ for these approximations. For $\mathrm{Pr}=0.72$, BSL Table~19.3-1 lists 1.170 at $\Lambda=0.7$ and 1.228 at $\Lambda=0.8$, which bracket our value of 1.18254. As an additional check, the code reproduces the values in BSL Table~19.3-1 for $K=0$ at $\Lambda=0.7$, 1.0, and 2.0 (1.1707, 1.3282, and 1.6892, compared with 1.170, 1.328, and 1.689). Finally, the slopes of all profiles at $\eta_{B\infty}$ are smaller than $10^{-18}$, which confirms that each profile has flattened out well before the edge of the computational domain.
+The computed wall gradients agree with Pohlhausen's approximation to within 2\%, and the thickness ratios agree with the approximation $\delta_T/\delta\approx\mathrm{Pr}^{-1/3}$ given in the lecture notes. The largest differences occur for $\mathrm{Pr}=0.5$, which lies slightly below the lower limit of $\mathrm{Pr}=0.6$ for these approximations. For $\mathrm{Pr}=0.72$, BSL Table~19.3-1 lists 1.170 at $\Lambda=0.7$ and 1.228 at $\Lambda=0.8$, which bracket our value of 1.18254. As an additional check, the code reproduces the values in BSL Table~19.3-1 for $K=0$ at $\Lambda=0.7$, 1.0, and 2.0 (1.1707, 1.3282, and 1.6892, compared with 1.170, 1.328, and 1.689). Finally, each solution is tested against five convergence criteria. They follow the five criteria of Problem 2d, rewritten in BSL's variables, with two extensions: check 3 also applies to the temperature profile, since the thermal boundary layer can be thicker than the velocity boundary layer, and checks 4 and 5 apply to both reported wall gradients, $2\,d\Pi_v/d\eta_B(0)$ and $2\,d\Pi_T/d\eta_B(0)$:
+
+\begin{enumerate}
+    \item the bisection bracket on $s_v$ is narrower than $10^{-12}$ times its upper end;
+    \item the velocity profile satisfies the outer boundary condition, $\Pi_v=1$ at $\eta_{B\infty}$, to within $10^{-6}$;
+    \item both profiles are flat at the edge of the domain: the magnitudes of $d\Pi_v/d\eta_B$ and $d\Pi_T/d\eta_B$ at $\eta_{B\infty}$ are smaller than $10^{-6}$;
+    \item halving the step size, from $h=0.01$ to $0.005$, changes both wall gradients by less than $10^{-6}$;
+    \item increasing the numerical infinity from $\eta_{B\infty}=10$ to 15 changes both wall gradients by less than $10^{-6}$.
+\end{enumerate}
+
+Check 1 holds by construction, since the bisection stops only once it is met, and the temperature profile satisfies its outer boundary condition exactly, since it is divided by its value at $\eta_{B\infty}$. All three solutions pass the other four checks. The velocity satisfies the outer boundary condition to within $2.1\times10^{-13}$, the slopes of both profiles at $\eta_{B\infty}$ are smaller than $10^{-18}$, and the wall gradients change by at most $3.4\times10^{-10}$ when the step size is halved and are unchanged when the numerical infinity is increased to 15. This confirms that each profile has flattened out well before the edge of the computational domain.
+
+
+
 
 
 -----
@@ -1312,59 +1325,215 @@ The results show the following trends:
     \item \textbf{Prandtl number of 1:} For $\mathrm{Pr}=1$, the temperature equation is identical to the velocity equation, so the temperature and velocity profiles are the same, $\Pi_T=\Pi_v$. This is confirmed by the check against BSL Table~19.3-1, where the temperature wall gradient for $\Lambda=1.0$, 1.3282, equals the velocity wall gradient.
 \end{itemize}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 \vspace{6pt}
+
+
+
+
+
 
 %==========================================================
 
+
+
+
+
+
 \textbf{2f, Problem Statement:}
 Using Eq.~19.3-27 through 31 in BSL (1960), solve for the concentration profiles in the laminar boundary layer on a flat plate with mass transfer at the wall. Calculate and plot three curves at $\Lambda=0.72$ and $K=\{-4, 0, 2\}$ in a similar format as Figure 19.3-2 of BSL (1960). Overlay with BSL's $\Lambda=0.72$, $K=0$ solution.
+
+\vspace{6pt}
+
+
+
+
+-----
+
+
+
+
+
+%---STEP1
+\textbf{2f, Solution:}
+
+Problem 2f uses the same equations as Problem 2e, BSL Eqs.~19.3-27 through 19.3-31, but now for the concentration profile and with mass transfer through the wall. The concentration profile and its property ratio are (Eqs.~19.3-18 and 19.3-21):
+
+\begin{equation}
+    \Pi_{AB}=\frac{x_A-x_{A0}}{x_{A\infty}-x_{A0}},\qquad \Lambda_{AB}=\frac{\nu}{\mathcal{D}_{AB}}=\mathrm{Sc}
+\end{equation}
+
+where $x_A$ is the mole fraction of species $A$, $\mathcal{D}_{AB}$ is the binary diffusivity, and the Schmidt number, $\mathrm{Sc}$, compares how quickly momentum and mass diffuse through the fluid. In this problem $\Lambda=\mathrm{Sc}=0.72$, so for $K=0$ the concentration problem is identical to the temperature problem solved in Problem 2e for $\mathrm{Pr}=0.72$. The new parameter is the dimensionless mass flux at the wall, $K$, which BSL defines in terms of the fluid velocity normal to the wall (Eq.~19.3-28a):
+
+\begin{equation}
+    K=\frac{2\,v_{y0}}{v_\infty}\sqrt{\frac{v_\infty x}{\nu}}
+\end{equation}
+
+where $v_{y0}$ is the velocity in the $y$-direction at the wall. When $K<0$, fluid is drawn into the wall (suction, or mass transfer out of the stream, as in condensation), and when $K>0$, fluid is injected into the stream (blowing, or mass transfer into the stream, as in evaporation). Since the similarity solution requires $K$ to be a constant, the wall velocity must vary as $v_{y0}\propto x^{-1/2}$. BSL's Eq.~19.3-28 also relates $K$ to the concentration difference and the concentration gradient at the wall, but here, as in BSL Table~19.3-1 and Fig.~19.3-2, $K$ is treated as a given parameter. In the equations, $K$ appears only through the value of $f$ at the wall. Evaluating Eq.~\eqref{eq:2e_f} at $\eta_B=0$, where the integral vanishes because its two limits are equal, gives:
+
+\begin{equation}
+    f(0)=-K
+\end{equation}
+
+Therefore, the suction case ($K=-4$) starts from $f(0)=4$, and the blowing case ($K=2$) starts from $f(0)=-2$.
+
+
+
+
+-----
+
+
+
+
+
+%---STEP2
+The solution follows the same two-step procedure as Problem 2e. First, the velocity profile $\Pi_v$ and the function $f$ are found for each value of $K$. Since $f(0)=-K$, the velocity profile and $f$ are different for every $K$, so they must be recomputed each time. The system of five first-order equations is the same as in Problem 2e, with $Y_4=\Pi_{AB}$, $Y_5=d\Pi_{AB}/d\eta_B$, and $\mathrm{Sc}$ in place of $\mathrm{Pr}$ in the last equation. Only the initial value of $Y_1$ changes:
+
+\begin{equation}
+    Y_1(0)=-K,\qquad Y_2(0)=0,\qquad Y_3(0)=s_v,\qquad Y_4(0)=0,\qquad Y_5(0)=s_{AB}
+\end{equation}
+
+The unknown wall slope $s_v$ is found by shooting with bisection, and the concentration profile is found from a single trial with $s_{AB}=1$ that is divided by its value at $\eta_{B\infty}$, exactly as in Problem 2e. The numerical settings are also the same ($h=0.01$, $\eta_{B\infty}=10$), and each solution is tested against the same five convergence criteria as the temperature profiles in Problem 2e, with the concentration profile, $\Pi_{AB}$, in place of the temperature profile.
+
+
+
+
+
+-----
+
+
+
+
+
+%---STEP3
+The results are listed in Table~\ref{tab:2f_results}. Since no solution exists for $K=2$, as shown below, BSL's own blowing case from Fig.~19.3-2, $K=1$, is also included to show the effect of blowing.
+
+\begin{table}[H]
+    \centering
+    \caption{Wall gradients and concentration boundary-layer thickness for $\Lambda=\mathrm{Sc}=0.72$ ($h=0.01$, $\eta_{B\infty}=10$).}
+    \label{tab:2f_results}
+    \begin{tabular}{c@{\hspace{1.5em}}c@{\hspace{1.5em}}c@{\hspace{1.5em}}c}
+        \toprule
+        $K$ & $2\,\dfrac{d\Pi_v}{d\eta_B}(0)$ & $2\,\dfrac{d\Pi_{AB}}{d\eta_B}(0)$ & \begin{tabular}[c]{@{}c@{}}$\eta_B$ at\\$\Pi_{AB}=0.99$\end{tabular} \\
+        \midrule
+        $-4$ & $8.42956$ & $6.22863$ & $1.21$ \\ \addlinespace[4pt]
+        $0$  & $1.32823$ & $1.18254$ & $2.79$ \\ \addlinespace[4pt]
+        $1$  & $0.14208$ & $0.20210$ & $4.50$ \\ \addlinespace[4pt]
+        $2$  & \multicolumn{3}{c}{no boundary-layer solution} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The solutions for $K=-4$, 0, and 1 pass all of the convergence checks. The velocity satisfies the outer boundary condition to within $4\times10^{-13}$, the slopes of the velocity and concentration profiles at the edge of the domain are smaller than $10^{-23}$ and $10^{-17}$, respectively, and the wall gradients change by at most $2.6\times10^{-8}$ when the step size is halved and are unchanged when the numerical infinity is increased to 15. For $K=0$, the concentration wall gradient, 1.18254, is the same as the temperature wall gradient for $\mathrm{Pr}=0.72$ in Problem 2e, as expected. BSL Table~19.3-1 does not list $K=-4$, but its values for $K=-3$ and $K=-5$ bracket our results: 6.529 and 10.36 for the velocity ($\Lambda=1$), compared with 8.42956, and 4.765 and 7.402 for $\Lambda=0.7$, compared with 6.22863 for $\Lambda=0.72$. As a further check of the mass-transfer cases, the code reproduces all 18 entries of Table~19.3-1, which cover $-5\leq K\leq1$, to within 0.3\% (Table~\ref{tab:2f_bsl}).
+
+\begin{table}[H]
+    \centering
+    \caption{Comparison with BSL Table~19.3-1: $2\,d\Pi/d\eta_B(0)$ from this code / BSL.}
+    \label{tab:2f_bsl}
+    \begin{tabular}{c@{\hspace{1.5em}}c@{\hspace{1.5em}}c@{\hspace{1.5em}}c}
+        \toprule
+        $K$ & $\Lambda=0.7$ & $\Lambda=1.0$ & $\Lambda=2.0$ \\
+        \midrule
+        $1.0$  & 0.2070 / 0.2067 & 0.1421 / 0.1419 & 0.0343 / 0.03423 \\
+        $0.5$  & 0.6644 / 0.6644 & 0.6580 / 0.6580 & 0.5586 / 0.5587 \\
+        $0.0$  & 1.1707 / 1.170  & 1.3282 / 1.328  & 1.6892 / 1.689 \\
+        $-1.0$ & 2.2877 / 2.288  & 2.9155 / 2.916  & 4.8904 / 4.892 \\
+        $-3.0$ & 4.7659 / 4.765  & 6.5289 / 6.529  & 12.4099 / 12.41 \\
+        $-5.0$ & 7.4014 / 7.402  & 10.3596 / 10.36 & 20.2583 / 20.26 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+
+
+
+-----
+
+
+
+
+%---STEP4
+The concentration profiles are plotted in Figure~\ref{fig:2f_conc} in the format of BSL Fig.~19.3-2, with BSL's $\Lambda=0.72$, $K=0$ solution overlaid in the same two ways as in Problem 2e. Because the concentration equation for $\mathrm{Sc}=0.72$ is the same as the temperature equation for $\mathrm{Pr}=0.72$, the $K=0$ profile is identical to the one in Problem 2e, and it agrees with both overlays, with largest differences of $2.2\times10^{-6}$ from Eq.~19.3-32 and 0.0024 from the digitized curve.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{DiPietrantonio_ME5130_Final_P2f_concentration.png}
+    \caption{Concentration profiles for $\Lambda=\mathrm{Sc}=0.72$ and $K=-4$ and $0$, in the format of BSL Fig.~19.3-2, with BSL's $\Lambda=0.72$, $K=0$ solution overlaid. BSL's blowing case, $K=1$, is added because $K=2$ has no solution.}
+    \label{fig:2f_conc}
+\end{figure}
+
+
+
+
+-----
+
+
+
+
+%---STEP5
+No boundary-layer solution exists for $K=2$. The shooting method still returns a number, because on any finite domain it can always find a wall slope that makes $\Pi_v(\eta_{B\infty})=1$. However, this result is not a converged solution. It fails check 3 by a wide margin: at $\eta_{B\infty}=10$, the velocity profile is still rising steeply at the edge of the domain, with $d\Pi_v/d\eta_B=1.45$, more than $10^6$ times the tolerance. It also depends on the size of the domain (Table~\ref{tab:2f_k2}). Each time $\eta_{B\infty}$ is increased by 2, the wall gradients decrease by a factor of more than 50 for the velocity and 17.8 for the concentration, and the concentration profile reaches 0.99 only in the last step before the edge of the domain. Because these wall gradients are themselves very small, their absolute changes are also small, so check 5 fails only for the concentration ($1.9\times10^{-6}$ between $\eta_{B\infty}=10$ and 15) and passes for the velocity ($1.1\times10^{-8}$). Relative to their size, however, both change by orders of magnitude. In other words, the result is set by the size of the domain, not by the physics. The result does pass check 4, so a step-size study alone would not reveal the problem, which is why the edge and domain checks are needed.
+
+\begin{table}[H]
+    \centering
+    \caption{Results forced onto finite domains for $K=2$ ($h=0.01$).}
+    \label{tab:2f_k2}
+    \begin{tabular}{c@{\hspace{1.5em}}c@{\hspace{1.5em}}c@{\hspace{1.5em}}c@{\hspace{1.5em}}c}
+        \toprule
+        $\eta_{B\infty}$ & $2\,\dfrac{d\Pi_v}{d\eta_B}(0)$ & $2\,\dfrac{d\Pi_{AB}}{d\eta_B}(0)$ & \begin{tabular}[c]{@{}c@{}}$\eta_B$ at\\$\Pi_{AB}=0.99$\end{tabular} & $\dfrac{d\Pi_v}{d\eta_B}(\eta_{B\infty})$ \\
+        \midrule
+        $4$  & $1.8068\times10^{-3}$  & $1.0905\times10^{-2}$ & $3.99$  & $1.45$ \\ \addlinespace[3pt]
+        $6$  & $3.3342\times10^{-5}$  & $6.1316\times10^{-4}$ & $5.99$  & $1.45$ \\ \addlinespace[3pt]
+        $8$  & $6.1087\times10^{-7}$  & $3.4420\times10^{-5}$ & $7.99$  & $1.45$ \\ \addlinespace[3pt]
+        $10$ & $1.1189\times10^{-8}$  & $1.9322\times10^{-6}$ & $9.99$  & $1.45$ \\ \addlinespace[3pt]
+        $12$ & $2.0493\times10^{-10}$ & $1.0846\times10^{-7}$ & $11.99$ & $1.45$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+To confirm that no wall slope can give a solution, the velocity equations were integrated far from the wall, to $\eta_B=40$, where every profile has leveled off, for wall slopes from $2\,d\Pi_v/d\eta_B(0)=2\times10^{-10}$ to 20 (Figure~\ref{fig:2f_k2}, right). For $K=0$ and $K=1$, the curve crosses $\Pi_v=1$ once, at the wall slope of the solution listed in Table~\ref{tab:2f_results}. For $K=2$, every profile levels off at $\Pi_v\geq2.608$. Since the integrating factor used in Problem 2e gives $d\Pi_v/d\eta_B=s_v\exp\left(-\int_0^{\eta_B}f\,d\bar{\eta}\right)>0$, the velocity can only increase, so once it exceeds 1 it can never return to 1. Therefore, no wall slope satisfies $\Pi_v(\infty)=1$ when $K=2$.
+
+The physical reason is known as blow-off. Blowing pushes the boundary layer away from the wall, so as $K$ increases, the boundary layer becomes thicker and the velocity gradient at the wall decreases. As shown in Figure~\ref{fig:2f_k2} (left), this gradient falls to zero at $K\approx1.2385$, since a solution is found for $K=1.238$ but not for $K=1.24$. At this limit, the injected fluid lifts the boundary layer off the wall, and for stronger blowing there is no boundary layer attached to the wall for Eqs.~19.3-27 to 19.3-31 to describe. The same limit follows from the wall-slope sweep: the lowest value at which $\Pi_v$ levels off is $0.65195\,K^2$ for every positive value of $K$ tested, which equals 1 at $K=1/\sqrt{0.65195}=1.2385$.
+
+This limit agrees with the literature. The second edition of BSL states that $K=0.87574$ is the largest positive mass-transfer rate attainable in this geometry with steady laminar flow (BSL 2002, p.~630, citing Emmons and Leigh, 1953). However, the second edition defines $K$ differently (Eq.~20.2-37, where its $v_0(x)$ is the same wall velocity, $v_{y0}$), using $\sqrt{2\,v_\infty x/\nu}$ in place of $2\sqrt{v_\infty x/\nu}$:
+
+\begin{equation}
+    K_{2002}=\frac{v_{y0}}{v_\infty}\sqrt{\frac{2\,v_\infty x}{\nu}}=\sqrt{2}\,\frac{v_{y0}}{v_\infty}\sqrt{\frac{v_\infty x}{\nu}}=\frac{K}{\sqrt{2}}
+\end{equation}
+
+Therefore, in terms of the $K$ used in this problem, the limit is $\sqrt{2}\times0.87574=1.2385$, which matches our result. This also explains why BSL (1960) can list solutions for $K=1$ in Table~19.3-1. Since $K=2$ is well above this limit, it has no steady laminar boundary-layer solution.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{DiPietrantonio_ME5130_Final_P2f_K2.png}
+    \caption{Left: velocity wall gradient versus $K$ ($\eta_{B\infty}=16$); it falls to zero at the blow-off limit, $K=1.2385$. Right: value at which $\Pi_v$ levels off ($\eta_B=40$) for each wall-slope guess; a solution exists only where a curve crosses the target $\Pi_v=1$.}
+    \label{fig:2f_k2}
+\end{figure}
+
+
+
+
+-----
+
+
+
+
+%---STEP6
+The results show the following trends:
+
+\begin{itemize}
+    \item \textbf{Suction and blowing:} Suction pulls the boundary layer toward the wall. For $K=-4$, the concentration profile reaches 0.99 at $\eta_B=1.21$, which is 0.43 times its thickness for $K=0$, and the wall gradients are 6.3 (velocity) and 5.3 (concentration) times larger. Blowing has the opposite effect. For $K=1$, the concentration boundary layer is 1.6 times thicker, and the wall gradients are 0.11 and 0.17 times their values for $K=0$. This agrees with BSL (p.~612), which notes that the velocity, temperature, and concentration boundary layers get thicker when $K$ is positive and thinner when $K$ is negative.
+
+    \item \textbf{Wall fluxes:} The wall shear stress is proportional to the velocity gradient at the wall, and for a given concentration difference, the diffusive mass flux at the wall is proportional to the concentration gradient at the wall (Fick's law, the first term of Eq.~19.3-14). Therefore, suction increases both the friction and the diffusive mass transfer at the wall, while blowing reduces both. Since the temperature profile obeys the same equation, blowing also reduces the heat flux at the wall, which is the idea behind transpiration cooling, one of the applications that BSL (2002, p.~629) lists for this solution.
+
+    \item \textbf{Blow-off:} Blow-off is a limit of zero wall gradient, like flow separation in Problem 2d. There, the adverse pressure gradient reduced the wall shear stress to zero at $m=-0.0904$, and here blowing reduces it to zero at $K=1.2385$. Beyond either limit, there is no boundary-layer solution attached to the wall.
+\end{itemize}
+
+
+
+
+
+
+
+
 
 %==========================================================
 

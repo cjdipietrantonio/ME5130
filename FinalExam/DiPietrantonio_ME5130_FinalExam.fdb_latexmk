@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796762892.93253 "c:/Users/cjdip/Desktop/Home/School/GraduateSchool/UConn/Fall2026/ME5130/GitHub/ME5130/FinalExam/DiPietrantonio_ME5130_FinalExam.tex" "DiPietrantonio_ME5130_FinalExam.pdf" "DiPietrantonio_ME5130_FinalExam" 1796762897.91857 0
+["pdflatex"] 1796825926.7833 "c:/Users/cjdip/Desktop/Home/School/GraduateSchool/UConn/Fall2026/ME5130/GitHub/ME5130/FinalExam/DiPietrantonio_ME5130_FinalExam.tex" "DiPietrantonio_ME5130_FinalExam.pdf" "DiPietrantonio_ME5130_FinalExam" 1796825931.93328 0
   "C:/Users/cjdip/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1793198425 82507 a9eef8696c92627b87e9975edea03b2a ""
   "C:/Users/cjdip/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tcrm1200.pk" 1774661569 14064 5d4f16f73d9c02e2398d9a648fcf89dc ""
   "C:/Users/cjdip/AppData/Local/MiKTeX/fonts/pk/ljfour/jknappen/ec/dpi600/tctt1000.pk" 1774661877 9492 a41a1a8c2de35ca54a6318de2bed11a4 ""
@@ -85,14 +85,16 @@
   "C:/Users/cjdip/AppData/Local/Programs/MiKTeX/tex/latex/listings/lstpatch.sty" 1763898348 353 9024412f43e92cd5b21fe9ded82d0610 ""
   "C:/Users/cjdip/AppData/Local/Programs/MiKTeX/tex/latex/tools/array.sty" 1761901070 15651 9d7c62df82cb29a555c00550babfe364 ""
   "C:/Users/cjdip/AppData/Local/Programs/MiKTeX/tex/latex/xcolor/xcolor.sty" 1729265222 55384 b454dec21c2d9f45ec0b793f0995b992 ""
-  "DiPietrantonio_ME5130_FinalExam.aux" 1796762897 2466 f5160cebb9efa25e62215c55591b6274 "pdflatex"
-  "DiPietrantonio_ME5130_FinalExam.py" 1796762883 35646 a77254b5431e2e68589ef7015a555644 ""
-  "DiPietrantonio_ME5130_FinalExam.tex" 1796762883 67462 e0a8a6717acaddfa1c2334de02971bb0 ""
-  "DiPietrantonio_ME5130_Final_P2d_Fprime.png" 1796695077 251772 cd4c36689cc893a761afd74bdf9b5b63 ""
-  "DiPietrantonio_ME5130_Final_P2d_eta_minus_F.png" 1796695076 150514 b0295e7f75adb170ee25339574ec561b ""
-  "DiPietrantonio_ME5130_Final_P2d_shooting_convergence.png" 1796695077 335905 756806e86a7d58406a2fad1f288cd16f ""
-  "DiPietrantonio_ME5130_Final_P2e_temperature.png" 1796695154 214282 9e86e30accdec8c9126830b434f5c490 ""
-  "c:/Users/cjdip/Desktop/Home/School/GraduateSchool/UConn/Fall2026/ME5130/GitHub/ME5130/FinalExam/DiPietrantonio_ME5130_FinalExam.tex" 1796762883 67462 e0a8a6717acaddfa1c2334de02971bb0 ""
+  "DiPietrantonio_ME5130_FinalExam.aux" 1796825931 3966 7bc4173306ba9fb918d89277d66a4871 "pdflatex"
+  "DiPietrantonio_ME5130_FinalExam.py" 1796825794 55728 d731d7d93fe0abd58a162cb0a30d0d03 ""
+  "DiPietrantonio_ME5130_FinalExam.tex" 1796825455 82851 c26b545e10e6606051b8a039c379f0db ""
+  "DiPietrantonio_ME5130_Final_P2d_Fprime.png" 1796825814 239036 3f654c4ceac91243ae38ded57bbe3578 ""
+  "DiPietrantonio_ME5130_Final_P2d_eta_minus_F.png" 1796825813 141939 067ada652f469baa91f77685daab4b92 ""
+  "DiPietrantonio_ME5130_Final_P2d_shooting_convergence.png" 1796825814 331958 be7d94167c2ef2904a80c1ee0b7f14f7 ""
+  "DiPietrantonio_ME5130_Final_P2e_temperature.png" 1796825892 211101 19dbd1303385da968ffaff06b766f4d5 ""
+  "DiPietrantonio_ME5130_Final_P2f_K2.png" 1796825925 252985 c5c64c5a7b07929ce9a956b816862c17 ""
+  "DiPietrantonio_ME5130_Final_P2f_concentration.png" 1796825896 224156 b90be93b2c41d42af71541e42e0af5eb ""
+  "c:/Users/cjdip/Desktop/Home/School/GraduateSchool/UConn/Fall2026/ME5130/GitHub/ME5130/FinalExam/DiPietrantonio_ME5130_FinalExam.tex" 1796825455 82851 c26b545e10e6606051b8a039c379f0db ""
   (generated)
   "DiPietrantonio_ME5130_FinalExam.aux"
   "DiPietrantonio_ME5130_FinalExam.log"

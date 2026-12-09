@@ -25,13 +25,24 @@ Final Exam
     The 2e plot overlays BSL's own Lambda = 0.72, K = 0 solution, computed
     from BSL Eq. 19.3-32 and/or read off BSL Fig. 19.3-2 (setting BSL_OVERLAY).
 
+2f  The same BSL equations for the concentration profile Pi_AB, with mass
+    transfer at the wall: Lambda = Sc = 0.72 and K = -4, 0, 2, where
+    f(0) = -K and K = (2 v_y0 / v_inf) sqrt(v_inf x / nu) (BSL Eq. 19.3-28a).
+    K < 0 is suction and K > 0 is blowing. K = 2 has no boundary-layer
+    solution: it is past the blow-off limit, K = 1.2385 in BSL (1960)'s K.
+    The 2nd edition (BSL 2002, p. 630) gives this limit as 0.87574, because
+    its K is BSL (1960)'s K divided by sqrt(2) (BSL 2002, Eq. 20.2-37).
+    The script shows this three ways: a forced K = 2 answer changes with the
+    numerical infinity, no wall-slope guess makes the velocity level off at 1,
+    and the wall gradient falls to zero as K approaches 1.2385.
+
 Method (shooting): each boundary-value problem is turned into an
 initial-value problem. The unknown slope at the wall is guessed, the ODEs are
 marched out to a large eta ("numerical infinity") with a fixed-step
 4th-order Runge-Kutta (RK4) method, and the guess is corrected by bisection
 until the outer boundary condition is met.
 
-Running the script prints the 2d and 2e tables and saves the figures as
+Running the script prints the 2d, 2e and 2f tables and saves the figures as
 300 dpi PNG files.
 """
 
@@ -54,6 +65,13 @@ M_LABELS = ["5", "1", "1/3", "1/9", "0", "-0.06542", "-0.08257", "-0.09041"]
 LAMBDAS_2E = [0.5, 0.72, 3.0]           # Lambda = Pr
 K_2E = 0.0                              # no mass transfer through the wall
 
+# 2f: concentration profiles with mass transfer at the wall
+LAMBDA_2F = 0.72                        # Lambda = Sc
+K_VALUES_2F = [-4.0, 0.0, 2.0]          # K < 0: suction, K > 0: blowing (BSL Eq. 19.3-28a)
+K_EXTRA_2F = 1.0                        # BSL's own blowing case (Fig. 19.3-2), shown because K = 2 has no solution
+K_CRIT_2002 = 0.87574                   # largest K with a steady laminar solution, in the 2nd edition's K (BSL 2002, p. 630)
+K_CRIT = np.sqrt(2.0) * K_CRIT_2002     # the same limit in BSL (1960)'s K: K_1960 = sqrt(2) K_2002
+
 
 # =============================================================================
 # Numerical settings
@@ -62,6 +80,8 @@ K_2E = 0.0                              # no mass transfer through the wall
 H = 0.01                 # RK4 step size in eta (same for every case)
 ETA_INF_FS = 15.0        # numerical infinity for 2d (eta = y sqrt(U/(nu x)))
 ETA_INF_BSL = 10.0       # numerical infinity for 2e (BSL eta = half of the 2d eta, so this is 20 in 2d's eta)
+ETA_INF_LONG = 16.0      # 2f: longer numerical infinity for the thick layers close to the blow-off limit
+ETA_FAR = 40.0           # 2f: "far from the wall" in the K = 2 wall-slope sweep (every profile has leveled off by here)
 TOL = 1e-12              # bisection stops when the bracket width < TOL * (upper end)
 EDGE_TOL = 1e-6          # a converged profile must be flat at eta_inf: |slope| < EDGE_TOL
 CONV_TOL = 1e-6          # 2d convergence checks 2-5 must each be below this (results are reported to 6 decimals)
@@ -96,6 +116,12 @@ INK = "#191919"          # text and data markers
 INK2 = "#666666"         # tick labels and secondary text
 GRID = "#e7e7e7"         # grid lines
 AXIS = "#c2c2c2"         # plot frame
+MINUS = chr(0x2212)      # typeset minus sign for text in the plots (the same sign the tick labels use)
+TICK_SIZE = 14           # font sizes (pt), chosen so the same figures work on the slides and in the report
+LABEL_SIZE = 16          # axis labels
+TEXT_SIZE = 13           # legends and labels inside the plots
+plt.rcParams.update({"font.family": "DejaVu Sans",        # this font ships with Matplotlib, so the
+                     "mathtext.fontset": "dejavusans"})   # figures look the same on any computer
 
 
 # =============================================================================
@@ -375,6 +401,121 @@ def bsl_equation_19_3_32(vel, Lam):
             "Pi": outer / outer[-1],                              # Eq. 19.3-32: divide by the value at eta_inf
             "dPi0": 1.0 / outer[-1]}                              # Eq. 19.3-33
 
+
+# =============================================================================
+# 2e, 2f: one (K, Lambda) case, and the convergence checks
+# =============================================================================
+
+def solve_bsl_case(K, Lam, h=H, eta_inf=ETA_INF_BSL):
+    """Step 1 (velocity and f, with f(0) = -K) and step 2 (temperature or concentration) for one (K, Lambda) case."""
+    vel = solve_bsl_velocity(K, h=h, eta_inf=eta_inf)
+    return vel, solve_bsl_scalar(vel, Lam, h=h, eta_inf=eta_inf)
+
+
+def bsl_convergence_checks(h_half=H / 2.0, eta_next=15.0):
+    """
+    The five convergence checks of 2d, rewritten in BSL's variables, for every 2e and 2f case.
+    Pi is the temperature profile in 2e and the concentration profile in 2f.
+      check 1: bisection bracket on s_v < TOL x upper end        (built into bisection(), as in 2d)
+      check 2: |Pi_v(eta_inf) - 1|                              (the velocity meets its outer boundary condition)
+      check 3: |dPi_v/deta(eta_inf)| and |dPi/deta(eta_inf)|     (both profiles are flat at the edge)
+      check 4: change in both wall gradients, 2 dPi_v/deta(0) and 2 dPi/deta(0), when h is halved (0.01 -> 0.005)
+      check 5: change in both wall gradients when eta_inf is increased from 10 to 15
+    Checks 2-5 must each be below CONV_TOL.
+    """
+    cases = ([("2e", 0.0, Lam) for Lam in LAMBDAS_2E]                           # 2e: K = 0, Lambda = Pr
+             + [("2f", K, LAMBDA_2F) for K in (-4.0, 0.0, K_EXTRA_2F, 2.0)])    # 2f: Lambda = Sc, each K (plus K = 1)
+    print("\n2e/2f CONVERGENCE CHECKS (h = %g, eta_inf = %g; checks 2-5 must each be < %g; check 1 is built into bisection())"
+          % (H, ETA_INF_BSL, CONV_TOL))
+    print("   check 2: |Pi_v(eta_inf) - 1|    check 3: slope at eta_inf    check 4: change when h = %g    check 5: change when eta_inf = %g"
+          % (h_half, eta_next))
+    print("   (velocity = Pi_v and its wall gradient; Pi = temperature in 2e, concentration in 2f)")
+    w = [6, 8, 6, 15, 20, 15, 20, 15, 20, 15]                                   # column widths
+    print(table_row(["part", "Lambda", "K", "check 2", "check 3: velocity", "check 3: Pi", "check 4: velocity",
+                     "check 4: Pi", "check 5: velocity", "check 5: Pi"], w))
+    for part, K, Lam in cases:
+        vel, p = solve_bsl_case(K, Lam)                                         # the chosen settings
+        vel_h, p_h = solve_bsl_case(K, Lam, h=h_half)                           # half the step size
+        vel_e, p_e = solve_bsl_case(K, Lam, eta_inf=eta_next)                   # longer domain
+        checks = [vel["Pv"][-1] - 1.0,                                          # check 2
+                  vel["edge"], p["edge"],                                       # check 3: velocity, Pi
+                  2.0 * (vel_h["dPv0"] - vel["dPv0"]), 2.0 * (p_h["dPi0"] - p["dPi0"]),    # check 4: velocity, Pi
+                  2.0 * (vel_e["dPv0"] - vel["dPv0"]), 2.0 * (p_e["dPi0"] - p["dPi0"])]    # check 5: velocity, Pi
+        print(table_row([part, "%g" % Lam, "%g" % K] + ["%.1e %s" % (abs(c), pass_fail(c)) for c in checks], w))
+
+
+# =============================================================================
+# 2f: the K = 2 investigation
+# =============================================================================
+
+def k2_forced_study(eta_infs=(4.0, 6.0, 8.0, 10.0, 12.0)):
+    """
+    K = 2 'answers' forced onto finite domains. On each domain the shooting makes Pi_v(eta_inf) = 1,
+    so it always returns a number. But the number changes every time eta_inf changes, the profile
+    reaches 0.99 only at the very edge of the domain, and the velocity is still rising steeply there.
+    Returns the forced velocity solutions, as (eta_inf, solution) pairs, for plot_k2_forced().
+    """
+    print("\n2f K = 2 FORCED ONTO FINITE DOMAINS (h = %g): the answer depends on the numerical infinity" % H)
+    w = [10, 19, 20, 24, 28]                                        # column widths
+    print(table_row(["eta_inf", "2 dPi_v/deta(0)", "2 dPi_AB/deta(0)", "Pi_AB = 0.99 at eta",
+                     "check 3: |dPi_v/deta(inf)|"], w))
+    forced = []
+    for e in eta_infs:
+        vel, conc = solve_bsl_case(2.0, LAMBDA_2F, eta_inf=e)       # same K, different numerical infinity
+        forced.append((e, vel))
+        eta99 = np.interp(0.99, conc["Pi"], conc["eta"])            # where the concentration profile reaches 0.99
+        print(table_row(["%g" % e, "%.4e" % (2.0 * vel["dPv0"]), "%.4e" % (2.0 * conc["dPi0"]), "%.2f" % eta99,
+                         "%.2f %s" % (abs(vel["edge"]), pass_fail(vel["edge"]))], w))
+    return forced
+
+
+def far_field_value(K, s, eta_far=ETA_FAR, h=H):
+    """March the velocity equations from the wall with wall slope s (no shooting) and return Pi_v far away."""
+    eta, Y, _ = rk4(bsl_rhs(1.0), [-K, 0.0, s, 0.0, 0.0], eta_far, h)
+    return Y[-1, 1]
+
+
+def no_root_sweep(K_list=(0.0, K_EXTRA_2F, K_CRIT, 2.0), slopes=np.logspace(-10.0, 1.0, 34)):
+    """
+    For each K, try every wall slope in 'slopes' and record where Pi_v levels off far from the wall.
+    A boundary-layer solution needs Pi_v(far) = 1. For K = 2 every slope gives Pi_v(far) > 2.6.
+    """
+    print("\n2f K = 2: WHERE Pi_v LEVELS OFF (eta = %g) FOR EVERY WALL-SLOPE GUESS, 2 dPi_v/deta(0) = %.0e to %.0f"
+          % (ETA_FAR, 2.0 * slopes[0], 2.0 * slopes[-1]))
+    w = [10, 20, 21, 22, 26]                                        # column widths
+    print(table_row(["K", "lowest Pi_v(far)", "highest Pi_v(far)", "lowest Pi_v(far)/K^2", "a guess reaches 1?"], w))
+    sweep = {}
+    for K in K_list:
+        keep = slopes if K > 0 else slopes[slopes >= 1e-2]          # with K = 0, tiny slopes rise too slowly to level off
+        far = np.array([far_field_value(K, s) for s in keep])
+        sweep[K] = (keep, far)
+        ratio = "%.5f" % (far.min() / K**2) if K > 0 else "-"
+        hits = "yes" if far.min() < 1.0 < far.max() else "NO"
+        if K == K_CRIT:
+            hits = "only as the slope -> 0"                          # the limit itself: lowest Pi_v(far) is 1
+        print(table_row(["%.4f" % K, "%.5f" % far.min(), "%.3f" % far.max(), ratio, hits], w))
+    c = sweep[2.0][1].min() / 4.0                                   # lowest Pi_v(far) = c K^2, from the K = 2 row
+    print("   lowest Pi_v(far) = %.5f K^2 equals 1 at K = 1/sqrt(%.5f) = %.4f (the blow-off limit)" % (c, c, 1.0 / np.sqrt(c)))
+    return sweep
+
+
+def blowoff_trend(K_list=(-1.0, -0.5, 0.0, 0.25, 0.5, 0.75, 1.0, 1.1, 1.2, 1.23, 1.238, 1.24, 1.3, 2.0)):
+    """Velocity wall gradient as the blowing rate K increases (long domain, so the thick layers still fit)."""
+    print("\n2f BLOW-OFF LIMIT: velocity wall gradient vs K (h = %g, eta_inf = %g)" % (H, ETA_INF_LONG))
+    print("   literature: K = %.5f in the 2nd edition's K (BSL 2002, p. 630) = %.5f x sqrt(2) = %.4f in BSL (1960)'s K"
+          % (K_CRIT_2002, K_CRIT_2002, K_CRIT))
+    w = [8, 19, 28, 32]                                             # column widths
+    print(table_row(["K", "2 dPi_v/deta(0)", "check 3: |dPi_v/deta(inf)|", "boundary-layer solution?"], w))
+    trend = []
+    for K in K_list:
+        vel = solve_bsl_velocity(K, eta_inf=ETA_INF_LONG)
+        ok = vel["converged"]
+        if ok:
+            trend.append((K, 2.0 * vel["dPv0"]))                    # keep only real solutions for the plot
+        print(table_row(["%g" % K, "%.4e" % (2.0 * vel["dPv0"]), "%.1e %s" % (abs(vel["edge"]), pass_fail(vel["edge"])),
+                         "yes" if ok else "NO (profile still rising at the edge)"], w))
+    return np.array(trend)
+
 # =============================================================================
 # Convergence and independence studies
 # =============================================================================
@@ -439,10 +580,15 @@ def bsl_table_check():
     print("\n2e/2f CHECK AGAINST BSL (1960) TABLE 19.3-1: 2 dPi/deta(0), this code / BSL")
     w = [8, 22, 22, 22]                                             # column widths
     print(table_row(["K", "Lambda = 0.7", "Lambda = 1.0", "Lambda = 2.0"], w))
+    worst = (0.0, None, None)                                       # largest relative difference, and where
     for K, row in bsl_table.items():
         vel = solve_bsl_velocity(K)                                 # step 1 for this K
         mine = [2.0 * solve_bsl_scalar(vel, Lam)["dPi0"] for Lam in (0.7, 1.0, 2.0)]   # step 2 for each Lambda
         print(table_row(["%.1f" % K] + ["%.4f / %.4g" % (a, b) for a, b in zip(mine, row)], w))
+        for a, b, Lam in zip(mine, row, (0.7, 1.0, 2.0)):
+            if abs(a / b - 1.0) > worst[0]:
+                worst = (abs(a / b - 1.0), K, Lam)
+    print("   largest difference from BSL: %.2f %% (K = %.1f, Lambda = %.1f)" % (100.0 * worst[0], worst[1], worst[2]))
 
 
 # =============================================================================
@@ -455,43 +601,93 @@ def style_axes(ax, xlabel, ylabel):
     ax.set_axisbelow(True)
     for spine in ax.spines.values():
         spine.set_color(AXIS)                                      # light gray frame
-    ax.tick_params(which="both", colors=INK2, labelsize=10)        # major and minor ticks
-    ax.set_xlabel(xlabel, color=INK, fontsize=12)
-    ax.set_ylabel(ylabel, color=INK, fontsize=12)
+    ax.tick_params(which="both", colors=INK2, labelsize=TICK_SIZE) # major and minor ticks
+    ax.set_xlabel(xlabel, color=INK, fontsize=LABEL_SIZE)
+    ax.set_ylabel(ylabel, color=INK, fontsize=LABEL_SIZE)
+
+
+def add_legend(ax, **options):
+    """Legend on a white box, so the grid lines do not run through its text."""
+    options.setdefault("fontsize", TEXT_SIZE)
+    ax.legend(frameon=True, facecolor="white", edgecolor="none", framealpha=0.94, labelcolor=INK, **options)
+
+
+def minus(label):
+    """Write negative numbers in plot text with the typeset minus sign, the same sign the tick labels use."""
+    return label.replace("-", MINUS)
 
 
 def plot_fs_profiles(sols, quantity, eta_max, ylabel, filename):
     """2d plots: (eta - F) or F' versus eta for every m."""
-    fig, ax = plt.subplots(figsize=(7.0, 4.8))
+    fig, ax = plt.subplots(figsize=(5.95, 4.45))
     for i, sol in enumerate(sols):
         y = sol["eta"] - sol["F"] if quantity == "eta_minus_F" else sol["dF"]   # quantity to plot
         style = "--" if sol["m"] < 0 else "-"                        # dashed = adverse pressure gradient (m < 0)
-        ax.plot(sol["eta"], y, style, color=COLORS[i], linewidth=1.8, label="m = " + M_LABELS[i])
+        ax.plot(sol["eta"], y, style, color=COLORS[i], linewidth=2.2, label="m = " + minus(M_LABELS[i]))
+        if quantity == "eta_minus_F":                                # name each plateau at the right edge
+            ax.text(1.02 * eta_max, np.interp(eta_max, sol["eta"], y), ("m = " if i == 0 else "") + minus(M_LABELS[i]),
+                    color=INK2, fontsize=TEXT_SIZE, va="center", ha="left")
     ax.set_xlim(0.0, eta_max)                                        # abscissa range asked for in 2d
     style_axes(ax, r"$\eta = y\sqrt{U/(\nu x)}$", ylabel)
     if quantity == "eta_minus_F":
-        ax.set_ylim(0.0, 4.0)                                        # space above the curves for the legend
-        ax.legend(frameon=False, fontsize=9, ncol=4, loc="upper left", labelcolor=INK)
+        ax.set_ylim(0.0, 3.8)
+        fig.subplots_adjust(left=0.12, right=0.78, bottom=0.16, top=0.97)   # room on the right for the m labels
     else:
         ax.set_ylim(0.0, 1.05)
-        ax.legend(frameon=False, fontsize=9, ncol=2, loc="lower right", labelcolor=INK)
-    fig.tight_layout()
+        add_legend(ax, loc="lower right", handlelength=1.8, labelspacing=0.3)
+        fig.tight_layout()
+    fig.savefig(filename, dpi=300)
+    plt.close()
+
+
+def plot_shooting_demo(sol_flat, filename):
+    """
+    The shooting idea, shown for the flat plate (m = 0): trial wall slopes s = F''(0) marched out with RK4.
+    Too big: F' passes 1 (the solver stops such a trial as soon as that happens). Too small: F' levels off
+    below 1. Only the converged slope from solve_falkner_skan() levels off at exactly 1.
+    """
+    rhs = falkner_skan_rhs(0.0)
+    trials = [(0.48, "#ec4647"), (0.40, "#f29a9a"), (sol_flat["fpp0"], INK), (0.27, "#8ab8ef"), (0.20, "#257de0")]
+    fig, ax = plt.subplots(figsize=(6.5, 4.55))
+    ax.axhline(1.0, color=INK2, linewidth=1.2, linestyle="--", zorder=1)       # target: F' = 1 far from the wall
+    ax.text(0.2, 1.02, "target", color=INK2, fontsize=TEXT_SIZE, va="bottom", ha="left")
+    for s, color in trials:
+        eta, Y, _ = rk4(rhs, [0.0, 0.0, s], 10.0, H)                          # the whole trial, no early stop
+        converged = (color == INK)
+        ax.plot(eta, Y[:, 1], color=color, linewidth=3.0 if converged else 2.2, zorder=3 if converged else 2)
+        ax.text(10.15, Y[-1, 1], ("s = %.6f" if converged else "s = %.2f") % s, color=INK if converged else INK2,
+                fontsize=TEXT_SIZE, fontweight="bold" if converged else "normal", va="center", ha="left")
+        if Y[-1, 1] > 1.0:                                                    # too big: where the solver stops it
+            i = np.argmax(Y[:, 1] > 1.0)
+            ax.plot(eta[i], Y[i, 1], "o", markersize=8, markerfacecolor="white", markeredgecolor=color,
+                    markeredgewidth=2, zorder=4)
+    ax.text(7.5, 1.205, "too big", color=INK2, fontsize=TEXT_SIZE, ha="center", va="center")
+    ax.text(7.5, 0.935, "converged", color=INK, fontsize=TEXT_SIZE, ha="center", va="center")
+    ax.text(7.5, 0.79, "too small", color=INK2, fontsize=TEXT_SIZE, ha="center", va="center")
+    ax.annotate("stopped early:\n" + r"$F'$ passed 1", xy=(2.75, 0.985), xytext=(4.7, 0.32), fontsize=TEXT_SIZE,
+                color=INK2, arrowprops=dict(arrowstyle="-|>", color=INK2, lw=1.1, mutation_scale=11))
+    ax.set_xlim(0.0, 10.0)
+    ax.set_ylim(0.0, 1.35)
+    style_axes(ax, r"$\eta$", r"$F' = u/U$")
+    fig.subplots_adjust(left=0.11, right=0.76, bottom=0.15, top=0.97)       # room on the right for the s labels
     fig.savefig(filename, dpi=300)
     plt.close()
 
 
 def plot_shooting_convergence(sols, filename):
     """Error in F''(0) at every bisection iteration (shooting convergence history)."""
-    fig, ax = plt.subplots(figsize=(7.0, 4.8))
+    fig, ax = plt.subplots(figsize=(7.2, 4.5))
     for i, sol in enumerate(sols):
         err = np.abs(np.array(sol["history"]) - sol["fpp0"])      # distance of each midpoint from the final answer
         err = np.maximum(err, 1e-16)                               # keep exact hits visible on the log scale
         style = "--" if sol["m"] < 0 else "-"
-        ax.semilogy(np.arange(1, len(err) + 1), err, style, color=COLORS[i], linewidth=1.5, label="m = " + M_LABELS[i])
-    ax.axhline(TOL, color=INK2, linewidth=1.0, linestyle=":")      # the stopping tolerance
-    ax.text(1, TOL * 2, "stopping tolerance (bracket width < %.0e x upper end)" % TOL, color=INK2, fontsize=9)
+        ax.semilogy(np.arange(1, len(err) + 1), err, style, color=COLORS[i], linewidth=1.8,
+                    label="m = " + minus(M_LABELS[i]))
+    ax.axhline(TOL, color=INK2, linewidth=1.2, linestyle=":")      # the stopping tolerance
+    ax.text(1, TOL * 0.03, r"stopping tolerance: bracket < $10^{%d}$ $\times$ upper end" % round(np.log10(TOL)),
+            color=INK2, fontsize=TEXT_SIZE, va="top")                 # below the line, where no curve is yet
     style_axes(ax, "bisection iteration", r"$|F''(0)_{\mathrm{iteration}} - F''(0)_{\mathrm{final}}|$")
-    ax.legend(frameon=False, fontsize=9, ncol=2, labelcolor=INK)
+    add_legend(ax, ncol=2, loc="upper right", fontsize=TEXT_SIZE - 1)
     fig.tight_layout()
     fig.savefig(filename, dpi=300)
     plt.close()
@@ -499,37 +695,38 @@ def plot_shooting_convergence(sols, filename):
 
 def plot_step_study(steps, table, filename):
     """Change in F''(0) versus step size, compared with the RK4 slope of 4."""
-    fig, ax = plt.subplots(figsize=(7.0, 4.8))
+    fig, ax = plt.subplots(figsize=(5.9, 4.3))
     for i in range(len(M_VALUES)):
         err = np.abs(table[i, :-1] - table[i, -1])                 # compare with the finest step
         err[err < 1e-13] = np.nan                                  # differences at round-off level are not drawn
         style = "--" if M_VALUES[i] < 0 else "-"
-        ax.loglog(steps[:-1], err, style, marker="o", markersize=5,
-                  color=COLORS[i], linewidth=1.5, label="m = " + M_LABELS[i])
+        ax.loglog(steps[:-1], err, style, marker="o", markersize=6.5, color=COLORS[i], linewidth=2.0,
+                  label="m = " + minus(M_LABELS[i]))
     h_ref = np.array([steps[0], steps[-2]])
-    ax.loglog(h_ref, 5e-7 * (h_ref / steps[0])**4, color=INK, linewidth=1.0, linestyle=":",
-              label="slope 4 (RK4 is 4th order)")                  # reference line with slope 4
+    ax.loglog(h_ref, 5e-7 * (h_ref / steps[0])**4, color=INK, linewidth=1.4, linestyle=":",
+              label="slope 4 (RK4)")                               # reference line with slope 4
+    ax.set_xticks(steps[:-1])                                      # one tick per step size, written as a number
+    ax.set_xticks([], minor=True)
+    ax.set_xticklabels(["%g" % h for h in steps[:-1]])
+    ax.set_ylim(5e-14, 1e-2)                                       # room above the lines for the legend
     style_axes(ax, "RK4 step size $h$", r"$|F''(0)_h - F''(0)_{h = %g}|$" % steps[-1])
-    ax.legend(frameon=False, fontsize=9, ncol=2, labelcolor=INK)
+    add_legend(ax, ncol=2, loc="upper left", fontsize=TEXT_SIZE - 1.5, handlelength=1.8, columnspacing=1.0)
     fig.tight_layout()
     fig.savefig(filename, dpi=300)
     plt.close()
 
 
-def plot_bsl(profiles, labels, ylabel, filename, bsl_formula, styles=None, note=None):
+def plot_bsl(profiles, labels, ylabel, filename, bsl_formula, styles=None):
     """2e/2f plots in the format of BSL (1960) Fig. 19.3-2, with BSL's Lambda = 0.72, K = 0 solution overlaid."""
-    fig, ax = plt.subplots(figsize=(9.5, 4.8))                     # extra width for the legend on the right
+    fig, ax = plt.subplots(figsize=(7.55, 4.75))
     for i, (p, lab) in enumerate(zip(profiles, labels)):
         ls = "-" if styles is None else styles[i]
-        ax.plot(p["eta"], p["Pi"], ls, color=COLORS[i], linewidth=1.8, label=lab)
-    if BSL_OVERLAY in ("equation", "both"):                        # BSL's formula, Eq. 19.3-32
-        ax.plot(bsl_formula["eta"], bsl_formula["Pi"], ":", color=INK, linewidth=1.8,
-                label="BSL (1960) Eq. 19.3-32\n$\\Lambda$ = 0.72, K = 0")
-    if BSL_OVERLAY in ("digitized", "both"):                       # BSL's printed curve, Fig. 19.3-2
-        ax.plot(BSL_ETA, BSL_PI, "o", markersize=6, markerfacecolor="white", markeredgecolor=INK,
-                markeredgewidth=1.2, label="BSL (1960) Fig. 19.3-2\n$\\Lambda$ = 0.72, K = 0 (digitized)")
-    if note is not None:
-        ax.plot([], [], " ", label=note)                           # text-only legend entry
+        ax.plot(p["eta"], p["Pi"], ls, color=COLORS[i], linewidth=2.4, label=lab)
+    if BSL_OVERLAY in ("equation", "both"):                        # BSL's formula, Eq. 19.3-32 (Lambda = 0.72, K = 0)
+        ax.plot(bsl_formula["eta"], bsl_formula["Pi"], ":", color=INK, linewidth=2.0, label="BSL Eq. 19.3-32")
+    if BSL_OVERLAY in ("digitized", "both"):                       # BSL's printed curve, Fig. 19.3-2 (Lambda = 0.72, K = 0)
+        ax.plot(BSL_ETA, BSL_PI, "o", markersize=7, markerfacecolor="white", markeredgecolor=INK,
+                markeredgewidth=1.4, label="BSL Fig. 19.3-2")
     ax.set_xlim(0.0, 4.0)                                          # same window as Fig. 19.3-2
     ax.set_ylim(0.0, 1.0)
     ax.set_xticks(np.arange(0.0, 4.01, 0.4))                       # BSL tick labels every 0.4
@@ -538,8 +735,70 @@ def plot_bsl(profiles, labels, ylabel, filename, bsl_formula, styles=None, note=
     ax.set_yticks(np.arange(0.0, 1.01, 0.1), minor=True)           # BSL grid every 0.1
     ax.grid(True, which="minor", color=GRID, linewidth=0.6)
     style_axes(ax, r"$\eta_B = \frac{y}{2}\sqrt{v_\infty/(\nu x)}$  (BSL Eq. 19.3-25)", ylabel)
-    ax.legend(frameon=False, fontsize=9, loc="upper left", bbox_to_anchor=(1.01, 1.0), labelcolor=INK)
+    add_legend(ax, loc="lower right", handlelength=2.0, labelspacing=0.3)
     fig.tight_layout()
+    fig.savefig(filename, dpi=300)
+    plt.close()
+
+
+def plot_k2_forced(forced, vel_k1, filename):
+    """
+    2f, K = 2 forced onto finite domains (the cases of k2_forced_study): each 'profile' stays near zero and
+    then rises to Pi_v = 1 only at the edge of its own domain. The converged K = 1 profile levels off
+    inside the domain.
+    """
+    fig, ax = plt.subplots(figsize=(6.6, 4.6))
+    ax.plot(vel_k1["eta"], vel_k1["Pv"], "--", color=COLORS[2], linewidth=2.4)
+    ax.text(1.45, 0.56, "K = 1", color=INK, fontsize=TEXT_SIZE, ha="right", va="center")
+    for e, vel in forced:
+        ax.plot(vel["eta"], vel["Pv"], color=COLORS[7], linewidth=2.4)
+        ax.plot(vel["eta"][-1], vel["Pv"][-1], "o", markersize=7, color=COLORS[7])
+        ax.text(e, 1.03, "%g" % e, color=INK, fontsize=TEXT_SIZE, ha="center", va="bottom")
+    ax.text(0.2, 1.135, r"K = 2 forced, domain edge $\eta_{B\infty}$:", color=INK, fontsize=TEXT_SIZE,
+            ha="left", va="bottom")
+    ax.text(4.85, 0.45, "K = 2", color=INK, fontsize=TEXT_SIZE, ha="center", va="center")
+    ax.set_xlim(0.0, 12.6)
+    ax.set_ylim(0.0, 1.25)
+    ax.set_yticks(np.arange(0.0, 1.01, 0.2))
+    style_axes(ax, r"$\eta_B$", r"$\Pi_v = v_x/v_\infty$")
+    fig.tight_layout()
+    fig.savefig(filename, dpi=300)
+    plt.close()
+
+
+def plot_k2(trend, sweep, filename):
+    """
+    2f, K = 2. Left: the velocity wall gradient falls to zero at the blow-off limit K = 1.2385 (shaded:
+    no boundary-layer solution). Right: where Pi_v levels off far from the wall, for every wall-slope guess.
+    A solution is a guess that lands on Pi_v = 1. K = 0 and K = 1 cross that target once; K = 2 stays above 2.6.
+    """
+    fig, (axl, axr) = plt.subplots(1, 2, figsize=(11.9, 4.0))
+    axl.axvspan(K_CRIT, 2.2, color=COLORS[7], alpha=0.08, linewidth=0)             # beyond the limit: no solution
+    axl.plot(trend[:, 0], trend[:, 1], "o-", color=INK, linewidth=2.0, markersize=5.5, label="converged solutions")
+    axl.axvline(K_CRIT, color=INK2, linewidth=1.3, linestyle=":")
+    axl.text(K_CRIT + 0.05, 2.55, "blow-off limit\nK = %.4f" % K_CRIT, color=INK, fontsize=TEXT_SIZE, ha="left", va="top")
+    axl.plot([2.0], [0.0], "X", color=COLORS[7], markersize=13, markeredgecolor="white", markeredgewidth=1.2,
+             zorder=5, label="K = 2: no solution")
+    axl.set_xlim(-1.1, 2.15)
+    axl.set_ylim(-0.12, 3.1)
+    style_axes(axl, "K  (BSL Eq. 19.3-28a)", r"$2\,d\Pi_v/d\eta_B$ at the wall")
+    add_legend(axl, loc="upper right", bbox_to_anchor=(0.70, 0.99))  # above the curve, left of the limit
+    names = {0.0: "K = 0", K_EXTRA_2F: "K = 1", K_CRIT: "K = %.4f (limit)" % K_CRIT, 2.0: "K = 2"}
+    colors = {0.0: COLORS[1], K_EXTRA_2F: COLORS[2], K_CRIT: COLORS[3], 2.0: COLORS[7]}
+    for K, (slopes, far) in sweep.items():
+        axr.plot(2.0 * slopes, far, color=colors[K], linewidth=2.4, label=names[K])
+    for K in (0.0, K_EXTRA_2F):                                    # the one guess that lands on the target
+        axr.plot([2.0 * solve_bsl_velocity(K)["dPv0"]], [1.0], "o", color=colors[K], markersize=9.5,
+                 markeredgecolor="white", markeredgewidth=1.5, zorder=5)
+    axr.axhline(1.0, color=INK, linewidth=1.2, linestyle="--")
+    axr.text(3e-10, 1.12, r"target: $\Pi_v$ = 1", color=INK, fontsize=TEXT_SIZE)
+    axr.set_xscale("log")
+    axr.set_yscale("log")
+    axr.set_xlim(1e-10, 30.0)
+    axr.set_ylim(0.05, 20.0)
+    style_axes(axr, r"wall-slope guess  $2\,d\Pi_v/d\eta_B(0)$", r"$\Pi_v$ far from the wall ($\eta_B$ = %g)" % ETA_FAR)
+    add_legend(axr, loc="lower left", labelspacing=0.3)
+    fig.tight_layout(w_pad=2.0)
     fig.savefig(filename, dpi=300)
     plt.close()
 
@@ -553,24 +812,26 @@ def main():
     # Solve the Falkner-Skan equation for every m (shooting on F''(0))
     sols = [solve_falkner_skan(m, g) for m, g in zip(M_VALUES, FPP0_APPROX)]
 
-    # Table for 2d: refined F''(0), delta1 and delta2, plus convergence checks 1-3
+    # Table for 2d: refined F''(0), delta1 and delta2, convergence checks 1-3, and where u/U reaches 0.99
     print("2d RESULTS (h = %g, eta_inf = %g)" % (H, ETA_INF_FS))
     print("   check 1 (bisection bracket < %g x s_hi) is built into bisection(): it only returns once it holds" % TOL)
     print("   checks 2 and 3 must be < %g" % CONV_TOL)
-    w = [10, 16, 17, 22, 22, 27, 23, 22]                                  # column widths
+    w = [10, 16, 17, 22, 22, 27, 23, 22, 20]                              # column widths
     print(table_row(["m", "F''(0) approx", "F''(0) refined", "delta1*sqrt(U/nu x)", "delta2*sqrt(U/nu x)",
-                     "delta2 (direct integral)", "check 2: |F'(inf)-1|", "check 3: |F''(inf)|"], w))
+                     "delta2 (direct integral)", "check 2: |F'(inf)-1|", "check 3: |F''(inf)|", "u/U = 0.99 at eta"], w))
     for sol, g, label in zip(sols, FPP0_APPROX, M_LABELS):
         d1, d2, d2_direct = thicknesses(sol)
+        eta99 = np.interp(0.99, sol["dF"], sol["eta"])                    # boundary-layer thickness (u/U = 0.99)
         print(table_row([label, "%g" % g, "%.6f" % sol["fpp0"], "%.5f" % d1, "%.5f" % d2, "%.5f" % d2_direct,
                          "%.1e %s" % (abs(sol["residual"]), pass_fail(sol["residual"])),
-                         "%.1e %s" % (abs(sol["edge"]), pass_fail(sol["edge"]))], w))
+                         "%.1e %s" % (abs(sol["edge"]), pass_fail(sol["edge"])), "%.2f" % eta99], w))
 
-    # Plots for 2d
+    # Plots for 2d (and the shooting picture for the presentation, from the m = 0 solution)
     plot_fs_profiles(sols, "eta_minus_F", 10.0, r"$\eta - F$", "DiPietrantonio_ME5130_Final_P2d_eta_minus_F.png")
     plot_fs_profiles(sols, "dF", 8.0, r"$dF/d\eta = u/U$", "DiPietrantonio_ME5130_Final_P2d_Fprime.png")
     plot_shooting_convergence(sols, "DiPietrantonio_ME5130_Final_P2d_shooting_convergence.png")
-    
+    plot_shooting_demo(sols[M_VALUES.index(0.0)], "DiPietrantonio_ME5130_Final_P2d_shooting_demo.png")
+
     # Separation point (zero wall shear) and F''(0) just before it
     separation_study()
 
@@ -614,9 +875,41 @@ def main():
     plot_bsl(temps, [r"$\Lambda$ = Pr = %g" % L for L in LAMBDAS_2E], r"$\Pi_T = (T - T_0)/(T_\infty - T_0)$",
              "DiPietrantonio_ME5130_Final_P2e_temperature.png", bsl072)
 
-    # Check for 2e: BSL Table 19.3-1
+    # ---------------------------------------------------------------- 2f ----
+    # For each K: step 1 (velocity and f, with f(0) = -K), check that it converged, then step 2 (concentration)
+    concs, labels, styles = [], [], []
+    vel_k1 = None                                                         # BSL's blowing case, kept for the K = 2 plot
+    print("\n2f RESULTS (Lambda = Sc = %g, h = %g, eta_inf = %g; every eta here is BSL's eta)" % (LAMBDA_2F, H, ETA_INF_BSL))
+    w = [16, 18, 19, 22, 28]                                              # column widths
+    print(table_row(["K", "2 dPi_v/deta(0)", "2 dPi_AB/deta(0)", "Pi_AB = 0.99 at eta", "check 3: |dPi_v/deta(inf)|"], w))
+    for K in K_VALUES_2F + [K_EXTRA_2F]:
+        vel, p = solve_bsl_case(K, LAMBDA_2F)
+        if not vel["converged"]:                                          # velocity still rising at the edge: no solution
+            print(table_row(["%g" % K, "-", "-", "-", "%.2f %s" % (abs(vel["edge"]), pass_fail(vel["edge"]))], w)
+                  + "   <- no boundary-layer solution (blow-off)")
+            continue
+        eta99 = np.interp(0.99, p["Pi"], p["eta"])                        # concentration boundary-layer thickness
+        concs.append(p)
+        labels.append(minus("K = %g" % K) + (" (suction)" if K < 0 else " (blowing)" if K > 0 else ""))
+        styles.append("--" if K == K_EXTRA_2F else "-")
+        if K == K_EXTRA_2F:
+            vel_k1 = vel
+        print(table_row(["%g" % K + (" (extra)" if K == K_EXTRA_2F else ""), "%.5f" % (2.0 * vel["dPv0"]),
+                         "%.5f" % (2.0 * p["dPi0"]), "%.2f" % eta99, "%.1e %s" % (abs(vel["edge"]), pass_fail(vel["edge"]))], w))
+    plot_bsl(concs, labels, r"$\Pi_{AB} = (x_A - x_{A0})/(x_{A\infty} - x_{A0})$",
+             "DiPietrantonio_ME5130_Final_P2f_concentration.png", bsl072, styles=styles)
+
+    # 2f: why K = 2 has no solution
+    forced = k2_forced_study()                                            # a forced K = 2 answer changes with eta_inf
+    plot_k2_forced(forced, vel_k1, "DiPietrantonio_ME5130_Final_P2f_K2_forced.png")
+    sweep = no_root_sweep()                                               # no wall-slope guess gives Pi_v = 1 far away
+    trend = blowoff_trend()                                               # the wall gradient falls to zero at K = 1.2385
+    plot_k2(trend, sweep, "DiPietrantonio_ME5130_Final_P2f_K2.png")
+
+    # Checks for 2e and 2f: BSL Table 19.3-1 and the convergence checks of every 2e and 2f case
     if RUN_STUDIES:
         bsl_table_check()
+        bsl_convergence_checks()
 
     #plt.show()
 
