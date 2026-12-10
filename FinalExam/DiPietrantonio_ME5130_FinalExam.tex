@@ -1134,7 +1134,7 @@ where $v_x$ is the velocity along the plate, $v_\infty$ is the free-stream veloc
     \Lambda_v=1,\qquad \Lambda_T=\frac{\nu}{\alpha}=\mathrm{Pr},\qquad \Lambda_{AB}=\frac{\nu}{\mathcal{D}_{AB}}=\mathrm{Sc}
 \end{equation}
 
-The Prandtl number, $\mathrm{Pr}$, compares how quickly momentum and heat diffuse through the fluid. When $\mathrm{Pr}>1$, heat diffuses more slowly than momentum, so the thermal boundary layer is thinner than the velocity boundary layer, and when $\mathrm{Pr}<1$ it is thicker. In this problem, the temperature profiles are found for $\Lambda=\mathrm{Pr}=0.5$, $0.72$ (approximately the value for air), and $3$. BSL also defines its own similarity variable (Eq.~19.3-25):
+The Prandtl number, $\mathrm{Pr}$, compares how quickly momentum and heat diffuse through the fluid. When $\mathrm{Pr}>1$, heat diffuses more slowly than momentum, so the thermal boundary layer is thinner than the velocity boundary layer, and when $\mathrm{Pr}<1$, the thermal boundary layer is thicker than the velocity boundary layer. In this problem, the temperature profiles are found for $\Lambda=\mathrm{Pr}=0.5$, $0.72$ (approximately the value for air), and $3$. BSL also defines its own similarity variable (Eq.~19.3-25):
 
 \begin{equation}
     \eta_B=\frac{y}{2}\sqrt{\frac{v_\infty}{\nu x}}
@@ -1145,7 +1145,7 @@ BSL writes this variable as $\eta$, but here it is written as $\eta_B$ because i
 
 
 
------
+% ----- CHECKED ^ -----
 
 
 
@@ -1167,24 +1167,12 @@ With these variables, BSL shows that the boundary-layer equations of motion, ene
     \Pi(0)=0,\qquad \Pi(\infty)=1
 \end{equation}
 
-where $\bar{\eta}$ is a dummy integration variable and $\Pi$ represents any one of the three profiles, $\Pi_v$, $\Pi_T$, or $\Pi_{AB}$, together with its matching value of $\Lambda$. The function $f$ plays the role of a stream function, and $K$ is a dimensionless mass flux through the wall (Eq.~19.3-28). Since there is no mass transfer at the wall in this problem, $K=0$. In this case, $f$ is the same as the flat-plate stream function $F$ from Problem 2d. This can be shown by changing the integration variable in Eq.~\eqref{eq:2e_f} to $\eta'=2\bar{\eta}$, so that $2\,d\bar{\eta}=d\eta'$, the upper limit becomes $2\eta_B=\eta$, and $\Pi_v=dF/d\eta'$:
-
-\begin{equation}
-    f=\int_0^{\eta_B}2\,\Pi_v\,d\bar{\eta}=\int_0^{\eta}\frac{dF}{d\eta'}\,d\eta'=F(\eta)-F(0)=F(\eta)
-\end{equation}
-
-Similarly, with $\Lambda=\mathrm{Pr}$, Eq.~\eqref{eq:2e_Pi} is the energy equation for the flat plate. Using the chain rule with $\eta=2\eta_B$, the derivatives become $d\Pi_T/d\eta_B=2\,d\Pi_T/d\eta$ and $d^2\Pi_T/d\eta_B^2=4\,d^2\Pi_T/d\eta^2$. Substituting these into Eq.~\eqref{eq:2e_Pi} and dividing by 4 gives:
-
-\begin{equation}
-    \frac{d^2\Pi_T}{d\eta^2}+\frac{\mathrm{Pr}}{2}\,F\,\frac{d\Pi_T}{d\eta}=0
-\end{equation}
-
-which is the flat-plate energy equation given in the lecture notes, with $\theta=\Pi_T$. Therefore, in this problem we solve the same temperature equation as in the lecture notes, written in BSL's variables.
+where $\bar{\eta}$ is a dummy integration variable and $\Pi$ represents any one of the three profiles, $\Pi_v$, $\Pi_T$, or $\Pi_{AB}$, when paired with its respective value of $\Lambda$. The function $f$ plays the role of a stream function, and $K$ is a dimensionless mass flux through the wall (Eq.~19.3-28). Since there is no mass transfer at the wall in this problem, $K=0$.
 
 
 
 
------
+% ----- CHECKED ^ -----
 
 
 
