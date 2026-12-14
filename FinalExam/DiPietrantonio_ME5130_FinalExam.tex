@@ -48,8 +48,6 @@ Using the Shell Balance approach for Continuity, create a sketch of a control vo
 
 \textbf{1a, Solution:}
 
-\textbf{1a, Solution:}
-
 The continuity equation can be derived from applying conservation of mass to a small control volume that is fixed in space while the fluid flows through it. Following the lecture notes, the control volume is a rectangular box of size $\Delta x\,\Delta y\,\Delta z$ centered at the point $(x,y,z)$, so its faces are located at $x\pm\Delta x/2$, $y\pm\Delta y/2$, and $z\pm\Delta z/2$. The fluid velocity has components $u$, $v$, and $w$ in the $x$, $y$, and $z$ directions respectively. The rate at which mass is stored in the box must equal the rate at which mass flows in minus the rate at which it flows out:
 
 \begin{equation}
@@ -155,6 +153,142 @@ Use the Shell Balance approach for Momentum conservation, create a sketch of a c
 
 \vspace{6pt}
 
+\textbf{1b, Solution:}
+
+The momentum equations can be derived from applying Newton's second law to the same control volume used in Part 1a. As in Part 1a, the flow is assumed to be two-dimensional because the boundary layer develops in the $x$--$y$ plane, so $w=0$ and nothing varies with $z$. Thus no momentum crosses the faces normal to $z$, and the shear stresses on those faces, $\tau_{zx}$ and $\tau_{zy}$, are zero. Therefore:
+
+\begin{equation}
+    \dot{M}_{x,\mathrm{stored}}=\sum\dot{M}_{x,\mathrm{in}}-\sum\dot{M}_{x,\mathrm{out}}+\sum F_x
+    \label{eq:1b_balance}
+\end{equation}
+
+The fluid crossing a face carries $x$-momentum $u$ per unit mass, so the $x$-momentum flux through a face is the mass flux multiplied by $u$. This gives $\rho uu$ through the faces normal to $x$ and $\rho vu$ through the faces normal to $y$ (Figure~\ref{fig:1b_x}). As in Part 1a, all fluxes are taken as positive in the positive coordinate directions, and each flux is multiplied by the area of its face to obtain the rate at which $x$-momentum crosses that face. Expanding the fluxes about the center of the control volume using a Taylor series (and neglecting the higher-order terms) then gives the net rate at which $x$-momentum enters through each pair of faces:
+
+\begin{align}
+    \left.\rho uu\right|_{x-\Delta x/2}\Delta y\,\Delta z-\left.\rho uu\right|_{x+\Delta x/2}\Delta y\,\Delta z&=-\frac{\partial(\rho uu)}{\partial x}\,\Delta x\,\Delta y\,\Delta z\\[6pt]
+    \left.\rho vu\right|_{y-\Delta y/2}\Delta x\,\Delta z-\left.\rho vu\right|_{y+\Delta y/2}\Delta x\,\Delta z&=-\frac{\partial(\rho vu)}{\partial y}\,\Delta x\,\Delta y\,\Delta z
+\end{align}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{DiPietrantonio_ME5130_Final_P1b_x_momentum.png}
+    \caption{Control volume from Part 1a viewed along $z$, with the $x$-momentum fluxes, stresses, and body force.}
+    \label{fig:1b_x}
+\end{figure}
+
+The forces acting on the control volume in the $x$-direction are the surface forces from the stresses on its faces and the body force acting on the fluid inside it. The normal stress $\sigma_x$ acts on the faces normal to $x$, and the shear stress $\tau_{yx}$ acts in the $x$-direction on the faces normal to $y$. Multiplying each stress by the area of its face and expanding about the center of the control volume gives the net surface force:
+
+\begin{align}
+    F_{x,\mathrm{surface}}&=\left(\left.\sigma_x\right|_{x+\Delta x/2}-\left.\sigma_x\right|_{x-\Delta x/2}\right)\Delta y\,\Delta z+\left(\left.\tau_{yx}\right|_{y+\Delta y/2}-\left.\tau_{yx}\right|_{y-\Delta y/2}\right)\Delta x\,\Delta z\nonumber\\[4pt]
+    &=\left(\frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}\right)\Delta x\,\Delta y\,\Delta z
+\end{align}
+
+With $B_x$ as the body force per unit volume, the body force on the box is $B_x\,\Delta x\,\Delta y\,\Delta z$.
+
+The $x$-momentum inside the box can be expressed as $\rho u\,\Delta x\,\Delta y\,\Delta z$. Therefore:
+
+\begin{equation}
+    \dot{M}_{x,\mathrm{stored}}=\frac{\partial(\rho u)}{\partial t}\,\Delta x\,\Delta y\,\Delta z
+\end{equation}
+
+Substituting the storage term, the net inflows, and the forces into Eq.~\eqref{eq:1b_balance} gives
+
+\begin{equation}
+    \frac{\partial(\rho u)}{\partial t}\,\Delta x\,\Delta y\,\Delta z=\left[-\frac{\partial(\rho uu)}{\partial x}-\frac{\partial(\rho vu)}{\partial y}+\frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}+B_x\right]\Delta x\,\Delta y\,\Delta z
+\end{equation}
+
+Dividing by the volume $\Delta x\,\Delta y\,\Delta z$ and rearranging:
+
+\begin{equation}
+    \frac{\partial(\rho u)}{\partial t}+\frac{\partial(\rho uu)}{\partial x}+\frac{\partial(\rho vu)}{\partial y}=\frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}+B_x
+    \label{eq:1b_general}
+\end{equation}
+
+The left side of Eq.~\eqref{eq:1b_general} can be simplified by expanding each derivative with the product rule:
+
+\begin{align}
+    \frac{\partial(\rho u)}{\partial t}+\frac{\partial(\rho uu)}{\partial x}+\frac{\partial(\rho vu)}{\partial y}
+    &=\rho\left(\frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right)\nonumber\\
+    &\quad+u\left[\frac{\partial\rho}{\partial t}+\frac{\partial(\rho u)}{\partial x}+\frac{\partial(\rho v)}{\partial y}\right]
+\end{align}
+
+The term in square brackets is the continuity equation, Eq.~\eqref{eq:1a_general}, for two-dimensional flow, and is therefore zero. Thus:
+
+\begin{equation}
+    \rho\left(\frac{\partial u}{\partial t}+u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right)=\frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}+B_x
+    \label{eq:1b_stress}
+\end{equation}
+
+The following assumptions can be made to reduce Eq.~\eqref{eq:1b_stress} to the form used for the laminar boundary layer:
+
+\begin{enumerate}
+    \item \textbf{Newtonian fluid.} The viscous stresses are proportional to the velocity gradients.
+    \item \textbf{Constant density.} As in Part 1a, the fluid is incompressible, so $\nabla\cdot\vec{V}=\partial u/\partial x+\partial v/\partial y=0$.
+    \item \textbf{Constant viscosity.} Temperature differences are small, so $\mu$ is constant.
+    \item \textbf{Steady flow.} The free-stream and wall conditions do not change with time, so $\partial/\partial t=0$.
+\end{enumerate}
+
+For a Newtonian fluid, the stresses are
+
+\begin{equation}
+    \sigma_x=-p-\frac{2}{3}\mu\,\nabla\cdot\vec{V}+2\mu\frac{\partial u}{\partial x},\qquad
+    \tau_{yx}=\mu\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right)
+\end{equation}
+
+With $\nabla\cdot\vec{V}=0$, $\sigma_x=-p+2\mu\,\partial u/\partial x$. Substituting the stresses into the right side of Eq.~\eqref{eq:1b_stress} with constant $\mu$:
+
+\begin{align}
+    \frac{\partial\sigma_x}{\partial x}+\frac{\partial\tau_{yx}}{\partial y}
+    &=-\frac{\partial p}{\partial x}+2\mu\frac{\partial^2 u}{\partial x^2}+\mu\frac{\partial^2 u}{\partial y^2}+\mu\frac{\partial^2 v}{\partial x\,\partial y}\nonumber\\
+    &=-\frac{\partial p}{\partial x}+\mu\left(\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}\right)+\mu\frac{\partial}{\partial x}\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\right)
+\end{align}
+
+The last term is zero by continuity (Part 1a). Substituting this result into Eq.~\eqref{eq:1b_stress} with $\partial u/\partial t=0$ gives the $x$-momentum equation:
+
+\begin{equation}
+\boxed{
+    \rho\left(u\frac{\partial u}{\partial x}+v\frac{\partial u}{\partial y}\right)=-\frac{\partial p}{\partial x}+\mu\left(\frac{\partial^2 u}{\partial x^2}+\frac{\partial^2 u}{\partial y^2}\right)+B_x
+}
+\end{equation}
+
+The same steps can be applied to $y$-momentum. Now, the fluid carries $y$-momentum as $v$ per unit mass, the momentum fluxes are $\rho uv$ and $\rho vv$, the stresses are $\tau_{xy}$ and $\sigma_y$, and the body force is $B_y$ (Figure~\ref{fig:1b_y}), so we can write:
+
+\begin{equation}
+    \rho\left(\frac{\partial v}{\partial t}+u\frac{\partial v}{\partial x}+v\frac{\partial v}{\partial y}\right)=\frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}+B_y
+\end{equation}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{DiPietrantonio_ME5130_Final_P1b_y_momentum.png}
+    \caption{Control volume from Part 1a viewed along $z$, with the $y$-momentum fluxes, stresses, and body force.}
+    \label{fig:1b_y}
+\end{figure}
+
+For a Newtonian fluid with $\nabla\cdot\vec{V}=0$, the stresses are
+
+\begin{equation}
+    \tau_{xy}=\tau_{yx}=\mu\left(\frac{\partial u}{\partial y}+\frac{\partial v}{\partial x}\right),\qquad
+    \sigma_y=-p+2\mu\frac{\partial v}{\partial y}
+\end{equation}
+
+Substituting the stresses with constant $\mu$:
+
+\begin{align}
+    \frac{\partial\tau_{xy}}{\partial x}+\frac{\partial\sigma_y}{\partial y}
+    &=\mu\frac{\partial^2 u}{\partial x\,\partial y}+\mu\frac{\partial^2 v}{\partial x^2}-\frac{\partial p}{\partial y}+2\mu\frac{\partial^2 v}{\partial y^2}\nonumber\\
+    &=-\frac{\partial p}{\partial y}+\mu\left(\frac{\partial^2 v}{\partial x^2}+\frac{\partial^2 v}{\partial y^2}\right)+\mu\frac{\partial}{\partial y}\left(\frac{\partial u}{\partial x}+\frac{\partial v}{\partial y}\right)
+\end{align}
+
+The last term is again zero by continuity, and with $\partial v/\partial t=0$ for steady flow, the $y$-momentum equation is:
+
+\begin{equation}
+\boxed{
+    \rho\left(u\frac{\partial v}{\partial x}+v\frac{\partial v}{\partial y}\right)=-\frac{\partial p}{\partial y}+\mu\left(\frac{\partial^2 v}{\partial x^2}+\frac{\partial^2 v}{\partial y^2}\right)+B_y
+}
+\end{equation}
+
+\vspace{6pt}
+
 %==========================================================
 
 \textbf{1c, Problem Statement:}
@@ -162,6 +296,80 @@ Use the Shell Balance approach for Energy conservation, create a sketch of a con
 
 \begin{equation}
     \rho C_p\left(u\frac{\partial T}{\partial x}+v\frac{\partial T}{\partial y}\right)=k\left(\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}\right)
+\end{equation}
+
+\vspace{6pt}
+
+\textbf{1c, Solution:}
+
+The energy equation can be derived from applying the first law of thermodynamics to the same control volume used in Parts 1a and 1b. Again, the flow is assumed to be two-dimensional and at low speed, so kinetic energy changes, viscous dissipation, body-force work, and pressure changes are neglected. Therefore:
+
+\begin{equation}
+    \dot{E}_{\mathrm{stored}}=\sum\dot{E}_{\mathrm{in}}-\sum\dot{E}_{\mathrm{out}}+\dot{E}_{\mathrm{gen}}
+    \label{eq:1c_balance}
+\end{equation}
+
+Energy crosses each face in two ways (Figure~\ref{fig:1c}). First, the flow carries enthalpy $h=e+p/\rho$ per unit mass, which is the internal energy $e$ plus the work done by the pressure to push the fluid across the face. This gives the fluxes $\rho uh$ and $\rho vh$ through the faces normal to $x$ and $y$. Second, heat is conducted across each face, with fluxes given by Fourier's law, $q_x=-k\,\partial T/\partial x$ and $q_y=-k\,\partial T/\partial y$. As in Parts 1a and 1b, all fluxes are positive in the positive coordinate directions, multiplied by their face areas, and expanded about the center of the control volume using a Taylor series. For the faces normal to $x$:
+
+\begin{align}
+    \left.\rho uh\right|_{x-\Delta x/2}\Delta y\,\Delta z-\left.\rho uh\right|_{x+\Delta x/2}\Delta y\,\Delta z&=-\frac{\partial(\rho uh)}{\partial x}\,\Delta x\,\Delta y\,\Delta z\\[6pt]
+    \left.q_x\right|_{x-\Delta x/2}\Delta y\,\Delta z-\left.q_x\right|_{x+\Delta x/2}\Delta y\,\Delta z&=-\frac{\partial q_x}{\partial x}\,\Delta x\,\Delta y\,\Delta z
+\end{align}
+
+The faces normal to $y$ are treated the same way with $\rho vh$ and $q_y$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{DiPietrantonio_ME5130_Final_P1c_energy.png}
+    \caption{Control volume from Part 1a viewed along $z$, with the energy fluxes and heat generation.}
+    \label{fig:1c}
+\end{figure}
+
+Now, the energy inside the box can be expressed as $\rho e\,\Delta x\,\Delta y\,\Delta z$, therefore:
+
+\begin{equation}
+    \dot{E}_{\mathrm{stored}}=\frac{\partial(\rho e)}{\partial t}\,\Delta x\,\Delta y\,\Delta z
+\end{equation}
+
+Furthermore, $\dot{E}_{\mathrm{gen}}=q'''\,\Delta x\,\Delta y\,\Delta z$ where $q'''$ is the heat generated per unit volume. Substituting these and the net inflows into Eq.~\eqref{eq:1c_balance}, dividing by the volume $\Delta x\,\Delta y\,\Delta z$, and rearranging gives:
+
+\begin{equation}
+    \frac{\partial(\rho e)}{\partial t}+\frac{\partial(\rho uh)}{\partial x}+\frac{\partial(\rho vh)}{\partial y}=-\frac{\partial q_x}{\partial x}-\frac{\partial q_y}{\partial y}+q'''
+    \label{eq:1c_general}
+\end{equation}
+
+The following assumptions can now be made to reduce Eq.~\eqref{eq:1c_general} to the form used for the laminar boundary layer:
+
+\begin{enumerate}
+    \item \textbf{Steady flow.} As in Part 1b, $\partial/\partial t=0$.
+    \item \textbf{No heat generation.} The fluid has no internal heat sources, so $q'''=0$.
+    \item \textbf{Constant thermal conductivity.} $k$ is constant.
+\end{enumerate}
+
+The convective terms can then be expanded with the product rule:
+
+\begin{equation}
+    \frac{\partial(\rho uh)}{\partial x}+\frac{\partial(\rho vh)}{\partial y}=\rho\left(u\frac{\partial h}{\partial x}+v\frac{\partial h}{\partial y}\right)+h\left[\frac{\partial(\rho u)}{\partial x}+\frac{\partial(\rho v)}{\partial y}\right]
+\end{equation}
+
+The term in square brackets is zero by continuity, Eq.~\eqref{eq:1a_general}, for steady two-dimensional flow. Since pressure changes are negligible, $dh=C_p\,dT$, where $C_p$ is the specific heat evaluated at constant pressure. Thus:
+
+\begin{equation}
+    \frac{\partial(\rho uh)}{\partial x}+\frac{\partial(\rho vh)}{\partial y}=\rho C_p\left(u\frac{\partial T}{\partial x}+v\frac{\partial T}{\partial y}\right)
+\end{equation}
+
+Using Fourier's law and given that $k$ is constant, the conduction terms can be written as:
+
+\begin{equation}
+    -\frac{\partial q_x}{\partial x}-\frac{\partial q_y}{\partial y}=k\left(\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}\right)
+\end{equation}
+
+And finally, since $\partial(\rho e)/\partial t=0$ and $q'''=0$, substituting the results above into Eq.~\eqref{eq:1c_general} gives the energy conservation equation:
+
+\begin{equation}
+\boxed{
+    \rho C_p\left(u\frac{\partial T}{\partial x}+v\frac{\partial T}{\partial y}\right)=k\left(\frac{\partial^2 T}{\partial x^2}+\frac{\partial^2 T}{\partial y^2}\right)
+}
 \end{equation}
 
 \vspace{6pt}
@@ -176,6 +384,74 @@ Use the Shell Balance approach for the Mass conservation of Species a transporti
 \end{equation}
 
 where $\omega_a=\rho_a/\rho$ is the mass fraction of species a.
+
+\vspace{6pt}
+
+\textbf{1d, Solution:}
+
+The species conservation equation can be derived from applying conservation of mass to species $a$ in the same control volume used in Parts 1a--1c. Again, the flow is assumed to be two-dimensional. Therefore:
+
+\begin{equation}
+    \dot{m}_{a,\mathrm{stored}}=\sum\dot{m}_{a,\mathrm{in}}-\sum\dot{m}_{a,\mathrm{out}}+\dot{m}_{a,\mathrm{gen}}
+    \label{eq:1d_balance}
+\end{equation}
+
+Species $a$ crosses each face in two ways (Figure~\ref{fig:1d}). First, the flow carries it at the mass-average velocity, which gives the fluxes $\rho_a u$ and $\rho_a v$ through the faces normal to $x$ and $y$. Second, species \(a\) diffuses relative to the bulk fluid flow. According to Fick's law, the diffusive fluxes are $j_{a,x}=-\rho D_{ab}\,\partial\omega_a/\partial x$ and $j_{a,y}=-\rho D_{ab}\,\partial\omega_a/\partial y$. As in Parts 1a--1c, all fluxes are positive in the positive coordinate directions, multiplied by their face areas, and expanded about the center of the control volume using a Taylor series. For the faces normal to $x$:
+
+\begin{align}
+    \left.\rho_a u\right|_{x-\Delta x/2}\Delta y\,\Delta z-\left.\rho_a u\right|_{x+\Delta x/2}\Delta y\,\Delta z&=-\frac{\partial(\rho_a u)}{\partial x}\,\Delta x\,\Delta y\,\Delta z\\[6pt]
+    \left.j_{a,x}\right|_{x-\Delta x/2}\Delta y\,\Delta z-\left.j_{a,x}\right|_{x+\Delta x/2}\Delta y\,\Delta z&=-\frac{\partial j_{a,x}}{\partial x}\,\Delta x\,\Delta y\,\Delta z
+\end{align}
+
+The faces normal to $y$ are treated the same way with $\rho_a v$ and $j_{a,y}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{DiPietrantonio_ME5130_Final_P1d_species.png}
+    \caption{Control volume from Part 1a viewed along $z$, with the fluxes and production of species $a$.}
+    \label{fig:1d}
+\end{figure}
+
+Now, the mass of species $a$ inside the box can be expressed as $\rho_a\,\Delta x\,\Delta y\,\Delta z$, therefore:
+
+\begin{equation}
+    \dot{m}_{a,\mathrm{stored}}=\frac{\partial\rho_a}{\partial t}\,\Delta x\,\Delta y\,\Delta z
+\end{equation}
+
+Furthermore, species $a$ produced by chemical reactions at $r_a$ per unit volume can be expressed as $\dot{m}_{a,\mathrm{gen}}=r_a\,\Delta x\,\Delta y\,\Delta z$. Substituting these and the net inflows into Eq.~\eqref{eq:1d_balance}, dividing by the volume $\Delta x\,\Delta y\,\Delta z$, and rearranging gives:
+
+\begin{equation}
+    \frac{\partial\rho_a}{\partial t}+\frac{\partial(\rho_a u)}{\partial x}+\frac{\partial(\rho_a v)}{\partial y}=-\frac{\partial j_{a,x}}{\partial x}-\frac{\partial j_{a,y}}{\partial y}+r_a
+    \label{eq:1d_general}
+\end{equation}
+
+The following assumptions can now be made to reduce Eq.~\eqref{eq:1d_general} to the form used for the laminar boundary layer:
+
+\begin{enumerate}
+    \item \textbf{Steady flow.} As in Part 1b, $\partial/\partial t=0$.
+    \item \textbf{No chemical reactions.} Species $a$ is neither produced nor consumed, so $r_a=0$.
+    \item \textbf{Constant $\rho D_{ab}$.} $\rho$ and $D_{ab}$ are assumed to be constant over the control volume.
+\end{enumerate}
+
+With $\rho_a=\rho\,\omega_a$, the convective terms can then be expanded with the product rule:
+
+\begin{equation}
+    \frac{\partial(\rho\omega_a u)}{\partial x}+\frac{\partial(\rho\omega_a v)}{\partial y}=\rho\left(u\frac{\partial\omega_a}{\partial x}+v\frac{\partial\omega_a}{\partial y}\right)+\omega_a\left[\frac{\partial(\rho u)}{\partial x}+\frac{\partial(\rho v)}{\partial y}\right]
+\end{equation}
+
+The term in square brackets is zero by continuity, for steady two-dimensional flow. Using Fick's law and given that $\rho D_{ab}$ is constant, the diffusion terms can be written as:
+
+\begin{equation}
+    -\frac{\partial j_{a,x}}{\partial x}-\frac{\partial j_{a,y}}{\partial y}=\rho D_{ab}\left(\frac{\partial^2\omega_a}{\partial x^2}+\frac{\partial^2\omega_a}{\partial y^2}\right)
+\end{equation}
+
+And finally, since $\partial\rho_a/\partial t=0$ and $r_a=0$, substituting the results above into Eq.~\eqref{eq:1d_general} gives the species conservation equation:
+
+\begin{equation}
+\boxed{
+    \rho\left(u\frac{\partial\omega_a}{\partial x}+v\frac{\partial\omega_a}{\partial y}\right)=\rho D_{ab}\left(\frac{\partial^2\omega_a}{\partial x^2}+\frac{\partial^2\omega_a}{\partial y^2}\right)
+}
+\end{equation}
 
 \vspace{6pt}
 
@@ -194,6 +470,110 @@ Using the following dimensional scales $x'=x/l$; $y'=y/l$; $u'=u/U$; $v'=v/U$; $
 
 \vspace{6pt}
 
+\textbf{1e, Solution:}
+
+The dimensional variables given above can be written as:
+
+\begin{equation}
+\begin{gathered}
+    x=l\,x',\qquad y=l\,y',\qquad u=U\,u',\qquad v=U\,v'\\[4pt]
+    p=\rho U^2 p',\qquad B=\frac{\rho U^2}{l}B',\qquad T=T_r+\Delta T\,\theta
+\end{gathered}
+\end{equation}
+
+where the free-stream velocity $U$, the length $l$ (written $L$ in the definition of Re), the reference temperature $T_r$, and the temperature difference $\Delta T$ are constants. Since $l$ is constant, $\partial/\partial x=(1/l)\,\partial/\partial x'$ and $\partial^2/\partial x^2=(1/l^2)\,\partial^2/\partial x'^2$. Similarly, for $y$, $\partial/\partial y=(1/l)\,\partial/\partial y'$ and $\partial^2/\partial y^2=(1/l^2)\,\partial^2/\partial y'^2$.
+
+We can also construct the following relationships using the kinematic viscosity $\nu=\mu/\rho$ and the thermal diffusivity $\alpha=k/(\rho C_p)$:
+
+\begin{equation}
+    \frac{\mu}{\rho Ul}=\frac{\nu}{Ul}=\frac{1}{\text{Re}},\qquad
+    \frac{k}{\rho C_p Ul}=\frac{\alpha}{Ul}=\frac{\nu}{Ul}\,\frac{\alpha}{\nu}=\frac{1}{\text{Re}\,\text{Pr}},\qquad
+    \frac{D_{ab}}{Ul}=\frac{\nu}{Ul}\,\frac{D_{ab}}{\nu}=\frac{1}{\text{Re}\,\text{Sc}}
+\end{equation}
+
+Substituting these relationships into the continuity equation from Part 1a gives:
+
+\begin{equation}
+    \frac{U}{l}\left(\frac{\partial u'}{\partial x'}+\frac{\partial v'}{\partial y'}\right)=0
+\end{equation}
+
+and dividing by $U/l$ gives:
+
+\begin{equation}
+\boxed{
+    \frac{\partial u'}{\partial x'}+\frac{\partial v'}{\partial y'}=0
+}
+\end{equation}
+
+Using:
+
+\begin{equation}
+    \frac{\partial p}{\partial x}=\frac{\rho U^2}{l}\frac{\partial p'}{\partial x'}
+\end{equation}
+
+and substituting the dimensionless variable definitions and their corresponding derivative relationships into the $x$-momentum equation from Part 1b gives:
+
+\begin{equation}
+    \frac{\rho U^2}{l}\left(u'\frac{\partial u'}{\partial x'}+v'\frac{\partial u'}{\partial y'}\right)=-\frac{\rho U^2}{l}\frac{\partial p'}{\partial x'}+\frac{\mu U}{l^2}\left(\frac{\partial^2 u'}{\partial x'^2}+\frac{\partial^2 u'}{\partial y'^2}\right)+\frac{\rho U^2}{l}B'_x
+\end{equation}
+
+Then dividing by $\rho U^2/l$, and using $\mu/(\rho Ul)=1/\text{Re}$ gives:
+
+\begin{equation}
+\boxed{
+    u'\frac{\partial u'}{\partial x'}+v'\frac{\partial u'}{\partial y'}=-\frac{\partial p'}{\partial x'}+\frac{1}{\text{Re}}\left(\frac{\partial^2 u'}{\partial x'^2}+\frac{\partial^2 u'}{\partial y'^2}\right)+B'_x
+}
+\end{equation}
+
+The same steps can then be applied to the $y$-momentum equation from Part 1b to obtain:
+
+\begin{equation}
+\boxed{
+    u'\frac{\partial v'}{\partial x'}+v'\frac{\partial v'}{\partial y'}=-\frac{\partial p'}{\partial y'}+\frac{1}{\text{Re}}\left(\frac{\partial^2 v'}{\partial x'^2}+\frac{\partial^2 v'}{\partial y'^2}\right)+B'_y
+}
+\end{equation}
+
+Next, using $T=T_r+\Delta T\theta$ and the derivative relationships defined above:
+
+\begin{equation}
+\begin{gathered}
+    \frac{\partial T}{\partial x}=\frac{\Delta T}{l}\frac{\partial\theta}{\partial x'},\qquad
+    \frac{\partial T}{\partial y}=\frac{\Delta T}{l}\frac{\partial\theta}{\partial y'}\\[6pt]
+    \frac{\partial^2 T}{\partial x^2}=\frac{\Delta T}{l^2}\frac{\partial^2\theta}{\partial x'^2},\qquad
+    \frac{\partial^2 T}{\partial y^2}=\frac{\Delta T}{l^2}\frac{\partial^2\theta}{\partial y'^2}
+\end{gathered}
+\end{equation}
+
+Substituting the equations above, along with the dimensionless variable definitions and their corresponding derivative relationships into the energy equation from Part 1c gives:
+
+\begin{equation}
+    \frac{\rho C_p U\Delta T}{l}\left(u'\frac{\partial\theta}{\partial x'}+v'\frac{\partial\theta}{\partial y'}\right)=\frac{k\,\Delta T}{l^2}\left(\frac{\partial^2\theta}{\partial x'^2}+\frac{\partial^2\theta}{\partial y'^2}\right)
+\end{equation}
+
+Then, dividing by $\rho C_p U\Delta T/l$, and using $k/(\rho C_p Ul)=1/(\text{Re}\,\text{Pr})$ gives:
+
+\begin{equation}
+\boxed{
+    u'\frac{\partial\theta}{\partial x'}+v'\frac{\partial\theta}{\partial y'}=\frac{1}{\text{Re}\,\text{Pr}}\left(\frac{\partial^2\theta}{\partial x'^2}+\frac{\partial^2\theta}{\partial y'^2}\right)
+}
+\end{equation}
+
+Finally, substituting $\omega_a$ along with the other dimensionless variable definitions and their corresponding derivative relationships into the species equation from Part 1d gives:
+
+\begin{equation}
+    \frac{\rho U}{l}\left(u'\frac{\partial\omega_a}{\partial x'}+v'\frac{\partial\omega_a}{\partial y'}\right)=\frac{\rho D_{ab}}{l^2}\left(\frac{\partial^2\omega_a}{\partial x'^2}+\frac{\partial^2\omega_a}{\partial y'^2}\right)
+\end{equation}
+
+Then, dividing by $\rho U/l$, and using $D_{ab}/(Ul)=1/(\text{Re}\,\text{Sc})$ we obtain:
+
+\begin{equation}
+\boxed{
+    u'\frac{\partial\omega_a}{\partial x'}+v'\frac{\partial\omega_a}{\partial y'}=\frac{1}{\text{Re}\,\text{Sc}}\left(\frac{\partial^2\omega_a}{\partial x'^2}+\frac{\partial^2\omega_a}{\partial y'^2}\right)
+}
+\end{equation}
+
+\vspace{6pt}
+
 %==========================================================
 
 \textbf{1f, Problem Statement:}
@@ -208,6 +588,55 @@ Show that for a laminar boundary layer, the governing equations are:
 \end{align}
 
 \vspace{6pt}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 %==========================================================
 \textbf{Problem 2: Falkner-Skan (Wedge) Flow}

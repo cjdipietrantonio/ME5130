@@ -3,37 +3,52 @@
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Fixed control volume of size $\Delta x\,\Delta y\,\Delta z$ centered at $(x,y,z)$, with the mass flux at each face.}}{2}{}\protected@file@percent }
 \newlabel{fig:1a_cv}{{1}{2}{}{figure.1}{}}
 \newlabel{eq:1a_general}{{11}{3}{}{equation.11}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Bisection convergence: error in $d^2F/d\eta ^2(0)$ at each iteration (dashed lines: $m<0$).}}{20}{}\protected@file@percent }
-\newlabel{fig:2d_conv}{{2}{20}{}{figure.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Step-size study: $d^2F/d\eta ^2(0)$ for five RK4 step sizes ($\eta _\infty =15$).}}{21}{}\protected@file@percent }
-\newlabel{tab:2d_step}{{1}{21}{}{table.1}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Domain study ($h=0.01$) for selected cases.}}{22}{}\protected@file@percent }
-\newlabel{tab:2d_domain}{{2}{22}{}{table.2}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Completed 2d table ($h=0.01$, $\eta _\infty =15$). The last column is $\delta _2$ from numerically integrating its definition using Simpson's rule.}}{23}{}\protected@file@percent }
-\newlabel{tab:2d_results}{{3}{23}{}{table.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces $\eta -F$ versus $\eta $. Each curve levels off at its value of $\delta _1\sqrt  {U/(\nu x)}$.}}{23}{}\protected@file@percent }
-\newlabel{fig:2d_etaF}{{3}{23}{}{figure.3}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Velocity profiles $dF/d\eta =u/U$ versus $\eta $.}}{24}{}\protected@file@percent }
-\newlabel{fig:2d_Fp}{{4}{24}{}{figure.4}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Wall velocity gradient $F''(0)$ for values of $m$ approaching the separation point ($h=0.01$, $\eta _\infty =15$).}}{25}{}\protected@file@percent }
-\newlabel{tab:2d_sep}{{4}{25}{}{table.4}{}}
-\newlabel{eq:2e_f}{{134}{26}{}{equation.134}{}}
-\newlabel{eq:2e_Pi}{{135}{26}{}{equation.135}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Temperature-profile results for $K=0$ ($h=0.01$, $\eta _{B\infty }=10$).}}{28}{}\protected@file@percent }
-\newlabel{tab:2e_results}{{5}{28}{}{table.5}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Temperature profiles for $K=0$ and $\mathrm  {Pr}=0.5$, $0.72$, and $3$, in the format of BSL Fig.~19.3-2, with BSL's $\Lambda =0.72$, $K=0$ solution overlaid.}}{29}{}\protected@file@percent }
-\newlabel{fig:2e_temp}{{5}{29}{}{figure.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Wall gradients and concentration boundary-layer thickness for $\Lambda =\mathrm  {Sc}=0.72$ ($h=0.01$, $\eta _{B\infty }=10$).}}{31}{}\protected@file@percent }
-\newlabel{tab:2f_results}{{6}{31}{}{table.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Comparison with BSL Table~19.3-1: $2\,d\Pi /d\eta _B(0)$ from this code / BSL.}}{32}{}\protected@file@percent }
-\newlabel{tab:2f_bsl}{{7}{32}{}{table.7}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Concentration profiles for $\Lambda =\mathrm  {Sc}=0.72$ and $K=-4$ and $0$, in the format of BSL Fig.~19.3-2, with BSL's $\Lambda =0.72$, $K=0$ solution overlaid. BSL's blowing case, $K=1$, is added because $K=2$ has no solution.}}{33}{}\protected@file@percent }
-\newlabel{fig:2f_conc}{{6}{33}{}{figure.6}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Velocity profiles for $K=2$ forced onto domains with edges $\eta _{B\infty }=4$, 6, 8, 10 and 12 (solid), compared with the converged profile for $K=1$ (dashed). Each $K=2$ profile reaches 1 only at its own edge.}}{34}{}\protected@file@percent }
-\newlabel{fig:2f_k2_forced}{{7}{34}{}{figure.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Results forced onto finite domains for $K=2$ ($h=0.01$).}}{34}{}\protected@file@percent }
-\newlabel{tab:2f_k2}{{8}{34}{}{table.8}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Left: velocity wall gradient versus $K$ ($\eta _{B\infty }=16$); it falls to zero at the blow-off limit, $K=1.2385$. Right: value at which $\Pi _v$ levels off ($\eta _B=40$) for each wall-slope guess; a solution exists only where a curve crosses the target $\Pi _v=1$.}}{35}{}\protected@file@percent }
-\newlabel{fig:2f_k2}{{8}{35}{}{figure.8}{}}
-\@writefile{lol}{\contentsline {lstlisting}{DiPietrantonio\textunderscore ME5130\textunderscore FinalExam.py}{37}{}\protected@file@percent }
-\gdef \@abspage@last{58}
+\newlabel{eq:1b_balance}{{16}{3}{}{equation.16}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Control volume from Part 1a viewed along $z$, with the $x$-momentum fluxes, stresses, and body force.}}{4}{}\protected@file@percent }
+\newlabel{fig:1b_x}{{2}{4}{}{figure.2}{}}
+\newlabel{eq:1b_general}{{22}{5}{}{equation.22}{}}
+\newlabel{eq:1b_stress}{{24}{5}{}{equation.24}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Control volume from Part 1a viewed along $z$, with the $y$-momentum fluxes, stresses, and body force.}}{6}{}\protected@file@percent }
+\newlabel{fig:1b_y}{{3}{6}{}{figure.3}{}}
+\newlabel{eq:1c_balance}{{33}{7}{}{equation.33}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Control volume from Part 1a viewed along $z$, with the energy fluxes and heat generation.}}{8}{}\protected@file@percent }
+\newlabel{fig:1c}{{4}{8}{}{figure.4}{}}
+\newlabel{eq:1c_general}{{37}{8}{}{equation.37}{}}
+\newlabel{eq:1d_balance}{{43}{9}{}{equation.43}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Control volume from Part 1a viewed along $z$, with the fluxes and production of species $a$.}}{10}{}\protected@file@percent }
+\newlabel{fig:1d}{{5}{10}{}{figure.5}{}}
+\newlabel{eq:1d_general}{{47}{10}{}{equation.47}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Bisection convergence: error in $d^2F/d\eta ^2(0)$ at each iteration (dashed lines: $m<0$).}}{28}{}\protected@file@percent }
+\newlabel{fig:2d_conv}{{6}{28}{}{figure.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Step-size study: $d^2F/d\eta ^2(0)$ for five RK4 step sizes ($\eta _\infty =15$).}}{29}{}\protected@file@percent }
+\newlabel{tab:2d_step}{{1}{29}{}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Domain study ($h=0.01$) for selected cases.}}{30}{}\protected@file@percent }
+\newlabel{tab:2d_domain}{{2}{30}{}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Completed 2d table ($h=0.01$, $\eta _\infty =15$). The last column is $\delta _2$ from numerically integrating its definition using Simpson's rule.}}{31}{}\protected@file@percent }
+\newlabel{tab:2d_results}{{3}{31}{}{table.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces $\eta -F$ versus $\eta $. Each curve levels off at its value of $\delta _1\sqrt  {U/(\nu x)}$.}}{31}{}\protected@file@percent }
+\newlabel{fig:2d_etaF}{{7}{31}{}{figure.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Velocity profiles $dF/d\eta =u/U$ versus $\eta $.}}{32}{}\protected@file@percent }
+\newlabel{fig:2d_Fp}{{8}{32}{}{figure.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Wall velocity gradient $F''(0)$ for values of $m$ approaching the separation point ($h=0.01$, $\eta _\infty =15$).}}{33}{}\protected@file@percent }
+\newlabel{tab:2d_sep}{{4}{33}{}{table.4}{}}
+\newlabel{eq:2e_f}{{180}{34}{}{equation.180}{}}
+\newlabel{eq:2e_Pi}{{181}{34}{}{equation.181}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Temperature-profile results for $K=0$ ($h=0.01$, $\eta _{B\infty }=10$).}}{36}{}\protected@file@percent }
+\newlabel{tab:2e_results}{{5}{36}{}{table.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Temperature profiles for $K=0$ and $\mathrm  {Pr}=0.5$, $0.72$, and $3$, in the format of BSL Fig.~19.3-2, with BSL's $\Lambda =0.72$, $K=0$ solution overlaid.}}{37}{}\protected@file@percent }
+\newlabel{fig:2e_temp}{{9}{37}{}{figure.9}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Wall gradients and concentration boundary-layer thickness for $\Lambda =\mathrm  {Sc}=0.72$ ($h=0.01$, $\eta _{B\infty }=10$).}}{39}{}\protected@file@percent }
+\newlabel{tab:2f_results}{{6}{39}{}{table.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Comparison with BSL Table~19.3-1: $2\,d\Pi /d\eta _B(0)$ from this code / BSL.}}{40}{}\protected@file@percent }
+\newlabel{tab:2f_bsl}{{7}{40}{}{table.7}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Concentration profiles for $\Lambda =\mathrm  {Sc}=0.72$ and $K=-4$ and $0$, in the format of BSL Fig.~19.3-2, with BSL's $\Lambda =0.72$, $K=0$ solution overlaid. BSL's blowing case, $K=1$, is added because $K=2$ has no solution.}}{41}{}\protected@file@percent }
+\newlabel{fig:2f_conc}{{10}{41}{}{figure.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Velocity profiles for $K=2$ forced onto domains with edges $\eta _{B\infty }=4$, 6, 8, 10 and 12 (solid), compared with the converged profile for $K=1$ (dashed). Each $K=2$ profile reaches 1 only at its own edge.}}{42}{}\protected@file@percent }
+\newlabel{fig:2f_k2_forced}{{11}{42}{}{figure.11}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Results forced onto finite domains for $K=2$ ($h=0.01$).}}{42}{}\protected@file@percent }
+\newlabel{tab:2f_k2}{{8}{42}{}{table.8}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Left: velocity wall gradient versus $K$ ($\eta _{B\infty }=16$); it falls to zero at the blow-off limit, $K=1.2385$. Right: value at which $\Pi _v$ levels off ($\eta _B=40$) for each wall-slope guess; a solution exists only where a curve crosses the target $\Pi _v=1$.}}{43}{}\protected@file@percent }
+\newlabel{fig:2f_k2}{{12}{43}{}{figure.12}{}}
+\@writefile{lol}{\contentsline {lstlisting}{DiPietrantonio\textunderscore ME5130\textunderscore FinalExam.py}{45}{}\protected@file@percent }
+\gdef \@abspage@last{66}
