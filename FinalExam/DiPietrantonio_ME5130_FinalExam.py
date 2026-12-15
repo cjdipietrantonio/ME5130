@@ -2,48 +2,6 @@
 Christian DiPietrantonio
 ME5130: Advanced Heat and Mass Transfer
 Final Exam
-
-2d  Falkner-Skan (wedge) flow, in the variables of
-    ME5130_LectureNotes_Set04_LaminarBoundaryLayers.pdf (PDF p. 33):
-
-        F''' + (m + 1)/2 F F'' + m (1 - F'^2) = 0
-        F(0) = 0,  F'(0) = 0,  F'(inf) = 1
-
-    with eta = y sqrt(U / (nu x)) and F' = u / U.
-
-2e  BSL (1960) Eqs. 19.3-27 to 19.3-31
-    (ME5130_LectureNotes_Set05_HMTBoundaryLayerSolution.pdf, PDF pp. 2-3 = BSL pp. 611-612):
-
-        f = -K + integral_0^eta 2 Pi_v d(eta)      (19.3-27)
-        -Lambda f dPi/deta = d2Pi/deta2            (19.3-29)
-        Pi(0) = 0,  Pi(inf) = 1                    (19.3-30, 19.3-31)
-
-    with BSL's eta = (y/2) sqrt(v_inf / (nu x))   (Eq. 19.3-25).
-    BSL's eta is HALF of the 2d eta (it is called eta_B in the write-up).
-    That PDF is a scan of BSL (1960) pp. 608-619, so "BSL p. ..." in this
-    script means a page in it.
-    The 2e plot overlays BSL's own Lambda = 0.72, K = 0 solution, computed
-    from BSL Eq. 19.3-32 and/or read off BSL Fig. 19.3-2 (setting BSL_OVERLAY).
-
-2f  The same BSL equations for the concentration profile Pi_AB, with mass
-    transfer at the wall: Lambda = Sc = 0.72 and K = -4, 0, 2, where
-    f(0) = -K and K = (2 v_y0 / v_inf) sqrt(v_inf x / nu) (BSL Eq. 19.3-28a).
-    K < 0 is suction and K > 0 is blowing. K = 2 has no boundary-layer
-    solution: it is past the blow-off limit, K = 1.2385 in BSL (1960)'s K.
-    The 2nd edition (BSL 2002, p. 630) gives this limit as 0.87574, because
-    its K is BSL (1960)'s K divided by sqrt(2) (BSL 2002, Eq. 20.2-37).
-    The script shows this three ways: a forced K = 2 answer changes with the
-    numerical infinity, no wall-slope guess makes the velocity level off at 1,
-    and the wall gradient falls to zero as K approaches 1.2385.
-
-Method (shooting): each boundary-value problem is turned into an
-initial-value problem. The unknown slope at the wall is guessed, the ODEs are
-marched out to a large eta ("numerical infinity") with a fixed-step
-4th-order Runge-Kutta (RK4) method, and the guess is corrected by bisection
-until the outer boundary condition is met.
-
-Running the script prints the 2d, 2e and 2f tables and saves the figures as
-300 dpi PNG files.
 """
 
 import numpy as np
@@ -55,8 +13,6 @@ import matplotlib.pyplot as plt
 # =============================================================================
 
 # 2d: wedge exponents m and the approximate F''(0) values given in the 2d table.
-# They are only starting guesses (the table says "approximate - must refine"):
-# they set the first bisection bracket, and the shooting method refines them.
 M_VALUES = [5.0, 1.0, 1.0 / 3.0, 1.0 / 9.0, 0.0, -0.06542, -0.08257, -0.09041]
 FPP0_APPROX = [2.6844, 1.2326, 0.75746, 0.51199, 0.33206, 0.16372, 0.08228, 0.0]
 M_LABELS = ["5", "1", "1/3", "1/9", "0", "-0.06542", "-0.08257", "-0.09041"]

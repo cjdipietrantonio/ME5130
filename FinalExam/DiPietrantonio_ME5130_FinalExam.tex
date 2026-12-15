@@ -27,7 +27,7 @@
 %INFO
 Christian DiPietrantonio \\
 ME 5130: Advanced Heat and Mass Transfer \\
-Midterm Exam: Take-Home \\
+Final Exam: Take-Home \\
 \today
 
 \vspace{6pt}
@@ -589,56 +589,105 @@ Show that for a laminar boundary layer, the governing equations are:
 
 \vspace{6pt}
 
+\textbf{1f, Solution:}
 
+The boundary layer equations can be obtained from the non-dimensional equations of Part 1e by comparing the order of magnitude of each term. The following assumptions are made for a laminar boundary layer:
 
+\begin{enumerate}
+    \item \textbf{Thin velocity boundary layer.} The velocity changes from zero at the wall to the free-stream value across a thickness $\delta$ that is much smaller than the length $l$, so $\delta'=\delta/l\ll1$.
+    \item \textbf{Thin thermal and concentration boundary layers.} The temperature and mass fraction change across thicknesses $\delta_T$ and $\delta_m$ that are also much smaller than $l$, so $\delta_T'=\delta_T/l\ll1$ and $\delta_m'=\delta_m/l\ll1$.
+\end{enumerate}
 
+Inside the boundary layer, $x'$ and $u'$ change by order one, while $y'$ changes only by order $\delta'$:
 
+\begin{equation}
+    x'\sim1,\qquad u'\sim1,\qquad y'\sim\delta'
+\end{equation}
 
+The order of each derivative is estimated by dividing the order of the change in its numerator by the order of the change in its denominator, and is written below each term in the equations that follow. For continuity, since $\partial u'/\partial x'\sim1$, the term $\partial v'/\partial y'$ must also be of order one for the two terms to sum to zero. Therefore, since $y'\sim\delta'$, $v'\sim\delta'$:
 
+\begin{equation}
+    \underbrace{\frac{\partial u'}{\partial x'}}_{1}+\underbrace{\frac{\partial v'}{\partial y'}}_{\delta'/\delta'\,=\,1}=0
+\end{equation}
 
+Both terms are of order one, so the continuity equation is unchanged, and we have:
 
+\begin{equation}
+\boxed{
+    \frac{\partial u'}{\partial x'}+\frac{\partial v'}{\partial y'}=0
+}
+\end{equation}
 
+The orders of the terms in the $x$-momentum equation from Part 1e are:
 
+\begin{equation}
+    \underbrace{u'\frac{\partial u'}{\partial x'}}_{1}+\underbrace{v'\frac{\partial u'}{\partial y'}}_{\delta'\cdot(1/\delta')\,=\,1}=-\frac{\partial p'}{\partial x'}+\frac{1}{\text{Re}}\Bigg(\underbrace{\frac{\partial^2 u'}{\partial x'^2}}_{1}+\underbrace{\frac{\partial^2 u'}{\partial y'^2}}_{1/\delta'^2}\Bigg)+B'_x
+\end{equation}
 
+Since viscous effects are important inside the boundary layer, the larger viscous term must be of the same order as the inertia terms on the left side:
 
+\begin{equation}
+    \begin{aligned}
+        \frac{1}{\text{Re}}\,\frac{1}{\delta'^2}&\sim1\quad \\[6pt]
+        \quad\frac{1}{\text{Re}}                &\sim\delta'^2\quad \\[6pt]
+        \quad\delta'                            &\sim\text{Re}^{-1/2}
+    \end{aligned}
+\end{equation}
 
+The other viscous term, $(1/\text{Re})\,\partial^2u'/\partial x'^2$, is therefore of order $\delta'^2\ll1$ and can be neglected. The pressure gradient and the body force are kept, thus:
 
+\begin{equation}
+\boxed{
+    u'\frac{\partial u'}{\partial x'}+v'\frac{\partial u'}{\partial y'}=-\frac{\partial p'}{\partial x'}+\frac{1}{\text{Re}}\frac{\partial^2 u'}{\partial y'^2}+B'_x
+}
+\end{equation}
 
+Now, using $v'\sim\delta'$ and $1/\text{Re}\sim\delta'^2$, the orders of the terms in the $y$-momentum equation from Part 1e are:
 
+\begin{equation}
+    \underbrace{u'\frac{\partial v'}{\partial x'}}_{\delta'}+\underbrace{v'\frac{\partial v'}{\partial y'}}_{\delta'}=-\frac{\partial p'}{\partial y'}+\underbrace{\frac{1}{\text{Re}}}_{\delta'^2}\Bigg(\underbrace{\frac{\partial^2 v'}{\partial x'^2}}_{\delta'}+\underbrace{\frac{\partial^2 v'}{\partial y'^2}}_{1/\delta'}\Bigg)+B'_y
+\end{equation}
 
+The inertia terms are of order $\delta'$, and the viscous terms are of order $\delta'^3$ and $\delta'$. Therefore, all of them are small compared with the order-one terms of the $x$-momentum equation and can be neglected:
 
+\begin{equation}
+\boxed{
+    B'_y-\frac{\partial p'}{\partial y'}=0
+}
+\end{equation}
 
+Next, the temperature changes by order one, $\theta\sim1$, across the thermal boundary layer, where $y'\sim\delta_T'$. The orders of the conduction terms in the energy equation from Part 1e are:
 
+\begin{equation}
+    u'\frac{\partial\theta}{\partial x'}+v'\frac{\partial\theta}{\partial y'}=\frac{1}{\text{Re}\,\text{Pr}}\Bigg(\underbrace{\frac{\partial^2\theta}{\partial x'^2}}_{1}+\underbrace{\frac{\partial^2\theta}{\partial y'^2}}_{1/\delta_T'^2}\Bigg)
+\end{equation}
 
+Conduction along the wall is smaller than conduction across the boundary layer by a factor of $\delta_T'^2\ll1$, so it can be neglected:
 
+\begin{equation}
+\boxed{
+    u'\frac{\partial\theta}{\partial x'}+v'\frac{\partial\theta}{\partial y'}=\frac{1}{\text{Re}\,\text{Pr}}\frac{\partial^2\theta}{\partial y'^2}
+}
+\end{equation}
 
+Finally, if the mass fraction changes by $\Delta\omega_a$ across the concentration boundary layer, where $y'\sim\delta_m'$, the orders of the diffusion terms in the species equation from Part 1e are:
 
+\begin{equation}
+    u'\frac{\partial\omega_a}{\partial x'}+v'\frac{\partial\omega_a}{\partial y'}=\frac{1}{\text{Re}\,\text{Sc}}\Bigg(\underbrace{\frac{\partial^2\omega_a}{\partial x'^2}}_{\Delta\omega_a}+\underbrace{\frac{\partial^2\omega_a}{\partial y'^2}}_{\Delta\omega_a/\delta_m'^2}\Bigg)
+\end{equation}
 
+Similarly to conduction in the energy equation above, diffusion along the wall is smaller than diffusion across the boundary layer by a factor of $\delta_m'^2\ll1$, so it can be neglected:
 
+\begin{equation}
+\boxed{
+    u'\frac{\partial\omega_a}{\partial x'}+v'\frac{\partial\omega_a}{\partial y'}=\frac{1}{\text{Re}\,\text{Sc}}\frac{\partial^2\omega_a}{\partial y'^2}
+}
+\end{equation}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+\vspace{6pt}
 
 %==========================================================
+
 \textbf{Problem 2: Falkner-Skan (Wedge) Flow}
 
 \vspace{6pt}
@@ -1448,9 +1497,7 @@ where $\eta_\infty$ is refered to as numerical infinity, is a large value of $\e
 \end{aligned}
 \end{equation}
 
-The value used for numerical infinity must lie well outside the boundary layer. For the flat plate, $u/U=0.99$ at $\eta\approx 5$, and layers with an adverse pressure gradient ($m<0$) are thicker. Of the eight cases, $m=-0.09041$ has the thickest layer, reaching $u/U=0.99$ at $\eta=7.1$. Therefore, $\eta_\infty=15$ is used, which is roughly twice the thickest layer. The domain study below confirms that this is large enough.
-
-The guess for the unknown wall value $s$ is corrected using the bisection method. RK4 is evaluated for each trial value of $s$, and the resulting solution is classified as:
+The value used for numerical infinity must lie well outside the boundary layer. For the flat plate, $u/U=0.99$ at $\eta\approx 5$, and layers with an adverse pressure gradient ($m<0$) are thicker. Of the eight cases, $m=-0.09041$ has the thickest layer, reaching $u/U=0.99$ at $\eta=7.1$. Therefore, $\eta_\infty=15$ is used, which is roughly twice the thickest layer. The domain study below confirms that this is large enough. The guess for the unknown wall value $s$ is corrected using the bisection method. RK4 is evaluated for each trial value of $s$, and the resulting solution is classified as:
 
 \begin{itemize}
     \item \textbf{too big}, if $dF/d\eta$ exceeds 1 (the velocity overshoots the free stream);
@@ -1553,10 +1600,7 @@ To confirm the results, the momentum thickness was also calculated by numericall
     \delta_2\sqrt{\frac{U}{\nu x}}=\int_0^{\eta_\infty}\frac{dF}{d\eta}\left(1-\frac{dF}{d\eta}\right)d\eta
 \end{equation}
 
-The two methods agree to five decimal places for all eight cases, as shown in the last column of Table~\ref{tab:2d_results}.
-
-
-The final results are presented in Table~\ref{tab:2d_results}, and the corresponding curves are plotted in Figures~\ref{fig:2d_etaF} and~\ref{fig:2d_Fp} below.
+The two methods agree to five decimal places for all eight cases (as shown in the last column of Table~\ref{tab:2d_results}). The final results are presented in Table~\ref{tab:2d_results}, and the corresponding curves are plotted in Figures~\ref{fig:2d_etaF} and~\ref{fig:2d_Fp} below.
 
 \begin{table}[H]
     \centering
@@ -1581,14 +1625,14 @@ The final results are presented in Table~\ref{tab:2d_results}, and the correspon
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{DiPietrantonio_ME5130_Final_P2d_eta_minus_F.png}
+    \includegraphics[width=0.75\textwidth]{DiPietrantonio_ME5130_Final_P2d_eta_minus_F.png}
     \caption{$\eta-F$ versus $\eta$. Each curve levels off at its value of $\delta_1\sqrt{U/(\nu x)}$.}
     \label{fig:2d_etaF}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.8\textwidth]{DiPietrantonio_ME5130_Final_P2d_Fprime.png}
+    \includegraphics[width=0.75\textwidth]{DiPietrantonio_ME5130_Final_P2d_Fprime.png}
     \caption{Velocity profiles $dF/d\eta=u/U$ versus $\eta$.}
     \label{fig:2d_Fp}
 \end{figure}
@@ -1666,18 +1710,7 @@ The Prandtl number, $\mathrm{Pr}$, compares how quickly momentum and heat diffus
     \eta_B=\frac{y}{2}\sqrt{\frac{v_\infty}{\nu x}}
 \end{equation}
 
-BSL writes this variable as $\eta$, but here it is written as $\eta_B$ because it is half of the similarity variable used in Problems 2b through 2d, $\eta=y\sqrt{U/(\nu x)}$, so that $\eta=2\eta_B$.
-
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-
-With these variables, BSL shows that the boundary-layer equations of motion, energy, and continuity of species $A$ all take the same form. For the flat plate, the problem is described by Eqs.~19.3-27 through 19.3-31:
+BSL writes this variable as $\eta$, but here it is written as $\eta_B$ because it is half of the similarity variable used in Problems 2b through 2d, $\eta=y\sqrt{U/(\nu x)}$, so that $\eta=2\eta_B$. With these variables, BSL shows that the boundary-layer equations of motion, energy, and continuity of species $A$ all take the same form. For the flat plate, the problem is described by Eqs.~19.3-27 through 19.3-31:
 
 \begin{equation}
     f=-K+\int_0^{\eta_B}2\,\Pi_v\,d\bar{\eta}
@@ -1693,17 +1726,7 @@ With these variables, BSL shows that the boundary-layer equations of motion, ene
     \Pi(0)=0,\qquad \Pi(\infty)=1
 \end{equation}
 
-where $\bar{\eta}$ is a dummy integration variable and $\Pi$ represents any one of the three profiles, $\Pi_v$, $\Pi_T$, or $\Pi_{AB}$, when paired with its respective value of $\Lambda$. The function $f$ plays the role of a stream function, and $K$ is a dimensionless mass flux through the wall (Eq.~19.3-28). Since there is no mass transfer at the wall in this problem, $K=0$.
-
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-Equations~\eqref{eq:2e_f} and~\eqref{eq:2e_Pi} are solved using the same numerical methods as the Falkner-Skan equation in Problem 2d. First, we can differentiate Eq.~\eqref{eq:2e_f} with respect to $\eta_B$ to find $df/d\eta_B=2\,\Pi_v$. We should note that at the wall $f(0)=-K=0$. Then, by writing Eq.~\eqref{eq:2e_Pi} once for the velocity ($\Lambda=1$) and once for the temperature ($\Lambda=\mathrm{Pr}$), and defining $Y_1=f$, $Y_2=\Pi_v$, $Y_3=d\Pi_v/d\eta_B$, $Y_4=\Pi_T$, and $Y_5=d\Pi_T/d\eta_B$, we obtain a system of five first-order differential equations:
+where $\bar{\eta}$ is a dummy integration variable and $\Pi$ represents any one of the three profiles, $\Pi_v$, $\Pi_T$, or $\Pi_{AB}$, when paired with its respective value of $\Lambda$. The function $f$ plays the role of a stream function, and $K$ is a dimensionless mass flux through the wall (Eq.~19.3-28). Since there is no mass transfer at the wall in this problem, $K=0$. Equations~\eqref{eq:2e_f} and~\eqref{eq:2e_Pi} are solved using the same numerical methods as the Falkner-Skan equation in Problem 2d. First, we can differentiate Eq.~\eqref{eq:2e_f} with respect to $\eta_B$ to find $df/d\eta_B=2\,\Pi_v$. We should note that at the wall $f(0)=-K=0$. Then, by writing Eq.~\eqref{eq:2e_Pi} once for the velocity ($\Lambda=1$) and once for the temperature ($\Lambda=\mathrm{Pr}$), and defining $Y_1=f$, $Y_2=\Pi_v$, $Y_3=d\Pi_v/d\eta_B$, $Y_4=\Pi_T$, and $Y_5=d\Pi_T/d\eta_B$, we obtain a system of five first-order differential equations:
 
 \begin{equation}
 \begin{aligned}
@@ -1721,32 +1744,13 @@ with the initial values:
     Y_1(0)=0,\qquad Y_2(0)=0,\qquad Y_3(0)=s_v,\qquad Y_4(0)=0,\qquad Y_5(0)=s_T
 \end{equation}
 
-where $s_v=d\Pi_v/d\eta_B(0)$ and $s_T=d\Pi_T/d\eta_B(0)$ are the unknown wall gradien of the velocity and temperature profiles. These are found using the outer boundary conditions, $\Pi_v(\infty)=1$ and $\Pi_T(\infty)=1$, and the same shooting methodas described above.
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-Following the procedure described by BSL, the solution is found in two steps. First, the velocity profile $\Pi_v$ and the function $f$ are computed, because $f$ is needed in the temperature equation. The velocity equations (the first three equations of the system) do not depend on the temperature, so they are solved on their own using the same shooting method as in Problem 2d. A value of $s_v$ is guessed, the equations are integrated with RK4 using $h=0.01$, and $s_v$ is corrected with the bisection method until $\Pi_v(\eta_{B\infty})=1$. The numerical infinity used is $\eta_{B\infty}=10$, which corresponds to $\eta=20$ in the variables of Problem 2d, where the domain study showed that $\eta_\infty=15$ is already sufficient for the flat plate. This gives:
+where $s_v=d\Pi_v/d\eta_B(0)$ and $s_T=d\Pi_T/d\eta_B(0)$ are the unknown wall gradien of the velocity and temperature profiles. These are found using the outer boundary conditions, $\Pi_v(\infty)=1$ and $\Pi_T(\infty)=1$, and the same shooting methodas described above. Following the procedure described by BSL, the solution is found in two steps. First, the velocity profile $\Pi_v$ and the function $f$ are computed, because $f$ is needed in the temperature equation. The velocity equations (the first three equations of the system) do not depend on the temperature, so they are solved on their own using the same shooting method as in Problem 2d. A value of $s_v$ is guessed, the equations are integrated with RK4 using $h=0.01$, and $s_v$ is corrected with the bisection method until $\Pi_v(\eta_{B\infty})=1$. The numerical infinity used is $\eta_{B\infty}=10$, which corresponds to $\eta=20$ in the variables of Problem 2d, where the domain study showed that $\eta_\infty=15$ is already sufficient for the flat plate. This gives:
 
 \begin{equation}
     2\,\frac{d\Pi_v}{d\eta_B}(0)=1.32823
 \end{equation}
 
-which agrees with the value of 1.328 listed in BSL Table~19.3-1 for $\Lambda=1$ and $K=0$. Since $\Pi_v=dF/d\eta$ and $d\eta/d\eta_B=2$, the chain rule gives $d\Pi_v/d\eta_B=2F''$, so this result should equal $4F''(0)$ for the flat plate in Problem 2d. Indeed, $4\times0.332057=1.32823$. Therefore, the velocity solution in BSL's variables reproduces the flat-plate solution from Problem 2d.
-
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-For the second step of the solution procedure, with $f$ known, the temperature equations are solved for each Prandtl number. Once $f$ is known, Eq.~\eqref{eq:2e_Pi} is linear and homogeneous in $\Pi_T$. As a result, any multiple of a solution is also a solution, so the bisection method is not needed. Instead, the equations are integrated once with a trial wall slope of $s_T=1$, which produces a profile, $\Pi_{T,\mathrm{trial}}$, with the correct shape but the wrong value at $\eta_{B\infty}$. Dividing this trial profile by its value at $\eta_{B\infty}$ then satisfies the outer boundary condition, $\Pi_T(\infty)=1$, and the wall slope can be divided by the same factor:
+which agrees with the value of 1.328 listed in BSL Table~19.3-1 for $\Lambda=1$ and $K=0$. Since $\Pi_v=dF/d\eta$ and $d\eta/d\eta_B=2$, the chain rule gives $d\Pi_v/d\eta_B=2F''$, so this result should equal $4F''(0)$ for the flat plate in Problem 2d. Indeed, $4\times0.332057=1.32823$. Therefore, the velocity solution in BSL's variables reproduces the flat-plate solution from Problem 2d. For the second step of the solution procedure, with $f$ known, the temperature equations are solved for each Prandtl number. Once $f$ is known, Eq.~\eqref{eq:2e_Pi} is linear and homogeneous in $\Pi_T$. As a result, any multiple of a solution is also a solution, so the bisection method is not needed. Instead, the equations are integrated once with a trial wall slope of $s_T=1$, which produces a profile, $\Pi_{T,\mathrm{trial}}$, with the correct shape but the wrong value at $\eta_{B\infty}$. Dividing this trial profile by its value at $\eta_{B\infty}$ then satisfies the outer boundary condition, $\Pi_T(\infty)=1$, and the wall slope can be divided by the same factor:
 
 \begin{equation}
     \Pi_T(\eta_B)=\frac{\Pi_{T,\mathrm{trial}}(\eta_B)}{\Pi_{T,\mathrm{trial}}(\eta_{B\infty})},\qquad \frac{d\Pi_T}{d\eta_B}(0)=\frac{1}{\Pi_{T,\mathrm{trial}}(\eta_{B\infty})}
@@ -1790,38 +1794,16 @@ The computed wall gradients agree with Pohlhausen's approximation to within 2\%,
     \item increasing the numerical infinity from $\eta_{B\infty}=10$ to 15 changes both wall gradients by less than $10^{-6}$.
 \end{enumerate}
 
-As in Problem 2d, check 1 holds by construction, since the bisection stops only once it is met. Furthermore, the temperature profile satisfies its outer boundary condition exactly, since it is divided by its trial value at $\eta_{B\infty}$. All three solutions pass the other four checks. The velocity satisfies the outer boundary condition to within $2.1\times10^{-13}$, the slopes of both profiles at $\eta_{B\infty}$ are smaller than $10^{-18}$, and the wall gradients change by at most $3.4\times10^{-10}$ when the step size is halved and are unchanged when the numerical infinity is increased to 15. Thus confirming that each profile has flattened out well before the edge of the computational domain, and that we have obtained an acceptable solution.
-
-
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-
-The temperature profiles are plotted in Figure~\ref{fig:2e_temp} using the same format as BSL Fig.~19.3-2. As required by the problem statement, BSL's solution for $\Lambda=0.72$ and $K=0$ is overlaid on the same plot. This was completed in two ways. First, it is calculated from BSL's Eq.~19.3-32 by evaluating both integrals numerically with the trapezoidal rule, using the function $f$ from the velocity solution (dotted line). Second, it is read directly from the printed curve in BSL Fig.~19.3-2 at 24 points (circles). These points were digitized from the scanned figure, and are accurate to about $\pm0.002$ in $\Pi_T$, which is roughly half the thickness of the printed line.
+As in Problem 2d, check 1 holds by construction, since the bisection stops only once it is met. Furthermore, the temperature profile satisfies its outer boundary condition exactly, since it is divided by its trial value at $\eta_{B\infty}$. All three solutions pass the other four checks. The velocity satisfies the outer boundary condition to within $2.1\times10^{-13}$, the slopes of both profiles at $\eta_{B\infty}$ are smaller than $10^{-18}$, and the wall gradients change by at most $3.4\times10^{-10}$ when the step size is halved and are unchanged when the numerical infinity is increased to 15. Thus confirming that each profile has flattened out well before the edge of the computational domain, and that we have obtained an acceptable solution. The temperature profiles are plotted in Figure~\ref{fig:2e_temp} using the same format as BSL Fig.~19.3-2. As required by the problem statement, BSL's solution for $\Lambda=0.72$ and $K=0$ is overlaid on the same plot. This was completed in two ways. First, it is calculated from BSL's Eq.~19.3-32 by evaluating both integrals numerically with the trapezoidal rule, using the function $f$ from the velocity solution (dotted line). Second, it is read directly from the printed curve in BSL Fig.~19.3-2 at 24 points (circles). These points were digitized from the scanned figure, and are accurate to about $\pm0.002$ in $\Pi_T$, which is roughly half the thickness of the printed line.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiPietrantonio_ME5130_Final_P2e_temperature.png}
+    \includegraphics[width=0.9\textwidth]{DiPietrantonio_ME5130_Final_P2e_temperature.png}
     \caption{Temperature profiles for $K=0$ and $\mathrm{Pr}=0.5$, $0.72$, and $3$, in the format of BSL Fig.~19.3-2, with BSL's $\Lambda=0.72$, $K=0$ solution overlaid.}
     \label{fig:2e_temp}
 \end{figure}
 
-The profile calculated from Eq.~19.3-32 differs from our $\mathrm{Pr}=0.72$ profile by at most $2.2\times10^{-6}$, and it gives $2\,d\Pi_T/d\eta_B(0)=1.18255$, compared with 1.18254 from the shooting method. The points read from BSL's figure differ from our $\mathrm{Pr}=0.72$ profile by at most 0.0024, which is in close agreement with the printed curve. Therefore, our solution reproduces BSL's $\Lambda=0.72$ solution.
-
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-The results show the following trends:
+The profile calculated from Eq.~19.3-32 differs from our $\mathrm{Pr}=0.72$ profile by at most $2.2\times10^{-6}$, and it gives $2\,d\Pi_T/d\eta_B(0)=1.18255$, compared with 1.18254 from the shooting method. The points read from BSL's figure differ from our $\mathrm{Pr}=0.72$ profile by at most 0.0024, which is in close agreement with the printed curve. Therefore, our solution reproduces BSL's $\Lambda=0.72$ solution. The results show the following trends:
 
 \begin{itemize}
     \item \textbf{Thermal boundary-layer thickness:} As the Prandtl number increases, the temperature profile rises more steeply and reaches the free-stream temperature closer to the wall. For $\mathrm{Pr}=3$, the thermal boundary layer is thinner than the velocity boundary layer ($\delta_T/\delta=0.67$), while for $\mathrm{Pr}=0.5$ and $0.72$ it is thicker ($\delta_T/\delta=1.31$ and $1.13$). Therefore, when heat diffuses more slowly than momentum ($\mathrm{Pr}>1$), the thermal boundary layer is thinner than the velocity boundary layer, and when heat diffuses faster ($\mathrm{Pr}<1$), it is thicker.
@@ -1833,18 +1815,7 @@ The results show the following trends:
 
 \vspace{6pt}
 
-
-% ----- CHECKED ^ -----
-
-
-
-
 %==========================================================
-
-
-
-
-
 
 \textbf{2f, Problem Statement:}
 Using Eq.~19.3-27 through 31 in BSL (1960), solve for the concentration profiles in the laminar boundary layer on a flat plate with mass transfer at the wall. Calculate and plot three curves at $\Lambda=0.72$ and $K=\{-4, 0, 2\}$ in a similar format as Figure 19.3-2 of BSL (1960). Overlay with BSL's $\Lambda=0.72$, $K=0$ solution.
@@ -1871,39 +1842,13 @@ where $v_{y0}$ is the velocity in the $y$-direction at the wall. When $K<0$, flu
     f(0)=-K
 \end{equation}
 
-Therefore, the suction case ($K=-4$) starts from $f(0)=4$, and the blowing case ($K=2$) starts from $f(0)=-2$.
-
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-
-%---STEP2
-The solution follows the same two-step procedure as Problem 2e. First, the velocity profile $\Pi_v$ and the function $f$ are found for each value of $K$. Since $f(0)=-K$, the velocity profile and $f$ are different for every $K$, so they must be recomputed each time. The system of five first-order equations is the same as in Problem 2e, with $Y_4=\Pi_{AB}$, $Y_5=d\Pi_{AB}/d\eta_B$, and $\mathrm{Sc}$ in place of $\mathrm{Pr}$ in the last equation. Only the initial value of $Y_1$ changes:
+Therefore, the suction case ($K=-4$) starts from $f(0)=4$, and the blowing case ($K=2$) starts from $f(0)=-2$. The solution follows the same two-step procedure as Problem 2e. First, the velocity profile $\Pi_v$ and the function $f$ are found for each value of $K$. Since $f(0)=-K$, the velocity profile and $f$ are different for every $K$, so they must be recomputed each time. The system of five first-order equations is the same as in Problem 2e, with $Y_4=\Pi_{AB}$, $Y_5=d\Pi_{AB}/d\eta_B$, and $\mathrm{Sc}$ in place of $\mathrm{Pr}$ in the last equation. Only the initial value of $Y_1$ changes:
 
 \begin{equation}
     Y_1(0)=-K,\qquad Y_2(0)=0,\qquad Y_3(0)=s_v,\qquad Y_4(0)=0,\qquad Y_5(0)=s_{AB}
 \end{equation}
 
-The unknown wall slope $s_v$ is found by shooting with bisection, and the concentration profile is found from a single trial with $s_{AB}=1$ that is divided by its value at $\eta_{B\infty}$, exactly was done in Problem 2e with the temperature profile and it's wall gradient. The numerical settings are also the same ($h=0.01$, $\eta_{B\infty}=10$), and each solution is again tested against the same five convergence criteria as the temperature profiles in Problem 2e, with the concentration profile, $\Pi_{AB}$, in place of the temperature profile.
-
-
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-
-
-%---STEP3
-The results are listed in Table~\ref{tab:2f_results}. Since no solution exists for $K=2$, as shown below, BSL's blowing case from Fig.~19.3-2, $K=1$, is included to show the effects of blowing.
+The unknown wall slope $s_v$ is found by shooting with bisection, and the concentration profile is found from a single trial with $s_{AB}=1$ that is divided by its value at $\eta_{B\infty}$, exactly was done in Problem 2e with the temperature profile and it's wall gradient. The numerical settings are also the same ($h=0.01$, $\eta_{B\infty}=10$), and each solution is again tested against the same five convergence criteria as the temperature profiles in Problem 2e, with the concentration profile, $\Pi_{AB}$, in place of the temperature profile. The results are listed in Table~\ref{tab:2f_results}. Since no solution exists for $K=2$, as shown below, BSL's blowing case from Fig.~19.3-2, $K=1$, is included to show the effects of blowing.
 
 \begin{table}[H]
     \centering
@@ -1941,35 +1886,15 @@ The solutions for $K=-4$, 0, and 1 pass all of the convergence checks. The veloc
     \end{tabular}
 \end{table}
 
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-
-%---STEP4
 The concentration profiles are plotted in Figure~\ref{fig:2f_conc} in the format of BSL Fig.~19.3-2, with BSL's $\Lambda=0.72$, $K=0$ solution overlaid in the same two ways as in Problem 2e. Because the concentration equation for $\mathrm{Sc}=0.72$ is the same as the temperature equation for $\mathrm{Pr}=0.72$, the $K=0$ profile is identical to the one in Problem 2e. Therefore, it agrees with both overlays, with maximum differences of $2.2\times10^{-6}$ from Eq.~19.3-32 and 0.0024 from the digitized curve.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=\textwidth]{DiPietrantonio_ME5130_Final_P2f_concentration.png}
+    \includegraphics[width=0.9\textwidth]{DiPietrantonio_ME5130_Final_P2f_concentration.png}
     \caption{Concentration profiles for $\Lambda=\mathrm{Sc}=0.72$ and $K=-4$ and $0$, in the format of BSL Fig.~19.3-2, with BSL's $\Lambda=0.72$, $K=0$ solution overlaid. BSL's blowing case, $K=1$, is added because $K=2$ has no solution.}
     \label{fig:2f_conc}
 \end{figure}
 
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-
-%---STEP5
 For $K=2$, no solution exists for an attatched boundary-layer. The shooting method still returns a number, because on any finite domain it can always find a wall slope that makes $\Pi_v(\eta_{B\infty})=1$. However, this result is not a converged solution, as it consistently fails check 3 by a wide margin. At $\eta_{B\infty}=10$, the velocity profile is still rising steeply at the edge of the domain, with $d\Pi_v/d\eta_B=1.45$, more than $10^6$ times the tolerance. The solution also depends on the size of the domain, as demonstrated in Table~\ref{tab:2f_k2}. Each time $\eta_{B\infty}$ is increased by 2, the wall gradients decrease by a factor of more than 50 for the velocity and 17.8 for the concentration. Furthermore, both the concentration and velocity profiles reach their respective free-stream values only at the edge of the domain as shown in Table~\ref{tab:2f_k2} above and Figure~\ref{fig:2f_k2_forced} below. Whereas, th converged $K=1$ profile levels off well inside the domain.
 
 \begin{figure}[H]
@@ -1999,11 +1924,7 @@ Because these wall gradients are themselves very small, their absolute changes a
     \end{tabular}
 \end{table}
 
-To confirm that no wall slope can give a solution, the velocity equations were integrated using RK4 out to $\eta_B=40$ for wall-slope guesses ranging from $2\,d\Pi_v/d\eta_B(0)=2\times10^{-10}$ to 20. The velocity at the end of the domain was then plotted for each run in Figure~\ref{fig:2f_k2} (right). For $K=0$ and $K=1$, the curve crosses $\Pi_v=1$ once, at the wall slope of the solution listed in Table~\ref{tab:2f_results}. For $K=2$, as the wall-slope guess decreases, every resulting velocity levels off at $\Pi_v\geq2.608$, and thus no wall slope satisfies $\Pi_v(\infty)=1$ when $K=2$.
-
-The physical reason for this is refered to as as blow-off. Blowing pushes the boundary layer away from the wall, so as $K$ increases, the boundary layer becomes thicker and the velocity gradient at the wall decreases. As shown in Figure~\ref{fig:2f_k2} (left), this gradient falls to zero at $K\approx1.2385$, since a solution is found for $K=1.238$ but not for $K=1.24$. At this limit, the injected fluid separetes the boundary layer from the wall, thus there is no boundary layer attached to the wall for Eqs.~19.3-27 to 19.3-31 to describe. The same limit can be observed from the wall-slope sweep. The lowest value of at which each $\Pi_v$ levels off is roughly $0.65195\,K^2$ for every positive value of $K$ tested. This equals 1 at $K=1/\sqrt{0.65195}=1.2385$. Hence, at the blow off limit of $K=1.2385$, $\Pi_v$ levels off at 1, as the initial wall slope approachs zero.
-
-This limit agrees with the literature. The second edition of BSL states that $K=0.87574$ is the largest positive mass-transfer rate attainable in this geometry with steady laminar flow (BSL 2002, p.~630, citing Emmons and Leigh, 1953). However, the second edition defines $K$ differently (Eq.~20.2-37, where its $v_0(x)$ is the same wall velocity, $v_{y0}$):
+To confirm that no wall slope can give a solution, the velocity equations were integrated using RK4 out to $\eta_B=40$ for wall-slope guesses ranging from $2\,d\Pi_v/d\eta_B(0)=2\times10^{-10}$ to 20. The velocity at the end of the domain was then plotted for each run in Figure~\ref{fig:2f_k2} (right). For $K=0$ and $K=1$, the curve crosses $\Pi_v=1$ once, at the wall slope of the solution listed in Table~\ref{tab:2f_results}. For $K=2$, as the wall-slope guess decreases, every resulting velocity levels off at $\Pi_v\geq2.608$, and thus no wall slope satisfies $\Pi_v(\infty)=1$ when $K=2$. The physical reason for this is refered to as as blow-off. Blowing pushes the boundary layer away from the wall, so as $K$ increases, the boundary layer becomes thicker and the velocity gradient at the wall decreases. As shown in Figure~\ref{fig:2f_k2} (left), this gradient falls to zero at $K\approx1.2385$, since a solution is found for $K=1.238$ but not for $K=1.24$. At this limit, the injected fluid separetes the boundary layer from the wall, thus there is no boundary layer attached to the wall for Eqs.~19.3-27 to 19.3-31 to describe. The same limit can be observed from the wall-slope sweep. The lowest value of at which each $\Pi_v$ levels off is roughly $0.65195\,K^2$ for every positive value of $K$ tested. This equals 1 at $K=1/\sqrt{0.65195}=1.2385$. Hence, at the blow off limit of $K=1.2385$, $\Pi_v$ levels off at 1, as the initial wall slope approachs zero. This limit agrees with the literature. The second edition of BSL states that $K=0.87574$ is the largest positive mass-transfer rate attainable in this geometry with steady laminar flow (BSL 2002, p.~630, citing Emmons and Leigh, 1953). However, the second edition defines $K$ differently (Eq.~20.2-37, where its $v_0(x)$ is the same wall velocity, $v_{y0}$):
 
 \begin{equation}
     K_{2002}=\frac{v_{y0}}{v_\infty}\sqrt{\frac{2\,v_\infty x}{\nu}}=\sqrt{2}\,\frac{v_{y0}}{v_\infty}\sqrt{\frac{v_\infty x}{\nu}}=\frac{K}{\sqrt{2}}
@@ -2018,15 +1939,6 @@ Therefore, in terms of the $K$ used in this problem, the limit is $\sqrt{2}\time
     \label{fig:2f_k2}
 \end{figure}
 
-
-
-
-% ----- CHECKED ^ -----
-
-
-
-
-%---STEP6
 The results show the following trends:
 
 \begin{itemize}
@@ -2046,5 +1958,22 @@ The results show the following trends:
 \lstinputlisting[
     language=Python
 ]{DiPietrantonio_ME5130_FinalExam.py}
+
+%==========================================================
+
+% CITATIONS
+\newpage
+\begin{thebibliography}{9}
+\bibitem{bsl1960} R.~B. Bird, W.~E. Stewart, and E.~N. Lightfoot, \textit{Transport Phenomena}, Wiley, New York, 1960.
+\bibitem{bsl2002} R.~B. Bird, W.~E. Stewart, and E.~N. Lightfoot, \textit{Transport Phenomena}, 2nd ed., Wiley, New York, 2002.
+\bibitem{notes} W.~K.~S. Chiu, \textit{ME5130 Advanced Heat and Mass Transfer Lecture Notes}, University of Connecticut, Fall 2026.
+\end{thebibliography}
+
+%==========================================================
+
+%Acknowledgment
+\newpage
+\section*{Acknowledgment}
+An AI assistant (Claude, Anthropic) was used to help draft text, derivation steps, figures, and code. All results were checked by the author.
 
 \end{document}
